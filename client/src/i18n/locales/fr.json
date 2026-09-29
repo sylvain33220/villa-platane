@@ -15,11 +15,18 @@
   },
   "home": {
     "title": "Villa Platane",
-    "subtitle": "Bienvenue à Villa Platane"
+    "subtitle": "Bienvenue à Villa Platane",
+        "description":"Villa Platane vous attend pour vous accueillir. Notre spacieux gîte fait partie d'un complexe de fermes situé à seulement 3 km d'Eymet, dans le village d'Agnac. Il est bien situé aux frontières de la Dordogne et du Lot-et-Garonne, pour explorer la magnifique campagne d'Aquitaine. Le gîte se compose de l'ancienne ferme et d'une partie du bâtiment agricole adjacent. Avec plus de 1500 mètres carrés, le gîte offre beaucoup d'espace pour se détendre et se relaxer. Villa Platane a été officiellement classée quatre étoiles, ce qui est le maximum que l'on puisse attendre d'une propriété à la campagne loin de la mer. La ville d'Eymet est à 5 minutes, et Bergerac, Sainte Foy La Grande et Marmande sont toutes à moins de 25 minutes en voiture. C'est le cœur du pays des Bastides. À proximité, vous trouverez des vignobles, des villages ruraux, des villes Bastides et un paysage varié de collines ondulantes et de vallées isolées. C'est un monde à part de la vie urbaine et un endroit pour se détendre et se relaxer, à moins que vous ne souhaitiez explorer les vignobles et les châteaux, les grottes cavernicoles, faire du canoë, de l'équitation, jouer au golf, faire du vélo ou enquêter sur l'histoire anglo-française. Avec tout ce que cette fascinante région de France a à offrir, il n'y a jamais de moment d'ennui, mais laissez du temps pour vous détendre au bord de la piscine et vous promener dans le parc. Savourez un dîner en plein air à Eymet les soirées d'été ; explorez l'architecture et les délices culinaires de Bergerac. Prenez le train de Sainte Foy à Bordeaux et plongez-vous dans la culture et l'architecture grandiose de la plus belle ville provinciale de France. Pendant votre séjour, dégustez ses vins fins de renommée mondiale et explorez ses musées et galeries."
+
   },
   "notFound": {
     "title": "Page introuvable",
     "description": "La page que vous recherchez n'existe pas.",
     "backHome": "Retour à l'accueil"
+  },
+  "accessibility": {
+    "home": "Villa Platane - Accueil",
+    "mainNavigation": "Navigation principale",
+    "secondaryNavigation": "Navigation secondaire"
   }
 }

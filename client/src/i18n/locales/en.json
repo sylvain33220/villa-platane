@@ -15,11 +15,17 @@
   },
   "home": {
     "title": "Villa Platane",
-    "subtitle": "Welcome to Villa Platane"
+    "subtitle": "Welcome to Villa Platane",
+    "description":"Villa Platane is waiting to welcome you. Our spacious gîte is part of a farmhouse complex just 3 kms from Eymet, in the village of Agnac. It is well situated on the Dordogne and Lot et Garonne borders, for exploration of the beautiful Aquitaine countryside. The gîte consists of the former farmhouse and part of the adjoining farm building. At over 1500 square metres the gîte offers plenty of space to spread out and relax. Villa Platane has been officially classified with four stars, which is the most one can expect of a property in the countryside away from the sea.The town of Eymet is 5 minutes away, and Bergerac, Sainte Foy La Grande and Marmande are all within 25 minutes’ drive. This is the heart of Bastide country. Nearby are vineyards, rural villages, Bastide towns and a varied landscaped of rolling hills and secluded valleys. It is a world away from urban life and a place to relax and unwind, unless you want to explore vineyards and chateaux, cavernous caves, go canoeing, horse riding, or play golf, cycle, or investigate chequered Anglo-French history. With all that this fascinating region of France has to offer, there never need be a dull moment, but leave time to lounge by the poolside and walk the parkland grounds.Savour alfresco dining in Eymet on summer evenings; investigate the architecture and culinary delights of Bergerac. Catch the train from Sainte Foy to Bordeaux and immerse yourself in the culture and grandiose architecture of France’s finest provincial city. Whilst there, sample its world-renowned fine wines, and explore its museums and galleries."
   },
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist.",
     "backHome": "Back to home"
+  },
+  "accessibility": {
+    "home": "Villa Platane - Home",
+    "mainNavigation": "Main navigation",
+    "secondaryNavigation": "Secondary navigation"
   }
 }
