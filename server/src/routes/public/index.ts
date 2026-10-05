@@ -1,10 +1,10 @@
 import { Router } from "express";
+import publicReviewsRoutes from "../public/reviews.routes";
 
 const router = Router();
 
-// Plus tard :
-// router.use("/bookings", bookingRoutes);
-// router.use("/availability", availabilityRoutes);
-// router.use("/contact", contactRoutes);
+// Routes public
+
+router.use("/reviews",publicReviewsRoutes);
 
 export default router;

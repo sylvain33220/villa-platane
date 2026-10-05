@@ -7,7 +7,9 @@ import adminRoutes from "./admin";
 const router = Router();
 
 router.use("/health", healthRoutes);
+
 router.use("/public", publicRoutes);
+
 router.use("/admin", adminRoutes);
 
 export default router;
