@@ -10,8 +10,8 @@ export interface AvailabilityBlock {
   endDate: string;
   label: string | null;
   notes: string | null;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CreateAvailabilityBlockInput {
@@ -34,8 +34,8 @@ interface AvailabilityBlockRow extends RowDataPacket {
   end_date: string;
   label: string | null;
   notes: string | null;
-  created_at: Date;
-  updated_at: Date;
+  created_at: string;
+  updated_at: string;
 }
 
 const mapAvailabilityBlock = (

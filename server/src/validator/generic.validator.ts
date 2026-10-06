@@ -3,12 +3,21 @@ import type { ObjectSchema } from "joi";
 
 import { AppError } from "../utils/AppError";
 
+interface ValidateOptions {
+  stripUnknown?: boolean;
+  allowUnknown?: boolean;
+}
+
 export const validate =
-  (schema: ObjectSchema): RequestHandler =>
+  (
+    schema: ObjectSchema,
+    options: ValidateOptions = {},
+  ): RequestHandler =>
   (req, _res, next) => {
     const { error, value } = schema.validate(req.body, {
       abortEarly: false,
-      stripUnknown: true,
+      stripUnknown: options.stripUnknown ?? true,
+      allowUnknown: options.allowUnknown ?? false,
     });
 
     if (error) {
