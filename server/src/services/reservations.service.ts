@@ -15,6 +15,7 @@ import type {
   CreatePublicReservationInput,
 } from "../tools/reservations.tools";
 import { mapReservation } from "../tools/reservations.tools";
+import { createPaymentForConfirmedReservation } from "./payments.service";
 const BLOCKING_RESERVATION_STATUSES: ReservationStatus[] = [
   "pending",
   "confirmed",
@@ -276,7 +277,7 @@ export const updateReservation = async (
   if (!currentReservation) {
     return null;
   }
-
+  
   const startDate =
     input.startDate ?? currentReservation.startDate;
 
@@ -285,6 +286,11 @@ export const updateReservation = async (
 
   const status =
     input.status ?? currentReservation.status;
+  const wasConfirmed =
+  currentReservation.status === "confirmed";
+
+  const becomesConfirmed =
+  status === "confirmed";
 
   validateReservationDates(startDate, endDate);
 
@@ -408,8 +414,25 @@ export const updateReservation = async (
       publicId,
     ],
   );
+  const updatedReservation =
+  await getReservationByPublicId(publicId);
 
-  return getReservationByPublicId(publicId);
+    if (!updatedReservation) {
+      throw new AppError(
+        "Failed to retrieve updated reservation",
+        500,
+      );
+    }
+
+    if (!wasConfirmed && becomesConfirmed) {
+      await createPaymentForConfirmedReservation(
+        updatedReservation.id,
+        updatedReservation.totalAmount,
+        updatedReservation.currency,
+      );
+    }
+
+    return updatedReservation;
 };
 
 export const deleteReservation = async (
