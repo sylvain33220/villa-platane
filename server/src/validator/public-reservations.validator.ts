@@ -1,6 +1,7 @@
 // src/validators/public-reservations.validator.ts
 
 import Joi from "joi";
+import { RESERVATION_LANGUAGES } from "../tools/reservations.tools";
 
 export const createPublicReservationSchema = Joi.object({
   startDate: Joi.date()
@@ -50,4 +51,7 @@ export const createPublicReservationSchema = Joi.object({
     .trim()
     .allow(null, "")
     .optional(),
+  language: Joi.string()
+  .valid(...RESERVATION_LANGUAGES)
+  .required(),
 });

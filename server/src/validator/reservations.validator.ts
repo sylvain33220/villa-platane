@@ -3,6 +3,7 @@
 import Joi from "joi";
 
 import {
+  RESERVATION_LANGUAGES,
   RESERVATION_SOURCES,
   RESERVATION_STATUSES,
 } from "../tools/reservations.tools";
@@ -57,6 +58,10 @@ export const createReservationSchema = Joi.object({
   status: Joi.string()
     .valid(...RESERVATION_STATUSES)
     .default("confirmed"),
+
+  language: Joi.string()
+    .valid(...RESERVATION_LANGUAGES)
+    .optional(),
 
   source: Joi.string()
     .valid(...RESERVATION_SOURCES)

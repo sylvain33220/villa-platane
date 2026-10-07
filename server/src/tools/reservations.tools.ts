@@ -13,6 +13,7 @@ export interface Reservation {
   children: number;
   status: ReservationStatus;
   source: ReservationSource;
+  language: ReservationLanguage;
   currency: string;
   accommodationAmount: number;
   touristTaxAmount: number;
@@ -34,6 +35,7 @@ export interface CreateReservationInput {
   children?: number;
   status?: ReservationStatus;
   source?: ReservationSource;
+  language?: ReservationLanguage;
   currency?: string;
   accommodationAmount?: number;
   touristTaxAmount?: number;
@@ -53,6 +55,7 @@ export interface UpdateReservationInput {
   children?: number;
   status?: ReservationStatus;
   source?: ReservationSource;
+  language?: ReservationLanguage;
   currency?: string;
   accommodationAmount?: number;
   touristTaxAmount?: number;
@@ -74,6 +77,7 @@ export interface ReservationRow extends RowDataPacket {
   children: number;
   status: ReservationStatus;
   source: ReservationSource;
+  language?: ReservationLanguage;
   currency: string;
   accommodation_amount: string | number;
   tourist_tax_amount: string | number;
@@ -99,6 +103,7 @@ export const mapReservation = (
   children: row.children,
   status: row.status as ReservationStatus,
   source: row.source as ReservationSource,
+  language: row.language as ReservationLanguage,
   currency: row.currency,
   accommodationAmount: Number(row.accommodation_amount),
   touristTaxAmount: Number(row.tourist_tax_amount),
@@ -134,5 +139,13 @@ export interface CreatePublicReservationInput {
   adults: number;
   children?: number;
   notes?: string | null;
+  language: ReservationLanguage;
 }
 
+export const RESERVATION_LANGUAGES = [
+  "fr",
+  "en",
+] as const;
+
+export type ReservationLanguage =
+  (typeof RESERVATION_LANGUAGES)[number];

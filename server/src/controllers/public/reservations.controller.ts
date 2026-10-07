@@ -18,6 +18,7 @@ export const createPublicReservationHandler: RequestHandler = async (
         startDate: reservation.startDate,
         endDate: reservation.endDate,
         status: reservation.status,
+        language: reservation.language,
       },
     },
   });

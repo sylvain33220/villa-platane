@@ -2,6 +2,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
 import { db as database } from "../config/database";
 import { AppError } from "../utils/AppError";
+import { notifyNewReview } from "./notifications.service";
 
 interface ReviewRow extends RowDataPacket {
   public_id: string;
@@ -126,9 +127,23 @@ export const createReview = async ({
     `,
     [result.insertId],
   );
+  const review = mapReview(rows[0]!);
+      try {
+      await notifyNewReview({
+        name: review.name,
+        title: review.title,
+        content: review.content,
+        language: review.language,
+      });
+    } catch (error) {
+      console.error(
+        "Failed to send new review notification:",
+        error,
+      );
+    }
 
-  return mapReview(rows[0]!);
-};
+    return review;
+    };
 
 export const updateReview = async (
   publicId: string,

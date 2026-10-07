@@ -16,6 +16,7 @@ import type {
 } from "../tools/reservations.tools";
 import { mapReservation } from "../tools/reservations.tools";
 import { createPaymentForConfirmedReservation } from "./payments.service";
+import { notifyNewReservation } from "./notifications.service";
 const BLOCKING_RESERVATION_STATUSES: ReservationStatus[] = [
   "pending",
   "confirmed",
@@ -113,6 +114,7 @@ export const getReservations = async (): Promise<Reservation[]> => {
         children,
         status,
         source,
+        language,
         currency,
         accommodation_amount,
         tourist_tax_amount,
@@ -147,6 +149,7 @@ export const getReservationByPublicId = async (
         children,
         status,
         source,
+        language
         currency,
         accommodation_amount,
         tourist_tax_amount,
@@ -181,6 +184,7 @@ export const createReservation = async (
     children = 0,
     status = "confirmed",
     source = "admin",
+    language = "en",
     currency = "EUR",
     accommodationAmount = 0,
     touristTaxAmount = 0,
@@ -220,6 +224,7 @@ export const createReservation = async (
         children,
         status,
         source,
+        language,
         currency,
         accommodation_amount,
         tourist_tax_amount,
@@ -230,7 +235,7 @@ export const createReservation = async (
         updated_at
       )
       VALUES (
-        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW()
+        ?, ?, ?, ?, ?, ?, ?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW()
       )
     `,
     [
@@ -245,6 +250,7 @@ export const createReservation = async (
       children,
       status,
       source,
+      language,
       currency,
       accommodationAmount,
       touristTaxAmount,
@@ -455,14 +461,26 @@ export const deleteReservation = async (
 export const createPublicReservation = async (
   input: CreatePublicReservationInput,
 ): Promise<Reservation> => {
-  return createReservation({
+  const reservation = await createReservation({
     ...input,
     status: "pending",
     source: "website",
+    language: input.language,
     currency: "EUR",
     accommodationAmount: 0,
     touristTaxAmount: 0,
     extraAmount: 0,
     totalAmount: 0,
   });
+
+  try {
+    await notifyNewReservation(reservation);
+  } catch (error) {
+    console.error(
+      "Failed to send new reservation notification:",
+      error,
+    );
+  }
+
+  return reservation;
 };
