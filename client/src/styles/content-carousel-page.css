@@ -1,0 +1,58 @@
+.content-carousel-page {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+.content-carousel-card {
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.58);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-lg);
+
+  box-shadow: 0 10px 30px rgba(55, 75, 45, 0.08);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.content-carousel-card__content {
+  padding: var(--space-xl);
+}
+
+.content-carousel-card__title {
+  margin: 0 0 var(--space-sm);
+
+  color: var(--color-primary);
+
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+.content-carousel-card__content p {
+  margin: 0;
+
+  color: var(--color-text);
+
+  line-height: 1.7;
+}
+.content-carousel-card__paragraph {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.content-carousel-card__paragraph + .content-carousel-card__paragraph {
+  margin-top: var(--space-md);
+}
+@media (max-width: 768px) {
+  .content-carousel-card__content {
+    padding: var(--space-md);
+  }
+
+  .content-carousel-card__title {
+    font-size: 1.8rem;
+  }
+}

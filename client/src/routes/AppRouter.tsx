@@ -16,7 +16,7 @@ const ThingsToDoPage = lazy(
 const PricesPage = lazy(() => import("../pages/public/PricesPage"));
 const BookingPage = lazy(() => import("../pages/public/BookingPage"));
 const ContactPage = lazy(() => import("../pages/public/ContactPage"));
-
+const ReviewsPage = lazy(() => import("../pages/public/ReviewsPage"));
 const LoginPage = lazy(() => import("../pages/admin/LoginPage"));
 const DashboardPage = lazy(
   () => import("../pages/admin/DashboardPage"),
@@ -32,6 +32,7 @@ const router = createBrowserRouter([
       { path: "/gite", element: <GitePage /> },
       { path: "/grounds", element: <GroundsPage /> },
       { path: "/things-to-do", element: <ThingsToDoPage /> },
+      { path: "/reviews", element: <ReviewsPage /> },
       { path: "/prices", element: <PricesPage /> },
       { path: "/booking", element: <BookingPage /> },
       { path: "/contact", element: <ContactPage /> },

@@ -1,21 +1,31 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import "../../styles/footer.css";
+
 export default function Footer() {
   const { t } = useTranslation();
 
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer>
-      <div>
-        <p>
+    <footer className="site-footer">
+      <div className="site-footer__content">
+        <p className="site-footer__copyright">
           © {currentYear} Villa Platane
         </p>
 
-        <nav aria-label="Navigation secondaire">
-          <Link to="/contact">{t("navigation.contact")}</Link>
-          <Link to="/booking">{t("navigation.booking")}</Link>
+        <nav
+          className="site-footer__nav"
+          aria-label={t("footer.navigationAriaLabel")}
+        >
+          <Link to="/contact">
+            {t("navigation.contact")}
+          </Link>
+
+          <Link to="/booking">
+            {t("navigation.booking")}
+          </Link>
         </nav>
       </div>
     </footer>

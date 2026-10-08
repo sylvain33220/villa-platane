@@ -1,32 +1,49 @@
 import { useTranslation } from "react-i18next";
 
-export default function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+import "../../styles/language-switcher.css";
 
-  const currentLanguage = i18n.resolvedLanguage ?? "fr";
+export default function LanguageSwitcher() {
+  const { i18n, t } = useTranslation();
+
+  const currentLanguage = i18n.language.startsWith("fr")
+    ? "fr"
+    : "en";
 
   const changeLanguage = (language: "fr" | "en") => {
     void i18n.changeLanguage(language);
   };
 
   return (
-    <div>
+    <div
+      className="language-switcher"
+      aria-label={t("language.label")}
+    >
       <button
         type="button"
+        className={`language-switcher__button ${
+          currentLanguage === "fr"
+            ? "language-switcher__button--active"
+            : ""
+        }`}
         onClick={() => changeLanguage("fr")}
-        disabled={currentLanguage === "fr"}
-        aria-label="Français"
+        aria-label={t("language.french")}
+        aria-pressed={currentLanguage === "fr"}
       >
-        FR
+        <span aria-hidden="true">🇫🇷</span>
       </button>
 
       <button
         type="button"
+        className={`language-switcher__button ${
+          currentLanguage === "en"
+            ? "language-switcher__button--active"
+            : ""
+        }`}
         onClick={() => changeLanguage("en")}
-        disabled={currentLanguage === "en"}
-        aria-label="English"
+        aria-label={t("language.english")}
+        aria-pressed={currentLanguage === "en"}
       >
-        EN
+        <span aria-hidden="true">🇬🇧</span>
       </button>
     </div>
   );

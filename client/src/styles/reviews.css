@@ -1,0 +1,32 @@
+.reviews-tabs {
+  display: flex;
+  gap: var(--space-xs);
+
+  padding: 0 var(--space-xl);
+}
+
+.reviews-tabs__button {
+  padding: 0.7rem 1.1rem;
+
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+
+  color: var(--color-text);
+
+  background: rgba(95, 150, 84, 0.12);
+
+  cursor: pointer;
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.reviews-tabs__button:hover {
+  background: rgba(95, 150, 84, 0.22);
+}
+
+.reviews-tabs__button--active {
+  color: white;
+  background: var(--color-primary);
+}

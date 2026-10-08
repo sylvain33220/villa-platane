@@ -1,0 +1,82 @@
+.prices-page {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+.prices-card {
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.58);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-lg);
+
+  box-shadow: 0 10px 30px rgba(55, 75, 45, 0.08);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.prices-card__content {
+  padding: var(--space-xl);
+}
+
+.prices-card__title {
+  margin: 0 0 var(--space-sm);
+
+  color: var(--color-primary);
+
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+.prices-card__intro,
+.prices-card__rules p {
+  line-height: 1.7;
+}
+
+.prices-card__table-wrapper {
+  padding: 0 var(--space-xl) var(--space-xl);
+
+  overflow-x: auto;
+}
+
+.prices-card__table-placeholder {
+  min-height: 220px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed rgba(95, 150, 84, 0.35);
+  border-radius: var(--radius-md);
+
+  color: var(--color-text-muted);
+
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.prices-card__rules h2 {
+  margin-top: var(--space-lg);
+
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .prices-card__content {
+    padding: var(--space-md);
+  }
+
+  .prices-card__table-wrapper {
+    padding:
+      0
+      var(--space-md)
+      var(--space-md);
+  }
+
+  .prices-card__title {
+    font-size: 1.8rem;
+  }
+}

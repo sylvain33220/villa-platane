@@ -11,14 +11,253 @@
     "thingsToDo": "À découvrir",
     "prices": "Tarifs",
     "booking": "Réserver",
-    "contact": "Contact"
+    "contact": "Contact",
+    "reviews": "Avis et questions fréquentes"
   },
-  "home": {
-    "title": "Villa Platane",
+   "home": {
+    "title": "Spacieuse ferme traditionnelle avec grand jardin et piscine",
     "subtitle": "Bienvenue à Villa Platane",
-        "description":"Villa Platane vous attend pour vous accueillir. Notre spacieux gîte fait partie d'un complexe de fermes situé à seulement 3 km d'Eymet, dans le village d'Agnac. Il est bien situé aux frontières de la Dordogne et du Lot-et-Garonne, pour explorer la magnifique campagne d'Aquitaine. Le gîte se compose de l'ancienne ferme et d'une partie du bâtiment agricole adjacent. Avec plus de 1500 mètres carrés, le gîte offre beaucoup d'espace pour se détendre et se relaxer. Villa Platane a été officiellement classée quatre étoiles, ce qui est le maximum que l'on puisse attendre d'une propriété à la campagne loin de la mer. La ville d'Eymet est à 5 minutes, et Bergerac, Sainte Foy La Grande et Marmande sont toutes à moins de 25 minutes en voiture. C'est le cœur du pays des Bastides. À proximité, vous trouverez des vignobles, des villages ruraux, des villes Bastides et un paysage varié de collines ondulantes et de vallées isolées. C'est un monde à part de la vie urbaine et un endroit pour se détendre et se relaxer, à moins que vous ne souhaitiez explorer les vignobles et les châteaux, les grottes cavernicoles, faire du canoë, de l'équitation, jouer au golf, faire du vélo ou enquêter sur l'histoire anglo-française. Avec tout ce que cette fascinante région de France a à offrir, il n'y a jamais de moment d'ennui, mais laissez du temps pour vous détendre au bord de la piscine et vous promener dans le parc. Savourez un dîner en plein air à Eymet les soirées d'été ; explorez l'architecture et les délices culinaires de Bergerac. Prenez le train de Sainte Foy à Bordeaux et plongez-vous dans la culture et l'architecture grandiose de la plus belle ville provinciale de France. Pendant votre séjour, dégustez ses vins fins de renommée mondiale et explorez ses musées et galeries."
-
+    "description":"Cette spacieuse ferme du XVIIIe siècle modernisée est prête à vous accueillir. Bien équipée avec des conforts modernes et beaucoup d'espace pour trouver un coin tranquille si désiré, Villa Platane peut être un chez-soi. La maison bien équipée, les grands jardins et la piscine tout aussi grande offrent de nombreuses possibilités de loisirs et de détente dans un cadre calme et reposant. Villa Platane tire son nom et son logo d'un grand vieux platane dans le parc, d'une antiquité similaire à celle de la maison, et qui a été certifié par l'Association A.R.B.R.E.S. comme un Arbre Remarquable de France.",
+     "location": {
+      "title": "The location",
+      "intro": "Situated just 3 kilometres from the popular town of Eymet, Villa Platane offers a peaceful haven away from the seasonal bustle while remaining close to all essential amenities. Eymet, a quintessential French bastide town, offers a wide choice of restaurants and bars, supermarkets, shops, banks and cash machines.",
+      "paragraph1": "Eymet remains lively throughout the year, making the area a particularly attractive location for longer stays outside the main holiday season. Situated close to the border between the Dordogne and Lot-et-Garonne, Villa Platane is ideally placed for exploring the historic towns, villages and varied countryside of Aquitaine.",
+      "paragraph2": "Bergerac, Sainte-Foy-la-Grande and Marmande are all within around 25 minutes’ drive. This is the heart of bastide country, with vineyards, rural villages, rolling hills and secluded valleys offering a very different pace of life from the bustle of larger towns.",
+      "paragraph3": "Enjoy alfresco dining in Eymet on summer evenings, discover the architecture and culinary delights of Bergerac, or take the train from Sainte-Foy-la-Grande to Bordeaux to explore its culture, museums, galleries and renowned wines.",
+      "paragraph4": "The surrounding vineyards are equally worth discovering, from Montravel and Pécharmant to the Côtes de Duras, Marmande and the famous dessert wines of Monbazillac."
+    },
+    "imageAlt": "Villa Platane - Vue de la maison et du jardin"
   },
+  "gites": {
+    "title": "Le gîte",
+    "intro": "Le gîte occupe l’ancienne maison de ferme ainsi qu’une partie du bâtiment agricole attenant. Avec plus de 1 500 m², il offre de vastes espaces pour profiter pleinement du séjour et se détendre. Villa Platane bénéficie d’un classement officiel quatre étoiles. Ses généreux espaces intérieurs et extérieurs la distinguent des locations de vacances plus classiques.",
+    "paragraphs": {
+      "layout": "À l’étage se trouvent trois grandes chambres, trois salles de bain ou salles d’eau, dont une attenante à une chambre, ainsi qu’un espace palier. Au rez-de-chaussée, vous trouverez un vaste salon, une grande cuisine et une pièce de rangement avec une salle d’eau attenante. La propriété a été entièrement restaurée dans un style traditionnel tout en offrant tout le confort nécessaire pour se détendre. Le chauffage central permet également d’y séjourner toute l’année.",
+      "kitchen": "La cuisine conserve un charme traditionnel tout en proposant des équipements modernes : plaque à induction, four, réfrigérateur et lave-vaisselle. Une machine à laver, un sèche-linge et des étendoirs sont également à disposition afin de voyager plus léger.",
+      "entertainment": "Pour les moments de détente, le gîte dispose d’une grande télévision avec des chaînes françaises et britanniques, d’un lecteur DVD avec une sélection de films, du Wi-Fi, ainsi que de livres et de jeux de société.",
+      "families": "Le gîte n’est pas particulièrement adapté aux très jeunes enfants, mais un lit bébé est disponible et une barrière d’escalier peut être fournie pour les tout-petits. L’hébergement accueille confortablement six adultes ou adolescents.",
+      "reviews": "Consultez les avis pour découvrir ce que nos voyageurs pensent de Villa Platane."
+    },
+    "sections": {
+      "capacity": "Capacité",
+      "amenities": "Équipements",
+      "faqs": "Questions fréquentes"
+    },
+    "images": {
+      "image1Alt": "Le gîte de Villa Platane",
+      "image2Alt": "Intérieur de Villa Platane",
+      "image3Alt": "Hébergement de Villa Platane",
+      "image4Alt": "Pièce de Villa Platane",
+      "image5Alt": "Intérieur du gîte Villa Platane",
+      "image6Alt": "Salon de Villa Platane",
+      "image7Alt": "Chambre de Villa Platane",
+      "image8Alt": "Salle de bain de Villa Platane",
+      "image9Alt": "Cuisine de Villa Platane",
+      "image10Alt": "Hébergement à Villa Platane",
+      "image11Alt": "Intérieur de Villa Platane",
+      "image12Alt": "Pièce du gîte Villa Platane",
+      "image13Alt": "Intérieur du gîte Villa Platane"
+    }
+  },
+  "thingsToDo": {
+    "title": "À découvrir",
+    "intro": "La campagne environnante offre une grande variété d’activités et de découvertes : châteaux, jardins, églises, grottes, activités nautiques, vignobles et bien d’autres choses encore. Le guide complet disponible dans le gîte présente de nombreuses idées de sorties, à proximité immédiate comme jusqu’à environ 1 h 30 de route de Villa Platane.",
+    "paragraphs": {
+      "activities": "Parmi les nombreuses activités possibles : visite de vignobles et dégustations de vins, canoë, équitation, pêche, golf ou encore vélo. Avec tout ce que cette région fascinante a à offrir, il est difficile de s’ennuyer.",
+      "history": "Pourquoi ne pas partir à la découverte de la riche histoire franco-anglaise de la région, depuis l’époque d’Aliénor d’Aquitaine ? Châteaux, bastides et villages historiques permettent de découvrir un patrimoine particulièrement riche.",
+      "family": "Des courts de tennis, des parcours de golf et des lacs de loisirs avec plages de sable sont facilement accessibles en voiture et offrent des activités pour toute la famille. Après une journée de découverte, vous pourrez également profiter de la piscine de Villa Platane ou vous promener tranquillement dans son parc."
+    },
+    "images": {
+      "image1Alt": "Pigeonnier près d’Agnac",
+      "image2Alt": "Château historique près de Villa Platane",
+      "image3Alt": "Arcades d’Eymet",
+      "image4Alt": "Jardins du château d’Eymet",
+      "image5Alt": "Festival à Eymet",
+      "image6Alt": "La rivière Dropt à Eymet",
+      "image7Alt": "Arcades de la place principale d’Eymet",
+      "image8Alt": "Place Gambetta à Eymet",
+      "image9Alt": "Terrasse de restaurant à Eymet",
+      "image10Alt": "Vue de la place principale d’Eymet",
+      "image11Alt": "Vue d’Eymet",
+      "image12Alt": "Pont romain historique",
+      "image13Alt": "Ronde de nuit à Eymet",
+      "image14Alt": "Champs de tournesols en Dordogne"
+    }
+  },
+  "grounds": {
+    "title": "Le domaine",
+    "intro": "La propriété s’étend sur 10 000 m², principalement composés de parc paysager, avec également une petite zone boisée qui fait progressivement l’objet d’un entretien et d’un aménagement.",
+    "paragraphs": {
+      "planeTree": "La pièce maîtresse du jardin est un vénérable platane âgé d’environ 300 ans, auquel la propriété doit son nom. En plus d’être particulièrement impressionnant, il offre une ombre très appréciable pendant les longs mois d’été.",
+      "pool": "Le domaine dispose d’une grande piscine accompagnée d’une cuisine d’été rustique. Cet espace est particulièrement apprécié des voyageurs et comprend une plaque de cuisson au gaz, un four, un évier et un réfrigérateur. L’un de nos hôtes y a même préparé une magnifique paella, preuve que l’installation a été largement testée et approuvée.",
+      "boules": "Un terrain de pétanque, installé à l’ombre de chênes matures, est également à disposition. Il est régulièrement utilisé et très apprécié des voyageurs."
+    },
+    "images": {
+      "image1Alt": "Le domaine de Villa Platane",
+      "image2Alt": "Le parc entourant Villa Platane",
+      "image3Alt": "Le platane tricentenaire de Villa Platane",
+      "image4Alt": "La piscine de Villa Platane",
+      "image5Alt": "La cuisine d’été près de la piscine",
+      "image6Alt": "Le terrain de pétanque sous les chênes",
+      "image7Alt": "Les jardins et le parc de Villa Platane"
+    }
+  },
+  "prices": {
+  "title": "Tarifs",
+  "intro": "Les tarifs varient selon la saison et la durée du séjour. Le détail des périodes et des prix sera affiché dans le tableau ci-dessous.",
+  "tableComingSoon": "Tableau des tarifs",
+  "conditions": {
+    "title": "Conditions de réservation",
+    "minimumStay": "Les réservations sont d’un minimum de 3 nuits hors haute saison.",
+    "peakSeason": "En haute saison, les réservations sont effectuées par périodes de 7 nuits, du samedi au samedi.",
+    "longStay": "N’hésitez pas à nous contacter pour connaître les éventuelles réductions pour les séjours de longue durée hors haute saison."
+  },
+  "payment": {
+    "title": "Paiements",
+    "deposit": "Un acompte de 20 % est demandé afin de garantir la réservation. Le solde doit être réglé 6 semaines avant la date d’arrivée prévue.",
+    "method": "Les paiements sont acceptés uniquement par virement bancaire."
+  }
+},
+"reviews": {
+  "title": "Avis des voyageurs",
+  "tabs": {
+    "ariaLabel": "Avis et questions fréquentes",
+    "reviews": "Avis",
+    "faq": "Questions fréquentes"
+  },
+   "empty": "Aucun avis n’est disponible pour le moment.",
+  "rating": "{{rating}} étoiles sur 5",
+  "faq": {
+  "capacity": {
+    "question": "Quelle est la capacité du gîte ?",
+    "answer": "Le gîte peut accueillir confortablement six adultes."
+  },
+  "bedrooms": {
+    "question": "Combien y a-t-il de chambres ?",
+    "answer": "Il y a trois grandes chambres doubles : une avec un lit double et deux avec des lits jumeaux simples qui peuvent être rapprochés pour former de grands lits king-size."
+  },
+  "bathrooms": {
+    "question": "Combien y a-t-il de salles de bains ?",
+    "answer": "Il y a une grande salle de bains et deux salles d'eau, dont une attenante."
+  },
+  "accessibility": {
+    "question": "Quelle est l'accessibilité du gîte ?",
+    "answer": "Le gîte est réparti sur deux étages. L'accès au rez-de-chaussée est de plain-pied et il y a une salle d'eau en bas. Les chambres sont à l'étage. Des lits simples peuvent également être placés à l'arrière du salon exceptionnellement grand pour les invités qui ne peuvent pas utiliser les escaliers."
+  },
+  "size": {
+    "question": "Quelle est la superficie du gîte ?",
+    "answer": "Le gîte offre 211 mètres carrés d'hébergement sur deux étages. Toutes les pièces sont généreusement dimensionnées et les chambres offrent beaucoup de rangement."
+  },
+  "privacy": {
+    "question": "Le gîte est-il privé ?",
+    "answer": "La propriété est principalement bordée de haies et d'arbres élevés, et le portail d'entrée est fermé la nuit. Les propriétaires vivent dans la grange attenante convertie mais restent discrets. Les invités ont l'usage exclusif de la piscine pendant leur séjour à Villa Platane."
+  },
+  "pets": {
+    "question": "Acceptez-vous les animaux domestiques ?",
+    "answer": "Malheureusement, les chiens ne peuvent pas être accueillis. Les propriétaires ont un chat de refuge nerveux qui est tenu à l'écart du gîte."
+  },
+  "gettingThere": {
+    "question": "Comment puis-je me rendre à Villa Platane ?",
+    "answer": "Agnac se trouve dans le sud-ouest de la France, à environ 100 km de Bordeaux. Les aéroports de Bordeaux, Bergerac et Toulouse sont des points d'arrivée possibles, avec location de voiture disponible. La collecte à l'aéroport peut également être possible sur arrangement préalable."
+  },
+  "connections": {
+  "question": "Quels sont les accès les plus proches ?",
+  "answer": "L’aéroport Bergerac Dordogne Périgord se trouve à environ 30 minutes en voiture et l’aéroport de Bordeaux à environ 1 h 30. Les gares les plus proches sont Sainte-Foy-la-Grande, Bergerac et Marmande. L’autoroute A89 est accessible au nord de Bergerac."
+  },
+  "nearestTown": {
+    "question": "Où se trouve la ville la plus proche ?",
+    "answer": "Eymet se trouve à environ trois minutes en voiture. Bergerac, Sainte-Foy-la-Grande et Marmande sont toutes à environ 27 à 28 km, tandis que Bordeaux est à environ 100 km de Villa Platane."
+  },
+  "parking": {
+    "question": "Y a-t-il un parking hors voirie ?",
+    "answer": "Oui. Un grand parking privé est situé à côté du gîte."
+  },
+  "activities": {
+    "question": "Quelles activités sont disponibles à proximité ?",
+    "answer": "La Dordogne et le Lot-et-Garonne offrent une grande variété d'attractions, y compris des villes bastides, des villages, des châteaux, des vignobles, des parcs, des forêts, des lacs de baignade, la randonnée, le vélo et de nombreuses autres activités."
+  },
+  "car": {
+    "question": "Ai-je besoin d'une voiture ?",
+    "answer": "Une voiture est recommandée car Villa Platane se trouve à environ 3 km d'Eymet et la région environnante est principalement rurale. Les non-conducteurs sont les bienvenus et le transport peut être organisé à l'avance si nécessaire. Des vélos peuvent également être loués à proximité."
+  }
+}
+
+},
+"booking": {
+  "title": "Disponibilités et réservation",
+  "intro": "Consultez les disponibilités de Villa Platane pour les dates souhaitées ou envoyez-nous une demande.",
+  "capacity": "L’hébergement peut accueillir jusqu’à 6 personnes dans 3 chambres.",
+  "cot": "Un lit bébé supplémentaire est disponible.",
+  "search": {
+    "arrival": "Date d’arrivée",
+    "departure": "Date de départ",
+    "submit": "Vérifier les disponibilités",
+    "available": "Ces dates sont disponibles.",
+    "unavailable": "Ces dates ne sont pas disponibles."
+  },
+  "calendar": {
+    "title": "Calendrier des disponibilités",
+    "available": "Disponible",
+    "unavailable": "Indisponible",
+    "availableDate": "Le {{date}} est disponible",
+    "unavailableDate": "Le {{date}} est indisponible",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "legend": "Légende des disponibilités"
+  },
+  "enquiry": {
+    "open": "Demander une disponibilité",
+    "title": "Demande de disponibilité",
+    "name": "Nom et prénom",
+    "email": "E-mail",
+    "arrival": "Date d’arrivée",
+    "departure": "Date de départ",
+    "adults": "Nombre d’adultes",
+    "children": "Enfants de moins de 18 ans",
+    "comment": "Commentaire",
+    "submit": "Envoyer la demande",
+    "cancel": "Annuler",
+    "close": "Fermer"
+  }
+},
+"contact": {
+  "title": "Contact & localisation",
+  "addressLabel": "Adresse",
+  "phoneLabel": "Téléphone",
+  "emailLabel": "E-mail",
+  "gpsLabel": "Coordonnées GPS",
+  "map": {
+    "loading": "Carte de Villa Platane",
+    "title": "Localisation de Villa Platane",
+    "directions": "Calculer l’itinéraire"
+  },
+  "travel": {
+    "title": "Comment venir",
+    "airports": "Aéroports : Bergerac (25 km), Bordeaux (123 km) et Toulouse (196 km).",
+    "rail": "Gares les plus proches : Bergerac, Sainte-Foy-la-Grande et Marmande.",
+    "car": "En voiture depuis le Royaume-Uni : Caen à environ 607 km et Calais à environ 850 km.",
+    "routes": "Des suggestions d’itinéraires sont disponibles pour privilégier le trajet le plus rapide, réduire les péages ou éviter Paris."
+  },
+  "legal": {
+    "title": "Informations légales",
+    "siret": "SIRET : 899 988 885 00013",
+    "mediation": "Villa Platane adhère à un service de médiation."
+  },
+  "directions": {
+    "title": "Itinéraire vers Villa Platane",
+    "description": "Ouvrez directement Villa Platane dans Google Maps pour calculer votre itinéraire.",
+    "openMaps": "Ouvrir dans Google Maps",
+    "close": "Fermer l’itinéraire"
+  }
+},
+"footer": {
+  "navigationAriaLabel": "Navigation secondaire"
+},
+"language": {
+  "label": "Choix de la langue",
+  "french": "Français",
+  "english": "Anglais"
+},
   "notFound": {
     "title": "Page introuvable",
     "description": "La page que vous recherchez n'existe pas.",

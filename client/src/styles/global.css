@@ -4,15 +4,30 @@ body,
   min-height: 100%;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  background-image: url('../assets/images/background.webp') ;
-}
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-md);
+
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--color-text);
+
   background-color: var(--color-background);
+  background-image: url("../assets/images/background.webp");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
 }

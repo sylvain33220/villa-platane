@@ -1,0 +1,58 @@
+.contact-page {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+.contact-card {
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.58);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-lg);
+
+  box-shadow: 0 10px 30px rgba(55, 75, 45, 0.08);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.contact-card__content {
+  padding: var(--space-xl);
+}
+
+.contact-card__title {
+  margin: 0 0 var(--space-lg);
+
+  color: var(--color-primary);
+
+  font-size: 2.2rem;
+  font-weight: 500;
+}
+
+.contact-travel,
+.contact-legal {
+  margin-top: var(--space-lg);
+}
+
+.contact-travel h2,
+.contact-legal h2 {
+  color: var(--color-primary);
+}
+
+.contact-travel p,
+.contact-legal p {
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .contact-card__content {
+    padding: var(--space-md);
+  }
+
+  .contact-card__title {
+    font-size: 1.8rem;
+  }
+}

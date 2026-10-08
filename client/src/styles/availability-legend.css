@@ -1,0 +1,36 @@
+.availability-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: var(--space-md);
+
+  margin-bottom: var(--space-md);
+}
+
+.availability-legend__item {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-xs);
+
+  color: var(--color-text-muted);
+
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.availability-legend__color {
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+}
+
+.availability-legend__color--available {
+  background: rgba(95, 150, 84, 0.7);
+}
+
+.availability-legend__color--unavailable {
+  background: rgba(174, 76, 76, 0.7);
+}

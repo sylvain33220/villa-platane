@@ -1,0 +1,139 @@
+.booking-enquiry-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-lg);
+}
+
+.booking-enquiry-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-md);
+}
+
+.booking-enquiry-form label {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-xs);
+
+  color: var(--color-text);
+
+  font-weight: 500;
+}
+
+.booking-enquiry-form input,
+.booking-enquiry-form textarea {
+  width: 100%;
+
+  padding: 0.75rem;
+
+  border: 1px solid rgba(95, 150, 84, 0.25);
+  border-radius: var(--radius-sm);
+
+  color: var(--color-text);
+
+  background: white;
+
+  outline: none;
+}
+
+.booking-enquiry-form input:focus,
+.booking-enquiry-form textarea:focus {
+  border-color: var(--color-primary);
+
+  box-shadow: 0 0 0 3px rgba(95, 150, 84, 0.12);
+}
+
+.booking-enquiry-form__comment textarea {
+  resize: vertical;
+}
+
+.booking-enquiry-form__info {
+  padding: var(--space-md);
+
+  border-radius: var(--radius-md);
+
+  background: rgba(95, 150, 84, 0.08);
+}
+
+.booking-enquiry-form__info p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.booking-enquiry-form__info p + p {
+  margin-top: var(--space-xs);
+}
+
+.booking-enquiry-form__actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: var(--space-sm);
+}
+
+.booking-enquiry-form__cancel,
+.booking-enquiry-form__submit {
+  min-height: 44px;
+
+  padding: 0.7rem 1.2rem;
+
+  border-radius: var(--radius-sm);
+
+  cursor: pointer;
+}
+
+.booking-enquiry-form__cancel {
+  border: 1px solid rgba(95, 150, 84, 0.3);
+
+  color: var(--color-primary);
+
+  background: transparent;
+}
+
+.booking-enquiry-form__submit {
+  border: 0;
+
+  color: white;
+
+  background: var(--color-primary);
+}
+
+.booking-enquiry-form__submit:hover {
+  background: var(--color-primary-hover);
+}
+
+@media (max-width: 768px) {
+  .booking-modal {
+    align-items: flex-end;
+
+    padding: 0;
+  }
+
+  .booking-modal__content {
+    max-height: 92vh;
+
+    padding: var(--space-md);
+
+    border-radius:
+      var(--radius-lg)
+      var(--radius-lg)
+      0
+      0;
+  }
+
+  .booking-enquiry-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-enquiry-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .booking-enquiry-form__cancel,
+  .booking-enquiry-form__submit {
+    width: 100%;
+  }
+}

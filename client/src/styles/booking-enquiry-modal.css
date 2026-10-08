@@ -1,0 +1,73 @@
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--space-md);
+}
+
+.booking-modal__backdrop {
+  position: absolute;
+  inset: 0;
+
+  border: 0;
+
+  background: rgba(20, 30, 18, 0.55);
+
+  backdrop-filter: blur(4px);
+}
+
+.booking-modal__content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 720px;
+  max-height: calc(100vh - 2rem);
+
+  overflow-y: auto;
+
+  padding: var(--space-lg);
+
+  border-radius: var(--radius-lg);
+
+  background: rgba(248, 250, 245, 0.97);
+
+  box-shadow: 0 20px 60px rgba(20, 40, 20, 0.25);
+}
+
+.booking-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-md);
+
+  margin-bottom: var(--space-lg);
+}
+
+.booking-modal__header h2 {
+  margin: 0;
+
+  color: var(--color-primary);
+}
+
+.booking-modal__close {
+  width: 40px;
+  height: 40px;
+
+  border: 0;
+  border-radius: 50%;
+
+  color: var(--color-primary);
+
+  background: rgba(95, 150, 84, 0.12);
+
+  font-size: 1.5rem;
+
+  cursor: pointer;
+}
