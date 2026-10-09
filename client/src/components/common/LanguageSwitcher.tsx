@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import flagFr from "../../assets/icons/flag_fr.png";
+import flagEn from "../../assets/icons/flag_en.png";
 
 import "../../styles/language-switcher.css";
 
@@ -29,7 +31,12 @@ export default function LanguageSwitcher() {
         aria-label={t("language.french")}
         aria-pressed={currentLanguage === "fr"}
       >
-        <span aria-hidden="true">🇫🇷</span>
+      <img
+        src= {flagFr}
+        alt=""
+        width={30}
+        height={30}
+      />
       </button>
 
       <button
@@ -43,7 +50,12 @@ export default function LanguageSwitcher() {
         aria-label={t("language.english")}
         aria-pressed={currentLanguage === "en"}
       >
-        <span aria-hidden="true">🇬🇧</span>
+        <img
+          src={flagEn}
+          alt=""
+          width={30}
+          height={30}
+        />
       </button>
     </div>
   );
