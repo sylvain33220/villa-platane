@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { availabilityApi } from "../../api/service/availability.api";
+import type { UnavailablePeriod } from "../../api/types/availability.types";
 
 import AvailabilitySearch from "../../components/booking/AvailabilitySearch";
 import AvailabilityCalendar from "../../components/booking/AvailabilityCalendar";
 import AvailabilityLegend from "../../components/booking/AvailabilityLegend";
 import BookingEnquiryModal from "../../components/booking/BookingEnquiryModal";
-
+import { toast } from "sonner";
+import { isRangeAvailable } from "../../utils/availability";
 import "../../styles/booking.css";
 
 export default function BookingPage() {
@@ -21,6 +25,85 @@ export default function BookingPage() {
     departure: "",
   });
 
+  const [unavailablePeriods, setUnavailablePeriods] = useState<
+    UnavailablePeriod[]
+  >([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const handleAvailabilitySearch = (
+  arrival: string,
+  departure: string,
+) => {
+  if (loading || error) {
+    toast.error(t("booking.availability.error"), {
+      id: "availability-error",
+    });
+    return;
+  }
+
+  const today = new Date();
+  const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  if (arrival < todayString || departure <= arrival) {
+    toast.error(t("booking.calendar.invalidRange"), {
+      id: "availability-error",
+    });
+    return;
+  }
+
+  if (!isRangeAvailable(arrival, departure, unavailablePeriods)) {
+    toast.error(t("booking.calendar.rangeUnavailable"), {
+      id: "availability-error",
+    });
+    return;
+  }
+
+  setSelectedDates({ arrival, departure });
+
+  toast.success(t("booking.search.available"), {
+    id: "availability-success",
+  });
+};
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadAvailability() {
+      try {
+        setLoading(true);
+        setError(false);
+
+        const response = await availabilityApi.getAll({
+          signal: controller.signal,
+        });
+
+        if (!controller.signal.aborted) {
+          setUnavailablePeriods(
+            response.data.unavailablePeriods,
+          );
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error("Availability API error:", error);
+          setError(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadAvailability();
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <>
       <section className="booking-page">
@@ -30,13 +113,29 @@ export default function BookingPage() {
 
             <p>{t("booking.intro")}</p>
 
-            <AvailabilitySearch />
+            <AvailabilitySearch
+                key={`${selectedDates.arrival}-${selectedDates.departure}`}
+                arrival={selectedDates.arrival}
+                departure={selectedDates.departure}
+                onSearch={handleAvailabilitySearch}
+              />
 
             <AvailabilityLegend />
 
-            <AvailabilityCalendar
-              onDateRangeChange={setSelectedDates}
-            />
+            {loading ? (
+              <p>{t("booking.availability.loading")}</p>
+            ) : error ? (
+              <p role="alert">
+                {t("booking.availability.error")}
+              </p>
+            ) : (
+              <AvailabilityCalendar
+                key={`${selectedDates.arrival || "initial"}`}
+                unavailablePeriods={unavailablePeriods}
+                selectedDates={selectedDates}
+                onDateRangeChange={setSelectedDates}
+              />
+            )}
 
             <div className="booking-card__actions">
               <button
@@ -61,6 +160,10 @@ export default function BookingPage() {
         onClose={() => setIsEnquiryOpen(false)}
         arrival={selectedDates.arrival}
         departure={selectedDates.departure}
+        unavailablePeriods={unavailablePeriods}
+        availabilityLoading={loading}
+        availabilityError={error}
+        onDatesChange={setSelectedDates}
       />
     </>
   );

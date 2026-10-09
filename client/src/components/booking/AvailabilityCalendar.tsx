@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { UnavailablePeriod } from "../../api/types/availability.types";
+import { isDateUnavailable, isRangeAvailable } from "../../utils/availability";
+import { toast } from "sonner";
 import "../../styles/availability-calendar.css";
 
 type AvailabilityStatus = "available" | "unavailable";
@@ -12,7 +15,12 @@ interface CalendarDay {
 }
 
 interface AvailabilityCalendarProps {
-  onDateRangeChange?: (dates: {
+  unavailablePeriods: UnavailablePeriod[];
+  selectedDates: {
+    arrival: string;
+    departure: string;
+  };
+  onDateRangeChange: (dates: {
     arrival: string;
     departure: string;
   }) => void;
@@ -37,53 +45,44 @@ function isSameDate(date1: Date, date2: Date) {
 function getMonthDays(
   year: number,
   month: number,
+  unavailablePeriods: UnavailablePeriod[],
 ): CalendarDay[] {
   const firstDayOfMonth = new Date(year, month, 1);
   const lastDayOfMonth = new Date(year, month + 1, 0);
 
   const firstWeekDay =
-    firstDayOfMonth.getDay() === 0
-      ? 6
-      : firstDayOfMonth.getDay() - 1;
+    (firstDayOfMonth.getDay() + 6) % 7;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
   const days: CalendarDay[] = [];
 
   for (let index = firstWeekDay; index > 0; index -= 1) {
-    const date = new Date(year, month, 1 - index);
-
     days.push({
-      date,
+      date: new Date(year, month, 1 - index),
       isCurrentMonth: false,
       status: "unavailable",
     });
   }
 
-  for (
-    let day = 1;
-    day <= lastDayOfMonth.getDate();
-    day += 1
-  ) {
+  for (let day = 1; day <= lastDayOfMonth.getDate(); day++) {
     const date = new Date(year, month, day);
 
-    /*
-     * TEMPORAIRE :
-     * on simule quelques indisponibilités.
-     * Cette logique disparaîtra quand on branchera l'API.
-     */
-    const unavailable =
-      day === 5 ||
-      day === 6 ||
-      day === 12 ||
-      day === 13 ||
-      day === 14 ||
-      day === 21;
+    const isPast = date < today;
+
+    const unavailable = isDateUnavailable(
+      formatDateForInput(date),
+      unavailablePeriods,
+    );
 
     days.push({
       date,
       isCurrentMonth: true,
-      status: unavailable
-        ? "unavailable"
-        : "available",
+      status:
+        isPast || unavailable
+          ? "unavailable"
+          : "available",
     });
   }
 
@@ -105,21 +104,35 @@ function getMonthDays(
 }
 
 export default function AvailabilityCalendar({
+  unavailablePeriods,
+  selectedDates,
   onDateRangeChange,
 }: AvailabilityCalendarProps) {
   const { t, i18n } = useTranslation();
 
   const today = new Date();
 
-  const [displayedDate, setDisplayedDate] = useState(
-    new Date(today.getFullYear(), today.getMonth(), 1),
-  );
+  const [displayedDate, setDisplayedDate] = useState(() => {
+  if (selectedDates.arrival) {
+    const [year, month] = selectedDates.arrival
+      .split("-")
+      .map(Number);
 
-  const [arrivalDate, setArrivalDate] =
-    useState<Date | null>(null);
+    return new Date(year, month - 1, 1);
+  }
 
-  const [departureDate, setDepartureDate] =
-    useState<Date | null>(null);
+  const today = new Date();
+
+  return new Date(today.getFullYear(), today.getMonth(), 1);
+});
+const [selectionError, setSelectionError] = useState<string | null>(null);
+const arrivalDate = selectedDates.arrival
+  ? new Date(`${selectedDates.arrival}T12:00:00`)
+  : null;
+
+const departureDate = selectedDates.departure
+  ? new Date(`${selectedDates.departure}T12:00:00`)
+  : null;
 
   const locale =
     i18n.language === "fr" ? "fr-FR" : "en-GB";
@@ -129,10 +142,19 @@ export default function AvailabilityCalendar({
       getMonthDays(
         displayedDate.getFullYear(),
         displayedDate.getMonth(),
+        unavailablePeriods,
       ),
-    [displayedDate],
+    [displayedDate, unavailablePeriods],
   );
+  const todayMonth = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  1,
+);
 
+const isCurrentMonthDisplayed =
+  displayedDate.getFullYear() === todayMonth.getFullYear() &&
+  displayedDate.getMonth() === todayMonth.getMonth();
   const monthLabel = new Intl.DateTimeFormat(locale, {
     month: "long",
     year: "numeric",
@@ -181,55 +203,43 @@ export default function AvailabilityCalendar({
     );
   };
 
-  const handleDateClick = (
-    date: Date,
-    isAvailable: boolean,
-  ) => {
-    if (!isAvailable) {
-      return;
-    }
-
-    /*
-     * Pas encore de date d'arrivée,
-     * ou une plage est déjà complète :
-     * on démarre une nouvelle sélection.
-     */
-    if (!arrivalDate || departureDate) {
-      setArrivalDate(date);
-      setDepartureDate(null);
-
-      onDateRangeChange?.({
-        arrival: formatDateForInput(date),
-        departure: "",
-      });
-
-      return;
-    }
-
-    /*
-     * Si la deuxième date choisie est avant
-     * la date d'arrivée, elle devient la nouvelle arrivée.
-     */
-    if (date <= arrivalDate) {
-      setArrivalDate(date);
-      setDepartureDate(null);
-
-      onDateRangeChange?.({
-        arrival: formatDateForInput(date),
-        departure: "",
-      });
-
-      return;
-    }
-
-    setDepartureDate(date);
-
-    onDateRangeChange?.({
-      arrival: formatDateForInput(arrivalDate),
-      departure: formatDateForInput(date),
+ const handleDateClick = (
+  date: Date,
+  isAvailable: boolean,
+) => {
+  if (!isAvailable) {
+    toast.error(t("booking.calendar.dateUnavailable"), {
+      id: "availability-error",
     });
-  };
+    return;
+  }
 
+  if (!arrivalDate || departureDate || date <= arrivalDate) {
+    onDateRangeChange({
+      arrival: formatDateForInput(date),
+      departure: "",
+    });
+
+    return;
+  }
+
+  const arrival = formatDateForInput(arrivalDate);
+  const departure = formatDateForInput(date);
+
+  if (!isRangeAvailable(arrival, departure, unavailablePeriods)) {
+    toast.error(t("booking.calendar.rangeUnavailable"), {
+      id: "availability-error",
+    });
+    setSelectionError(t("booking.calendar.rangeUnavailable"));
+    return;
+  }
+
+  onDateRangeChange({ arrival, departure });
+
+  toast.success(t("booking.search.available"), {
+    id: "availability-success",
+  });
+};
   return (
     <section
       className="availability-calendar"
@@ -240,9 +250,8 @@ export default function AvailabilityCalendar({
           type="button"
           className="availability-calendar__nav-button"
           onClick={handlePreviousMonth}
-          aria-label={t(
-            "booking.calendar.previousMonth",
-          )}
+          disabled={isCurrentMonthDisplayed}
+          aria-label={t("booking.calendar.previousMonth")}
         >
           ‹
         </button>
@@ -299,9 +308,9 @@ export default function AvailabilityCalendar({
 
             return (
               <button
-                key={date.toISOString()}
+                key={formatDateForInput(date)}
                 type="button"
-                disabled={!isAvailable}
+                aria-disabled={!isAvailable}
                 onClick={() =>
                   handleDateClick(
                     date,
@@ -360,6 +369,14 @@ export default function AvailabilityCalendar({
           },
         )}
       </div>
+      {selectionError && (
+  <p
+    className="availability-calendar__error"
+    role="alert"
+  >
+    {selectionError}
+  </p>
+)}
     </section>
   );
 }

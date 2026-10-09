@@ -1,9 +1,51 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+
+import { pricingsApi } from "../../api/service/pricings.api";
+import type { PricingPeriod } from "../../api/types/pricings.types";
+
+import PricingTables from "../../components/PricingTable";
 
 import "../../styles/prices.css";
 
 export default function PricesPage() {
   const { t } = useTranslation();
+
+  const [pricing, setPricing] = useState<PricingPeriod[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+   async function loadPricing() {
+  try {
+    setLoading(true);
+    setError(false);
+
+    const response = await pricingsApi.getAll({
+      signal: controller.signal,
+    });
+
+    if (!controller.signal.aborted) {
+      setPricing(response.pricing);
+    }
+  } catch (error) {
+    if (!controller.signal.aborted) {
+      console.error("PRICING API ERROR :", error);
+      setError(true);
+    }
+  } finally {
+    if (!controller.signal.aborted) {
+      setLoading(false);
+    }
+  }
+}
+
+    void loadPricing();
+
+    return () => controller.abort();
+  }, []);
 
   return (
     <section className="prices-page">
@@ -19,9 +61,13 @@ export default function PricesPage() {
         </div>
 
         <div className="prices-card__table-wrapper">
-          <div className="prices-card__table-placeholder">
-            {t("prices.tableComingSoon")}
-          </div>
+          {loading ? (
+            <p>{t("prices.loading")}</p>
+          ) : error ? (
+            <p role="alert">{t("prices.loadError")}</p>
+          ) : (
+            <PricingTables pricing={pricing} />
+          )}
         </div>
 
         <div className="prices-card__content prices-card__rules">

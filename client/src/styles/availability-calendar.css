@@ -174,7 +174,20 @@
 .availability-calendar__day--selected-end:hover {
   background: var(--color-primary-hover);
 }
-
+.availability-calendar__nav-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.availability-calendar__error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-left: 3px solid #b45309;
+  border-radius: 6px;
+  background: #fff8e8;
+  color: #92400e;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
 @media (max-width: 768px) {
   .availability-calendar {
     padding: var(--space-md);

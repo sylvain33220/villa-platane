@@ -1,23 +1,40 @@
 import { useTranslation } from "react-i18next";
 
+import type { Review } from "../api/types/reviews.types";
+
 import "../styles/reviews-list.css";
 
-export interface Review {
-  id: string;
-  authorName: string;
-  content: string;
-  rating?: number | null;
-  createdAt?: string | null;
+interface ReviewsListProps {
+  reviews: Review[];
 }
 
-interface ReviewsListProps {
-  reviews?: Review[];
+function formatReviewDate(value: string, locale: string) {
+  // MySQL renvoie YYYY-MM-DD HH:mm:ss.
+  // On extrait uniquement la date pour éviter
+  // les différences de parsing entre navigateurs.
+  const datePart = value.slice(0, 10);
+  const [year, month, day] = datePart.split("-").map(Number);
+
+  const date = new Date(year, month - 1, day);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "long",
+  }).format(date);
 }
 
 export default function ReviewsList({
-  reviews = [],
+  reviews,
 }: ReviewsListProps) {
   const { t, i18n } = useTranslation();
+
+  const locale = i18n.resolvedLanguage?.startsWith("en")
+    ? "en-GB"
+    : "fr-FR";
 
   if (reviews.length === 0) {
     return (
@@ -27,30 +44,23 @@ export default function ReviewsList({
     );
   }
 
-  const locale = i18n.language === "fr" ? "fr-FR" : "en-GB";
-
   return (
     <div className="reviews-list">
       {reviews.map((review) => (
         <article
-          key={review.id}
+          key={review.publicId}
           className="review-card"
         >
           <header className="review-card__header">
-            <strong className="review-card__author">
-              {review.authorName}
-            </strong>
+            <div className="review-card__identity">
+              <strong className="review-card__author">
+                {review.name}
+              </strong>
 
-            {review.rating != null && (
-              <span
-                className="review-card__rating"
-                aria-label={t("reviews.rating", {
-                  rating: review.rating,
-                })}
-              >
-                {"★".repeat(review.rating)}
-              </span>
-            )}
+              <h2 className="review-card__title">
+                {review.title}
+              </h2>
+            </div>
           </header>
 
           <p className="review-card__content">
@@ -60,12 +70,9 @@ export default function ReviewsList({
           {review.createdAt && (
             <time
               className="review-card__date"
-              dateTime={review.createdAt}
+              dateTime={review.createdAt.slice(0, 10)}
             >
-              {new Intl.DateTimeFormat(locale, {
-                year: "numeric",
-                month: "long",
-              }).format(new Date(review.createdAt))}
+              {formatReviewDate(review.createdAt, locale)}
             </time>
           )}
         </article>

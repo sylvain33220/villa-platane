@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import BookingEnquiryForm from "./BookingEnquiryForm";
-
+import type { UnavailablePeriod } from "../../api/types/availability.types";
 import "../../styles/booking-enquiry-modal.css";
 
 interface BookingEnquiryModalProps {
@@ -10,13 +10,24 @@ interface BookingEnquiryModalProps {
   onClose: () => void;
   arrival?: string;
   departure?: string;
+  unavailablePeriods: UnavailablePeriod[];
+  availabilityLoading: boolean;
+  availabilityError: boolean;
+  onDatesChange: (dates: {
+    arrival: string;
+    departure: string;
+  }) => void;
 }
 
 export default function BookingEnquiryModal({
-  isOpen,
+   isOpen,
   onClose,
   arrival,
   departure,
+  unavailablePeriods,
+  availabilityLoading,
+  availabilityError,
+  onDatesChange,
 }: BookingEnquiryModalProps) {
   const { t } = useTranslation();
 
@@ -75,10 +86,14 @@ export default function BookingEnquiryModal({
         </div>
 
         <BookingEnquiryForm
-          key={`${arrival ?? ""}-${departure ?? ""}`}
+
           onCancel={onClose}
           initialArrival={arrival}
           initialDeparture={departure}
+          unavailablePeriods={unavailablePeriods}
+          availabilityLoading={availabilityLoading}
+          availabilityError={availabilityError}
+          onDatesChange={onDatesChange}
         />
       </div>
     </div>

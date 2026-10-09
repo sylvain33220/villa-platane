@@ -1,28 +1,55 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 import "../../styles/availability-search.css";
 
 interface AvailabilitySearchProps {
-  onSearch?: (arrival: string, departure: string) => void;
+  arrival: string;
+  departure: string;
+  onSearch: (arrival: string, departure: string) => void;
 }
 
 export default function AvailabilitySearch({
+  arrival,
+  departure,
   onSearch,
 }: AvailabilitySearchProps) {
   const { t } = useTranslation();
 
-  const [arrival, setArrival] = useState("");
-  const [departure, setDeparture] = useState("");
+  const [draftArrival, setDraftArrival] = useState(arrival);
+  const [draftDeparture, setDraftDeparture] = useState(departure);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+
+
+  const today = (() => {
+    const date = new Date();
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  })();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!arrival || !departure) {
+    if (!draftArrival || !draftDeparture) return;
+
+    if (
+      draftArrival < today ||
+      draftDeparture <= draftArrival
+    ) {
+      toast.error(t("booking.calendar.invalidRange"), {
+        id: "availability-error",
+      });
+
       return;
     }
 
-    onSearch?.(arrival, departure);
+    onSearch(draftArrival, draftDeparture);
   };
 
   return (
@@ -36,8 +63,17 @@ export default function AvailabilitySearch({
 
           <input
             type="date"
-            value={arrival}
-            onChange={(event) => setArrival(event.target.value)}
+            value={draftArrival}
+            min={today}
+            onChange={(event) => {
+              const value = event.target.value;
+
+              setDraftArrival(value);
+
+              if (draftDeparture && draftDeparture <= value) {
+                setDraftDeparture("");
+              }
+            }}
           />
         </label>
 
@@ -46,9 +82,11 @@ export default function AvailabilitySearch({
 
           <input
             type="date"
-            value={departure}
-            min={arrival || undefined}
-            onChange={(event) => setDeparture(event.target.value)}
+            value={draftDeparture}
+            min={draftArrival || today}
+            onChange={(event) =>
+              setDraftDeparture(event.target.value)
+            }
           />
         </label>
       </div>
@@ -56,7 +94,7 @@ export default function AvailabilitySearch({
       <button
         type="submit"
         className="availability-search__submit"
-        disabled={!arrival || !departure}
+        disabled={!draftArrival || !draftDeparture}
       >
         {t("booking.search.submit")}
       </button>

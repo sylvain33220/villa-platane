@@ -106,6 +106,8 @@
   "title": "Tarifs",
   "intro": "Les tarifs varient selon la saison et la durée du séjour. Le détail des périodes et des prix sera affiché dans le tableau ci-dessous.",
   "tableComingSoon": "Tableau des tarifs",
+  "loading": "Chargement des tarifs...",
+  "loadError": "Impossible de charger les tarifs pour le moment.",
   "conditions": {
     "title": "Conditions de réservation",
     "minimumStay": "Les réservations sont d’un minimum de 3 nuits hors haute saison.",
@@ -120,10 +122,13 @@
 },
 "reviews": {
   "title": "Avis des voyageurs",
+  "loading": "Chargement des avis...",
+  "loadError": "Impossible de charger les avis pour le moment.",
   "tabs": {
     "ariaLabel": "Avis et questions fréquentes",
     "reviews": "Avis",
-    "faq": "Questions fréquentes"
+    "faq": "Questions fréquentes",
+    "writeReview": "Laisser un avis"
   },
    "empty": "Aucun avis n’est disponible pour le moment.",
   "rating": "{{rating}} étoiles sur 5",
@@ -180,8 +185,19 @@
     "question": "Ai-je besoin d'une voiture ?",
     "answer": "Une voiture est recommandée car Villa Platane se trouve à environ 3 km d'Eymet et la région environnante est principalement rurale. Les non-conducteurs sont les bienvenus et le transport peut être organisé à l'avance si nécessaire. Des vélos peuvent également être loués à proximité."
   }
+},
+"form": {
+  "title": "Partagez votre expérience",
+  "intro": "Vous avez séjourné à Villa Platane ? Partagez votre expérience avec nos futurs visiteurs. Votre avis sera publié après validation.",
+  "name": "Votre nom",
+  "reviewTitle": "Titre de votre avis",
+  "content": "Votre témoignage",
+  "submit": "Envoyer mon avis",
+  "submitting": "Envoi en cours...",
+  "success": "Merci pour votre témoignage ! Votre avis a bien été envoyé et sera publié après validation.",
+  "submitError": "Impossible d'envoyer votre avis pour le moment. Veuillez réessayer.",
+  "validationError": "Veuillez renseigner un nom, un titre et un témoignage valides."
 }
-
 },
 "booking": {
   "title": "Disponibilités et réservation",
@@ -203,13 +219,23 @@
     "unavailableDate": "Le {{date}} est indisponible",
     "previousMonth": "Mois précédent",
     "nextMonth": "Mois suivant",
-    "legend": "Légende des disponibilités"
+    "legend": "Légende des disponibilités",
+    "rangeUnavailable": "Cette période contient des dates indisponibles. Veuillez choisir une autre date de départ.",
+    "dateUnavailable": "Cette date est indisponible. Veuillez sélectionner une autre date.",
+    "rangeSelected": "Vous avez sélectionné la période du {{arrival}} au {{departure}}.",
+    "invalidRange": "Veuillez sélectionner une période valide avec une date de départ postérieure à la date d'arrivée."
+
   },
   "enquiry": {
     "open": "Demander une disponibilité",
     "title": "Demande de disponibilité",
-    "name": "Nom et prénom",
+    "firstName": "Prénom",
+    "lastName": "Nom",
     "email": "E-mail",
+    "phone":"Téléphone (facultatif)",
+    "submitting": "Envoi en cours...",
+    "success":"Votre demande de réservation a bien été envoyée ! Nous vous contacterons pour la confirmer.",
+    "submitError":"Une erreur est survenue lors de l’envoi de votre demande. Veuillez réessayer plus tard.",
     "arrival": "Date d’arrivée",
     "departure": "Date de départ",
     "adults": "Nombre d’adultes",
@@ -217,8 +243,13 @@
     "comment": "Commentaire",
     "submit": "Envoyer la demande",
     "cancel": "Annuler",
-    "close": "Fermer"
-  }
+    "close": "Fermer",
+    "invalidGuests": "Le gîte peut accueillir jusqu'à 6 personnes au total, avec au moins un adulte."
+  },
+  "availability": {
+  "loading": "Chargement des disponibilités...",
+  "error": "Impossible de charger les disponibilités pour le moment."
+}
 },
 "contact": {
   "title": "Contact & localisation",

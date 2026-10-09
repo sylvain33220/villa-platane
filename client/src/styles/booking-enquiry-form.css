@@ -104,7 +104,10 @@
 .booking-enquiry-form__submit:hover {
   background: var(--color-primary-hover);
 }
-
+.booking-enquiry-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 @media (max-width: 768px) {
   .booking-modal {
     align-items: flex-end;

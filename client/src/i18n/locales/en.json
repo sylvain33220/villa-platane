@@ -106,6 +106,8 @@
   "title": "Prices",
   "intro": "Rates vary depending on the season and length of stay. The detailed tariff table will be displayed below.",
   "tableComingSoon": "Pricing table",
+  "loading": "Loading prices...",
+  "loadError": "Unable to load prices at the moment.",
   "conditions": {
     "title": "Booking conditions",
     "minimumStay": "Bookings are for a minimum of 3 nights outside peak season.",
@@ -120,10 +122,13 @@
 },
 "reviews": {
   "title": "Guest reviews",
+  "loading": "Loading reviews...",
+  "loadError": "Unable to load reviews at the moment.",
   "tabs": {
     "ariaLabel": "Reviews and frequently asked questions",
     "reviews": "Reviews",
-    "faq": "Questions & FAQs"
+    "faq": "Questions & FAQs",
+    "writeReview": "Leave a review"
   },
     "empty": "Aucun avis n’est disponible pour le moment.",
   "rating": "{{rating}} étoiles sur 5",
@@ -181,7 +186,18 @@
     "answer": "A car is recommended because Villa Platane is around 3 km from Eymet and the surrounding area is mainly rural. Non-drivers are welcome and transport may be arranged in advance when required. Bicycles can also be hired nearby."
   }
 },
-  "list":""
+"form": {
+  "title": "Share your experience",
+  "intro": "Have you stayed at Villa Platane? Share your experience with future guests. Your review will be published after approval.",
+  "name": "Your name",
+  "reviewTitle": "Review title",
+  "content": "Your review",
+  "submit": "Submit my review",
+  "submitting": "Submitting...",
+  "success": "Thank you for your feedback! Your review has been submitted and will be published after approval.",
+  "submitError": "Unable to submit your review at the moment. Please try again.",
+  "validationError": "Please enter a valid name, title and review."
+}
 },
 "booking": {
   "title": "Availability & Booking",
@@ -203,13 +219,22 @@
     "unavailableDate": "{{date}} is unavailable",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
-    "legend": "Availability legend"
+    "legend": "Availability legend",
+    "rangeUnavailable": "This period includes unavailable dates. Please choose another departure date.",
+    "dateUnavailable": "This date is unavailable. Please select another date.",
+    "rangeSelected": "You have selected the period from {{arrival}} to {{departure}}.",
+    "invalidRange": "Please select a valid date range with a departure date after the arrival date."
   },
   "enquiry": {
     "open": "Enquire about availability",
     "title": "Availability enquiry",
-    "name": "Name",
+    "firstName": "First name",
+    "lastName": "Last name",
     "email": "E-mail",
+    "phone":"Téléphone (facultatif)",
+    "submitting": "Submitting...",
+    "success":"Your booking enquiry has been successfully sent! We will contact you to confirm it.",
+    "submitError":"An error occurred while sending your enquiry. Please try again later.",
     "arrival": "Date of arrival",
     "departure": "Date of departure",
     "adults": "Number of adults",
@@ -217,8 +242,13 @@
     "comment": "Comment",
     "submit": "Send enquiry",
     "cancel": "Cancel",
-    "close": "Close"
-  }
+    "close": "Close",
+    "invalidGuests": "The property accommodates up to 6 guests in total, including at least one adult."
+  },
+  "availability": {
+  "loading": "Loading availability...",
+  "error": "Unable to load availability at the moment."
+}
 },
 "contact": {
   "title": "Contact & Location",

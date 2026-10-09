@@ -6,6 +6,7 @@ import {
 
 import PublicLayout from "../layouts/PublicLayout";
 import AdminLayout from "../layouts/AdminLayout";
+import { Toaster } from "sonner";
 
 const HomePage = lazy(() => import("../pages/public/HomePage"));
 const GitePage = lazy(() => import("../pages/public/GitePage"));
@@ -54,8 +55,18 @@ const router = createBrowserRouter([
 
 export default function AppRouter() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <RouterProvider router={router} />
-    </Suspense>
+    <>
+      <Suspense fallback={<div>Loading...</div>}>
+        <RouterProvider router={router} />
+      </Suspense>
+
+      <Toaster
+        position="top-center"
+        richColors
+        closeButton
+        duration={3500}
+        
+      />
+    </>
   );
 }
