@@ -4,7 +4,7 @@ import type {
   ApiErrorResponse,
 } from "./api.types";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL as string | undefined;
 
 if (!API_URL) {
   throw new Error("VITE_API_URL is not configured");
@@ -18,6 +18,12 @@ async function request<T>(
   endpoint: string,
   options: ApiRequestOptions = {},
 ): Promise<T> {
+   if (!API_URL) {
+    throw new ApiError(
+      "API is not configured",
+      503,
+    );
+  }
   const { body, headers, ...rest } = options;
 
   const response = await fetch(
