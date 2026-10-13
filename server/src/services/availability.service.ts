@@ -26,7 +26,7 @@ export const getUnavailablePeriods = async (): Promise<
         end_date,
         'reservation' AS type
       FROM reservations
-      WHERE status IN ('pending', 'confirmed')
+      WHERE status ="confirmed"
 
       UNION ALL
 

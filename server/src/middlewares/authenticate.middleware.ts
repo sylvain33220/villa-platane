@@ -1,19 +1,19 @@
 import type { RequestHandler } from "express";
-import { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
-
+import {
+  JsonWebTokenError,
+  TokenExpiredError,
+} from "jsonwebtoken";
+import { AUTH_COOKIE_NAME } from "../config/auth-cookie";
 import { AppError } from "../utils/AppError";
 import { verifyAccessToken } from "../utils/jwt";
 
 export const authenticate: RequestHandler = (req, _res, next) => {
-  const authorization = req.headers.authorization;
+    console.log("COOKIE HEADER:", req.headers.cookie);
+  console.log("PARSED COOKIES:", Object.keys(req.cookies ?? {}));
+  console.log("COOKIE NAME:", AUTH_COOKIE_NAME);
+  const token = req.cookies?.[AUTH_COOKIE_NAME];
 
-  if (!authorization?.startsWith("Bearer ")) {
-    return next(new AppError("Authentication required", 401));
-  }
-
-  const token = authorization.slice(7).trim();
-
-  if (!token) {
+  if (typeof token !== "string" || !token) {
     return next(new AppError("Authentication required", 401));
   }
 

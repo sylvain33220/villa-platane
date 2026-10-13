@@ -1,5 +1,14 @@
 import { RowDataPacket } from "mysql2";
+import type { PricingDetails } from "../services/reservation-pricing.service";
+const parseNullableAmount = (
+  value: string | number | null,
+): number | null => {
+  if (value === null) return null;
 
+  const amount = Number(value);
+
+  return Number.isFinite(amount) ? amount : null;
+};
 export interface Reservation {
   id: number;
   publicId: string;
@@ -14,16 +23,22 @@ export interface Reservation {
   status: ReservationStatus;
   source: ReservationSource;
   language: ReservationLanguage;
-  currency: string;
-  accommodationAmount: number;
-  touristTaxAmount: number;
-  extraAmount: number;
-  totalAmount: number;
+
+  currency: string | null;
+  pricingStatus: ReservationPricingStatus;
+  pricingDetails: PricingDetails | null;
+  accommodationAmount: number | null;
+  touristTaxAmount: number | null;
+  extraAmount: number | null;
+  totalAmount: number | null;
+
   notes: string | null;
   createdAt: string;
   updatedAt: string;
 }
-
+export type ReservationPricingStatus =
+  | "calculated"
+  | "manual";
 export interface CreateReservationInput {
   startDate: string;
   endDate: string;
@@ -31,16 +46,23 @@ export interface CreateReservationInput {
   guestLastName: string;
   guestEmail: string;
   guestPhone?: string | null;
+
   adults: number;
   children?: number;
+
   status?: ReservationStatus;
   source?: ReservationSource;
   language?: ReservationLanguage;
+
   currency?: string;
-  accommodationAmount?: number;
-  touristTaxAmount?: number;
-  extraAmount?: number;
-  totalAmount?: number;
+
+  pricingStatus?: ReservationPricingStatus;
+  pricingDetails?: PricingDetails | null;
+  accommodationAmount?: number | null;
+  touristTaxAmount?: number | null;
+  extraAmount?: number | null;
+  totalAmount?: number | null;
+
   notes?: string | null;
 }
 
@@ -57,10 +79,14 @@ export interface UpdateReservationInput {
   source?: ReservationSource;
   language?: ReservationLanguage;
   currency?: string;
-  accommodationAmount?: number;
-  touristTaxAmount?: number;
-  extraAmount?: number;
-  totalAmount?: number;
+
+  pricingStatus?: ReservationPricingStatus;
+  pricingDetails?: PricingDetails | null;
+  accommodationAmount?: number | null;
+  touristTaxAmount?: number | null;
+  extraAmount?: number | null;
+  totalAmount?: number | null;
+
   notes?: string | null;
 }
 
@@ -79,6 +105,8 @@ export interface ReservationRow extends RowDataPacket {
   source: ReservationSource;
   language?: ReservationLanguage;
   currency: string;
+  pricing_status: ReservationPricingStatus;
+  pricing_details: string | PricingDetails | null;
   accommodation_amount: string | number;
   tourist_tax_amount: string | number;
   extra_amount: string | number;
@@ -86,8 +114,23 @@ export interface ReservationRow extends RowDataPacket {
   notes: string | null;
   created_at: string;
   updated_at: string;
+  
 }
+const parsePricingDetails = (
+  value: string | PricingDetails | null,
+): PricingDetails | null => {
+  if (value === null) return null;
 
+  if (typeof value === "string") {
+    try {
+      return JSON.parse(value) as PricingDetails;
+    } catch {
+      return null;
+    }
+  }
+
+  return value;
+};
 export const mapReservation = (
   row: ReservationRow,
 ): Reservation => ({
@@ -101,14 +144,26 @@ export const mapReservation = (
   guestPhone: row.guest_phone,
   adults: row.adults,
   children: row.children,
-  status: row.status as ReservationStatus,
-  source: row.source as ReservationSource,
-  language: row.language as ReservationLanguage,
+  status: row.status,
+  source: row.source,
+  language: row.language ?? "en",
   currency: row.currency,
-  accommodationAmount: Number(row.accommodation_amount),
-  touristTaxAmount: Number(row.tourist_tax_amount),
-  extraAmount: Number(row.extra_amount),
-  totalAmount: Number(row.total_amount),
+
+  pricingStatus: row.pricing_status,
+  pricingDetails: parsePricingDetails(row.pricing_details),
+  accommodationAmount: parseNullableAmount(
+  row.accommodation_amount,
+  ),
+  touristTaxAmount: parseNullableAmount(
+    row.tourist_tax_amount,
+  ),
+  extraAmount: parseNullableAmount(
+    row.extra_amount,
+  ),
+  totalAmount: parseNullableAmount(
+    row.total_amount,
+  ),
+
   notes: row.notes,
   createdAt: row.created_at,
   updatedAt: row.updated_at,
@@ -140,6 +195,7 @@ export interface CreatePublicReservationInput {
   children?: number;
   notes?: string | null;
   language: ReservationLanguage;
+  pricingDetails?: PricingDetails | null;
 }
 
 export const RESERVATION_LANGUAGES = [

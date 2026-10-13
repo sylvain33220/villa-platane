@@ -5,7 +5,7 @@ import {
   ResultSetHeader,
   RowDataPacket,
 } from "mysql2";
-
+import type { PoolConnection } from "mysql2/promise";
 import { db as database } from "../config/database";
 import { AppError } from "../utils/AppError";
 
@@ -38,8 +38,10 @@ export const getPayments = async (): Promise<Payment[]> => {
 
 export const getPaymentByPublicId = async (
   publicId: string,
+  connection?: PoolConnection,
 ): Promise<Payment | null> => {
-  const [rows] = await database.execute<RowDataPacket[]>(
+  const executor = connection ?? database;
+  const [rows] = await executor.execute<RowDataPacket[]>(
     `
       SELECT
         id,
@@ -98,7 +100,9 @@ export const getPaymentsByReservationId = async (
 
 export const createPayment = async (
   input: CreatePaymentInput,
+  connection?: PoolConnection,
 ): Promise<Payment> => {
+  const executor = connection ?? database;
   const {
     reservationId,
     provider = "manual",
@@ -113,7 +117,7 @@ export const createPayment = async (
 
   const publicId = randomUUID();
 
-  const [result] = await database.execute<ResultSetHeader>(
+  const [result] = await executor.execute<ResultSetHeader>(
     `
       INSERT INTO payments (
         public_id,
@@ -153,7 +157,7 @@ export const createPayment = async (
   }
 
   const payment =
-    await getPaymentByPublicId(publicId);
+    await getPaymentByPublicId(publicId, connection);
 
   if (!payment) {
     throw new AppError(
@@ -275,8 +279,10 @@ export const createPaymentForConfirmedReservation = async (
   reservationId: number,
   amount: number,
   currency: string,
+  connection?: PoolConnection,
 ): Promise<Payment> => {
-  const [rows] = await database.execute<RowDataPacket[]>(
+   const executor = connection ?? database;
+  const [rows] = await executor.execute<RowDataPacket[]>(
     `
       SELECT
         id,
@@ -312,5 +318,6 @@ export const createPaymentForConfirmedReservation = async (
     status: "pending",
     currency,
     amount,
-  });
+  }, connection);
+  
 };

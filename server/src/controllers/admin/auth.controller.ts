@@ -1,17 +1,32 @@
 import type { RequestHandler } from "express";
 
-import { loginAdmin, getAuthenticatedAdmin } from "../../services/auth.service";
+import {
+  loginAdmin,
+  getAuthenticatedAdmin,
+} from "../../services/auth.service";
+import {
+  AUTH_COOKIE_NAME,
+  authCookieOptions,
+} from "../../config/auth-cookie";
 import { AppError } from "../../utils/AppError";
+
 
 export const login: RequestHandler = async (req, res, next) => {
   try {
-    const result = await loginAdmin(req.body);
+    const { accessToken, user } = await loginAdmin(req.body);
 
-    return res.status(200).json(result);
+    res.cookie(
+      AUTH_COOKIE_NAME,
+      accessToken,
+      authCookieOptions,
+    );
+
+    return res.status(200).json({ user });
   } catch (error) {
     return next(error);
   }
 };
+
 export const me: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) {
@@ -26,4 +41,10 @@ export const me: RequestHandler = async (req, res, next) => {
   } catch (error) {
     return next(error);
   }
+};
+
+export const logout: RequestHandler = (_req, res) => {
+  res.clearCookie(AUTH_COOKIE_NAME, authCookieOptions);
+
+  return res.status(204).send();
 };

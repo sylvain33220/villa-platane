@@ -8,7 +8,12 @@ import {
   RESERVATION_STATUSES,
 } from "../tools/reservations.tools";
 
-const dateSchema = Joi.date().iso();
+const dateSchema = Joi.string()
+  .pattern(/^\d{4}-\d{2}-\d{2}$/)
+  .messages({
+    "string.pattern.base":
+      "Date must use YYYY-MM-DD format",
+  });
 
 const amountSchema = Joi.number()
   .precision(2)
@@ -17,9 +22,7 @@ const amountSchema = Joi.number()
 export const createReservationSchema = Joi.object({
   startDate: dateSchema.required(),
 
-  endDate: dateSchema
-    .greater(Joi.ref("startDate"))
-    .required(),
+  endDate: dateSchema.required(),
 
   guestFirstName: Joi.string()
     .trim()
@@ -153,3 +156,4 @@ export const updateReservationSchema = Joi.object({
     .allow(null, "")
     .optional(),
 }).min(1);
+

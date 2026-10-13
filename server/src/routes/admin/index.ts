@@ -7,7 +7,11 @@ import adminAvaibilityRoutes from "./availability-blocks.routes";
 import reservationsRoutes from "./reservations.routes";
 import paymentRoutes from "./payments.routes";
 import statsRoutes from "./stats.routes";
+import { csrfProtection } from "../../middlewares/csrf.middleware";
+
 const router = Router();
+
+router.use(csrfProtection);
 
 router.use("/auth", authRoutes);
 
