@@ -103,7 +103,17 @@ export default function BookingPage() {
 
     return () => controller.abort();
   }, []);
+const refreshAvailability = async () => {
+  try {
+    const response = await availabilityApi.getAll();
 
+    setUnavailablePeriods(
+      response.data.unavailablePeriods,
+    );
+  } catch (error) {
+    console.error("Availability refresh error:", error);
+  }
+};
   return (
     <>
       <section className="booking-page">
@@ -164,6 +174,7 @@ export default function BookingPage() {
         availabilityLoading={loading}
         availabilityError={error}
         onDatesChange={setSelectedDates}
+        onReservationCreated={refreshAvailability}
       />
     </>
   );

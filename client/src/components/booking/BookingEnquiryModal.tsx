@@ -17,10 +17,11 @@ interface BookingEnquiryModalProps {
     arrival: string;
     departure: string;
   }) => void;
+  onReservationCreated: () => void;
 }
 
 export default function BookingEnquiryModal({
-   isOpen,
+  isOpen,
   onClose,
   arrival,
   departure,
@@ -28,6 +29,7 @@ export default function BookingEnquiryModal({
   availabilityLoading,
   availabilityError,
   onDatesChange,
+  onReservationCreated,
 }: BookingEnquiryModalProps) {
   const { t } = useTranslation();
 
@@ -86,7 +88,6 @@ export default function BookingEnquiryModal({
         </div>
 
         <BookingEnquiryForm
-
           onCancel={onClose}
           initialArrival={arrival}
           initialDeparture={departure}
@@ -94,6 +95,7 @@ export default function BookingEnquiryModal({
           availabilityLoading={availabilityLoading}
           availabilityError={availabilityError}
           onDatesChange={onDatesChange}
+          onReservationCreated={onReservationCreated}
         />
       </div>
     </div>

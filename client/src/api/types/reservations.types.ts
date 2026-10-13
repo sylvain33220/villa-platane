@@ -30,3 +30,43 @@ export interface CreateReservationPayload {
   notes?: string | null;
   language: "fr" | "en";
 }
+
+export interface PricingDetails {
+  nights: number;
+  baseGuests: number;
+  totalGuests: number;
+  extraGuests: number;
+  baseRate: number;
+  extraGuestFee: number;
+  extraGuestAmount: number;
+}
+
+export interface PricingQuote {
+  status: "calculated" | "manual";
+  accommodationAmount: number | null;
+  touristTaxAmount: number | null;
+  totalAmount: number | null;
+  currency: "EUR";
+  nights: number;
+  pricingDetails: PricingDetails | null;
+  reason?: string;
+}
+
+export interface ReservationQuoteInput {
+  startDate: string;
+  endDate: string;
+  adults: number;
+  children: number;
+}
+
+export interface ReservationQuoteResponse {
+  status: "success";
+  data: {
+    quote: PricingQuote;
+  };
+}
+
+export type QuoteErrorCode =
+  | "MIN_STAY_3_NIGHTS"
+  | "HIGH_SEASON_7_NIGHTS"
+  | "UNKNOWN";

@@ -243,7 +243,25 @@
     "submit": "Send enquiry",
     "cancel": "Cancel",
     "close": "Close",
-    "invalidGuests": "The property accommodates up to 6 guests in total, including at least one adult."
+    "invalidGuests": "The property accommodates up to 6 guests in total, including at least one adult.",
+    "quote": {
+      "title": "Your stay estimate",
+      "loading": "Calculating your stay price...",
+      "error": "Pricing is temporarily unavailable. You can still send your enquiry.",
+      "manual": "Price on request. The owner will confirm the cost of your stay.",
+      "selectDates": "Select your dates and the number of guests to see an estimate.",
+      "accommodation_one": "Accommodation · {{nights}} night",
+      "accommodation_other": "Accommodation · {{nights}} nights",
+      "additionalGuests_one": "{{count}} additional guest × {{fee}}",
+      "additionalGuests_other": "{{count}} additional guests × {{fee}}",
+      "accommodationTotal": "Accommodation total",
+      "touristTax": "Tourist tax",
+      "total": "Estimated total",
+      "disclaimer": "Indicative price, subject to confirmation by the owner.",
+      "minStay": "A minimum stay of 3 nights is required outside high season.",
+      "highSeasonMinStay": "During high season, bookings must be for complete weeks, Saturday to Saturday, with a minimum of 7 nights."
+    }
+  
   },
   "availability": {
   "loading": "Loading availability...",
@@ -271,7 +289,8 @@
   "legal": {
     "title": "Legal information",
     "siret": "SIRET: 899 988 885 00013",
-    "mediation": "Villa Platane subscribes to a mediation service."
+    "mediation": "Villa Platane subscribes to a mediation service.",
+    "acceptation":"Bookings are subject to acceptance of our ‘Terms and Conditions’ and the completion of registration details for all guests."
   },
   "directions": {
     "title": "Directions to Villa Platane",

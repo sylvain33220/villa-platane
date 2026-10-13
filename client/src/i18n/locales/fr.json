@@ -244,7 +244,24 @@
     "submit": "Envoyer la demande",
     "cancel": "Annuler",
     "close": "Fermer",
-    "invalidGuests": "Le gîte peut accueillir jusqu'à 6 personnes au total, avec au moins un adulte."
+    "invalidGuests": "Le gîte peut accueillir jusqu'à 6 personnes au total, avec au moins un adulte.",
+    "quote": {
+    "title": "Estimation de votre séjour",
+    "loading": "Calcul du tarif en cours...",
+    "error": "Le tarif n'est pas disponible pour le moment. Vous pouvez envoyer votre demande.",
+    "manual": "Tarif sur demande. Le propriétaire vous communiquera le montant du séjour.",
+    "selectDates": "Sélectionnez vos dates et le nombre de voyageurs pour obtenir une estimation.",
+    "accommodation_one": "Hébergement · {{nights}} nuit",
+    "accommodation_other": "Hébergement · {{nights}} nuits",
+    "additionalGuests_one": "{{count}} personne supplémentaire × {{fee}}",
+    "additionalGuests_other": "{{count}} personnes supplémentaires × {{fee}}",
+    "accommodationTotal": "Total hébergement",
+    "touristTax": "Taxe de séjour",
+    "total": "Total estimé",
+    "disclaimer": "Montant indicatif, sous réserve de confirmation du propriétaire.",
+    "minStay": "Un séjour minimum de 3 nuits est requis hors haute saison.",
+    "highSeasonMinStay": "En haute saison, les réservations doivent être de 7 nuits minimum, du samedi au samedi, par semaines complètes."
+  }
   },
   "availability": {
   "loading": "Chargement des disponibilités...",
@@ -272,7 +289,8 @@
   "legal": {
     "title": "Informations légales",
     "siret": "SIRET : 899 988 885 00013",
-    "mediation": "Villa Platane adhère à un service de médiation."
+    "mediation": "Villa Platane adhère à un service de médiation.",
+    "acceptation":"Les réservations sont soumises à l’acceptation de nos Conditions Générales ainsi qu’à la transmission des informations d’enregistrement de l’ensemble des voyageurs."
   },
   "directions": {
     "title": "Itinéraire vers Villa Platane",

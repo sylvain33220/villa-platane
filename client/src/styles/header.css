@@ -134,4 +134,9 @@
   .mobile-navigation--open .main-navigation {
     padding-bottom: var(--space-sm);
   }
+  .site-header__actions {
+    gap: var(--space-xs);
+    flex-direction: column;
+    margin-top: 0.5rem;
+  }
 }

@@ -7,7 +7,8 @@ import {
 import PublicLayout from "../layouts/PublicLayout";
 import AdminLayout from "../layouts/AdminLayout";
 import { Toaster } from "sonner";
-
+import AdminAuthProvider from "../contexts/AdminAuthProvider";
+import AdminProtectedRoute from "../components/admin/AdminProtectedRoute";
 const HomePage = lazy(() => import("../pages/public/HomePage"));
 const GitePage = lazy(() => import("../pages/public/GitePage"));
 const GroundsPage = lazy(() => import("../pages/public/GroundsPage"));
@@ -18,11 +19,12 @@ const PricesPage = lazy(() => import("../pages/public/PricesPage"));
 const BookingPage = lazy(() => import("../pages/public/BookingPage"));
 const ContactPage = lazy(() => import("../pages/public/ContactPage"));
 const ReviewsPage = lazy(() => import("../pages/public/ReviewsPage"));
-const LoginPage = lazy(() => import("../pages/admin/LoginPage"));
-const DashboardPage = lazy(
-  () => import("../pages/admin/DashboardPage"),
-);
-
+const LoginPage = lazy(() => import("../pages/admin/AdminLoginPage"));
+const DashboardPage = lazy( () => import("../pages/admin/AdminDashboardPage"),);
+const AdminCalendarPage = lazy( () => import("../pages/admin/AdminCalendarPage"),);
+const AdminReservationsPage = lazy( () => import("../pages/admin/AdminReservationsPage"),);
+const AdminReviewsPage = lazy( () => import("../pages/admin/AdminReviewsPage"),);
+const AdminPricingPage = lazy( () => import("../pages/admin/AdminPricingPage"),);
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 
 const router = createBrowserRouter([
@@ -48,6 +50,37 @@ const router = createBrowserRouter([
     ],
   },
   {
+  element: <AdminProtectedRoute />,
+  children: [
+    {
+      path: "/admin",
+      element: <AdminLayout />,
+      children: [
+        {
+          index: true,
+          element: <DashboardPage />,
+        },
+        {
+          path: "reservations",
+          element: <AdminReservationsPage />,
+        },
+        {
+          path: "calendar",
+          element: <AdminCalendarPage />,
+        },
+        {
+          path: "prices",
+          element: <AdminPricingPage />,
+        },
+        {
+          path: "reviews",
+          element: <AdminReviewsPage />,
+        },
+      ],
+    },
+  ],
+},
+  {
     path: "*",
     element: <NotFoundPage />,
   },
@@ -56,6 +89,7 @@ const router = createBrowserRouter([
 export default function AppRouter() {
   return (
     <>
+    <AdminAuthProvider>
       <Suspense fallback={<div>Loading...</div>}>
         <RouterProvider router={router} />
       </Suspense>
@@ -65,8 +99,8 @@ export default function AppRouter() {
         richColors
         closeButton
         duration={3500}
-        
       />
+      </AdminAuthProvider>
     </>
   );
 }

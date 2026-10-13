@@ -40,3 +40,14 @@
 
   background: rgba(95, 150, 84, 0.14);
 }
+@media(max-width: 768px) {
+  .language-switcher {
+    gap: 0.25rem;
+  }
+
+  .language-switcher__button {
+    width: 32px;
+    height: 32px;
+    font-size: 1.15rem;
+  }
+}

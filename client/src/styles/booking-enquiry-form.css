@@ -108,6 +108,60 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+.booking-enquiry-form__quote {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(80, 100, 60, 0.2);
+  border-radius: 12px;
+  background: rgba(204, 220, 170, 0.12);
+}
+
+.booking-enquiry-form__quote h3 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.booking-enquiry-form__quote-row,
+.booking-enquiry-form__quote-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.booking-enquiry-form__quote-row span {
+  flex: 1;
+}
+
+.booking-enquiry-form__quote-row strong,
+.booking-enquiry-form__quote-total strong {
+  white-space: nowrap;
+}
+
+.booking-enquiry-form__quote-total {
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(80, 100, 60, 0.25);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.booking-enquiry-form__quote-notice {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+  .booking-enquiry-form__quote {
+    padding: 16px;
+  }
+
+  .booking-enquiry-form__quote-row {
+    font-size: 0.9rem;
+  }
+}
 @media (max-width: 768px) {
   .booking-modal {
     align-items: flex-end;

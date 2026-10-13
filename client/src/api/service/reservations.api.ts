@@ -3,6 +3,8 @@ import { apiClient } from "../api-client";
 import type {
   CreateReservationPayload,
   CreateReservationResponse,
+  ReservationQuoteInput,
+  ReservationQuoteResponse,
 } from "../types/reservations.types";
 
 export const reservationsApi = {
@@ -11,4 +13,9 @@ export const reservationsApi = {
       "/public/reservations",
       payload,
     ),
+    getQuote: (payload: ReservationQuoteInput) =>
+  apiClient.post<ReservationQuoteResponse>(
+    "/public/reservations/quote",
+    payload,
+  ),
 };

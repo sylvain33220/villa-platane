@@ -42,6 +42,7 @@ export default function ContactPage() {
 
               <p>{t("contact.legal.siret")}</p>
               <p>{t("contact.legal.mediation")}</p>
+              <p>{t("contact.legal.acceptation")}</p>
             </section>
           </div>
         </article>
