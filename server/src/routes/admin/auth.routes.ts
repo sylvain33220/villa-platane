@@ -7,10 +7,10 @@ import { loginSchema } from "../../validator/auth.validator";
 import { csrfProtection } from "../../middlewares/csrf.middleware";
 const router = Router();
 
-router.get("/me", authenticate,me );
+router.get("/me", authenticate, me);
 
 router.post("/login", csrfProtection, validate(loginSchema), login);
 
-router.post("/logout",csrfProtection, authenticate, logout);
+router.post("/logout", csrfProtection, authenticate, logout);
 
 export default router;

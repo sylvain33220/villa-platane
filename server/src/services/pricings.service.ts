@@ -2,7 +2,12 @@ import type { ResultSetHeader, ExecuteValues } from "mysql2";
 
 import { db as database } from "../config/database";
 import { AppError } from "../utils/AppError";
-import type { PricingRateRow, PricingPeriodRow, UpdatePricingPeriodInput, UpdatePricingRateInput } from "../tools/pricings.tools";
+import type {
+  PricingRateRow,
+  PricingPeriodRow,
+  UpdatePricingPeriodInput,
+  UpdatePricingRateInput,
+} from "../tools/pricings.tools";
 
 export const getPricing = async () => {
   const [periods] = await database.execute<PricingPeriodRow[]>(
@@ -65,10 +70,8 @@ export const getPricing = async () => {
       .map((rate) => ({
         id: rate.id,
         nights: rate.nights,
-        amountEur:
-          rate.amount_eur === null ? null : Number(rate.amount_eur),
-        amountGbp:
-          rate.amount_gbp === null ? null : Number(rate.amount_gbp),
+        amountEur: rate.amount_eur === null ? null : Number(rate.amount_eur),
+        amountGbp: rate.amount_gbp === null ? null : Number(rate.amount_gbp),
       })),
   }));
 };
@@ -83,13 +86,9 @@ export const mapPricingPeriod = (row: PricingPeriodRow) => ({
   baseGuests: row.base_guests,
   maxGuests: row.max_guests,
   extraGuestFeeEur:
-    row.extra_guest_fee_eur === null
-      ? null
-      : Number(row.extra_guest_fee_eur),
+    row.extra_guest_fee_eur === null ? null : Number(row.extra_guest_fee_eur),
   extraGuestFeeGbp:
-    row.extra_guest_fee_gbp === null
-      ? null
-      : Number(row.extra_guest_fee_gbp),
+    row.extra_guest_fee_gbp === null ? null : Number(row.extra_guest_fee_gbp),
   active: Boolean(row.active),
   sortOrder: row.sort_order,
 });
@@ -217,10 +216,8 @@ const mapPricingRate = (row: PricingRateRow) => ({
   id: row.id,
   pricingPeriodId: row.pricing_period_id,
   nights: row.nights,
-  amountEur:
-    row.amount_eur === null ? null : Number(row.amount_eur),
-  amountGbp:
-    row.amount_gbp === null ? null : Number(row.amount_gbp),
+  amountEur: row.amount_eur === null ? null : Number(row.amount_eur),
+  amountGbp: row.amount_gbp === null ? null : Number(row.amount_gbp),
   createdAt: row.created_at,
   updatedAt: row.updated_at,
 });

@@ -29,15 +29,9 @@ export default function Header() {
           aria-label={t("header.homeAriaLabel")}
           onClick={handleCloseMenu}
         >
-          <img
-            src={logo}
-            alt=""
-            className="site-header__logo"
-          />
+          <img src={logo} alt="" className="site-header__logo" />
 
-          <span className="site-header__title">
-            Villa Platane
-          </span>
+          <span className="site-header__title">Villa Platane</span>
         </NavLink>
 
         <div className="site-header__actions">
@@ -47,9 +41,7 @@ export default function Header() {
             type="button"
             className="site-header__burger"
             aria-label={
-              isMenuOpen
-                ? t("navigation.closeMenu")
-                : t("navigation.openMenu")
+              isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")
             }
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"

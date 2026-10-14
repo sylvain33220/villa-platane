@@ -83,7 +83,7 @@ export default function ThingsToDoPage() {
     <ContentCarouselPage
       title={t("thingsToDo.title")}
       intro={t("thingsToDo.intro")}
-       paragraphs={[
+      paragraphs={[
         t("thingsToDo.paragraphs.activities"),
         t("thingsToDo.paragraphs.history"),
         t("thingsToDo.paragraphs.family"),

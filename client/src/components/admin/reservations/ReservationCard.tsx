@@ -1,8 +1,6 @@
 import { CalendarDays, Users, Eye } from "lucide-react";
 
-import type {
-  Reservation,
-} from "../../../api/types/admin/reservations.types";
+import type { Reservation } from "../../../api/types/admin/reservations.types";
 
 import ReservationStatusBadge from "./ReservationStatusBadge";
 import { formatReservationAmount } from "../../../utils/reservation-format";
@@ -19,14 +17,9 @@ const formatDate = (date: string) =>
     timeZone: "UTC",
   }).format(new Date(date));
 
-
-export default function ReservationCard({
-  reservation,
-  onView,
-}: Props) {
+export default function ReservationCard({ reservation, onView }: Props) {
   console.log("reservation reservationsCard", reservation);
-  const guestName =
-    `${reservation.guestFirstName} ${reservation.guestLastName}`;
+  const guestName = `${reservation.guestFirstName} ${reservation.guestLastName}`;
 
   return (
     <article className="reservation-card">
@@ -36,9 +29,7 @@ export default function ReservationCard({
           <p>{reservation.guestEmail}</p>
         </div>
 
-        <ReservationStatusBadge
-          status={reservation.status}
-        />
+        <ReservationStatusBadge status={reservation.status} />
       </div>
 
       <div className="reservation-card__details">
@@ -55,8 +46,7 @@ export default function ReservationCard({
           <Users size={18} />
           <span>
             {reservation.adults} adults
-            {reservation.children > 0 &&
-              ` · ${reservation.children} children`}
+            {reservation.children > 0 && ` · ${reservation.children} children`}
           </span>
         </div>
       </div>
@@ -69,10 +59,7 @@ export default function ReservationCard({
           )}
         </strong>
 
-        <button
-          type="button"
-          onClick={() => onView(reservation)}
-        >
+        <button type="button" onClick={() => onView(reservation)}>
           <Eye size={18} />
           View details
         </button>

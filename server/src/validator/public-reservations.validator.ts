@@ -11,47 +11,22 @@ export const createPublicReservationSchema = Joi.object({
   startDate: dateSchema.required(),
   endDate: dateSchema.required(),
 
-  guestFirstName: Joi.string()
-    .trim()
-    .max(100)
-    .required(),
+  guestFirstName: Joi.string().trim().max(100).required(),
 
-  guestLastName: Joi.string()
-    .trim()
-    .max(100)
-    .required(),
+  guestLastName: Joi.string().trim().max(100).required(),
 
-  guestEmail: Joi.string()
-    .trim()
-    .email()
-    .max(191)
-    .required(),
+  guestEmail: Joi.string().trim().email().max(191).required(),
 
-  guestPhone: Joi.string()
-    .trim()
-    .max(50)
-    .allow(null, "")
-    .optional(),
+  guestPhone: Joi.string().trim().max(50).allow(null, "").optional(),
 
-  adults: Joi.number()
-    .integer()
-    .min(1)
-    .max(20)
-    .required(),
+  adults: Joi.number().integer().min(1).max(20).required(),
 
-  children: Joi.number()
-    .integer()
-    .min(0)
-    .max(20)
-    .default(0),
+  children: Joi.number().integer().min(0).max(20).default(0),
 
-  notes: Joi.string()
-    .trim()
-    .allow(null, "")
-    .optional(),
+  notes: Joi.string().trim().allow(null, "").optional(),
   language: Joi.string()
-  .valid(...RESERVATION_LANGUAGES)
-  .required(),
+    .valid(...RESERVATION_LANGUAGES)
+    .required(),
 });
 export const getPublicReservationQuoteSchema = Joi.object({
   startDate: Joi.string()
@@ -62,15 +37,7 @@ export const getPublicReservationQuoteSchema = Joi.object({
     .pattern(/^\d{4}-\d{2}-\d{2}$/)
     .required(),
 
-  adults: Joi.number()
-    .integer()
-    .min(1)
-    .max(20)
-    .required(),
+  adults: Joi.number().integer().min(1).max(20).required(),
 
-  children: Joi.number()
-    .integer()
-    .min(0)
-    .max(20)
-    .default(0),
+  children: Joi.number().integer().min(0).max(20).default(0),
 });

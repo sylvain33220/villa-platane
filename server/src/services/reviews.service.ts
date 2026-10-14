@@ -128,22 +128,19 @@ export const createReview = async ({
     [result.insertId],
   );
   const review = mapReview(rows[0]!);
-      try {
-      await notifyNewReview({
-        name: review.name,
-        title: review.title,
-        content: review.content,
-        language: review.language,
-      });
-    } catch (error) {
-      console.error(
-        "Failed to send new review notification:",
-        error,
-      );
-    }
+  try {
+    await notifyNewReview({
+      name: review.name,
+      title: review.title,
+      content: review.content,
+      language: review.language,
+    });
+  } catch (error) {
+    console.error("Failed to send new review notification:", error);
+  }
 
-    return review;
-    };
+  return review;
+};
 
 export const updateReview = async (
   publicId: string,

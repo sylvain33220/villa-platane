@@ -4,6 +4,6 @@ export interface ApiSuccess<T> {
 }
 
 export interface ApiErrorResponse {
-  status:"error";
+  status: "error";
   message: string;
 }

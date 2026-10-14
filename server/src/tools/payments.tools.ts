@@ -1,20 +1,12 @@
 import { RowDataPacket } from "mysql2";
 
-export const PAYMENT_PROVIDERS = [
-  "manual",
-] as const;
+export const PAYMENT_PROVIDERS = ["manual"] as const;
 
-export type PaymentProvider =
-  (typeof PAYMENT_PROVIDERS)[number];
+export type PaymentProvider = (typeof PAYMENT_PROVIDERS)[number];
 
-export const PAYMENT_TYPES = [
-  "bank_transfer",
-  "cash",
-  "other",
-] as const;
+export const PAYMENT_TYPES = ["bank_transfer", "cash", "other"] as const;
 
-export type PaymentType =
-  (typeof PAYMENT_TYPES)[number];
+export type PaymentType = (typeof PAYMENT_TYPES)[number];
 
 export const PAYMENT_STATUSES = [
   "pending",
@@ -23,8 +15,7 @@ export const PAYMENT_STATUSES = [
   "cancelled",
 ] as const;
 
-export type PaymentStatus =
-  (typeof PAYMENT_STATUSES)[number];
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 export interface Payment {
   id: number;
@@ -81,9 +72,7 @@ export interface PaymentRow extends RowDataPacket {
   updated_at: string;
 }
 
-export const mapPayment = (
-  row: PaymentRow,
-): Payment => ({
+export const mapPayment = (row: PaymentRow): Payment => ({
   id: row.id,
   publicId: row.public_id,
   reservationId: row.reservation_id,

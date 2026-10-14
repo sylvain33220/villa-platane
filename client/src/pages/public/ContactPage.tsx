@@ -16,16 +16,12 @@ export default function ContactPage() {
       <section className="contact-page">
         <article className="contact-card">
           <div className="contact-card__content">
-            <h1 className="contact-card__title">
-              {t("contact.title")}
-            </h1>
+            <h1 className="contact-card__title">{t("contact.title")}</h1>
 
             <ContactDetails />
           </div>
 
-          <ContactMap
-            onDirections={() => setIsDirectionsOpen(true)}
-          />
+          <ContactMap onDirections={() => setIsDirectionsOpen(true)} />
 
           <div className="contact-card__content">
             <section className="contact-travel">

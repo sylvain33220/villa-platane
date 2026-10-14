@@ -75,9 +75,7 @@ export default function Carousel({
             <div
               key={image.src}
               className={`carousel__slide ${
-                index === currentIndex
-                  ? "carousel__slide--active"
-                  : ""
+                index === currentIndex ? "carousel__slide--active" : ""
               }`}
             >
               <img
@@ -124,17 +122,13 @@ export default function Carousel({
               key={image.src}
               type="button"
               className={`carousel__indicator ${
-                index === currentIndex
-                  ? "carousel__indicator--active"
-                  : ""
+                index === currentIndex ? "carousel__indicator--active" : ""
               }`}
               onClick={() => setCurrentIndex(index)}
               aria-label={t("carousel.goToImage", {
                 number: index + 1,
               })}
-              aria-current={
-                index === currentIndex ? "true" : undefined
-              }
+              aria-current={index === currentIndex ? "true" : undefined}
             />
           ))}
         </div>

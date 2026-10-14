@@ -37,9 +37,7 @@ export const sendMail = async ({
   text,
   html,
 }: SendMailInput): Promise<void> => {
-  const from =
-    process.env.SMTP_FROM ??
-    process.env.SMTP_USER;
+  const from = process.env.SMTP_FROM ?? process.env.SMTP_USER;
 
   if (!from) {
     throw new Error("SMTP_FROM is not configured");

@@ -8,29 +8,18 @@ import {
   PAYMENT_TYPES,
 } from "../tools/payments.tools";
 
-const amountSchema = Joi.number()
-  .precision(2)
-  .min(0);
+const amountSchema = Joi.number().precision(2).min(0);
 
-const nullableDateTimeSchema = Joi.date()
-  .iso()
-  .allow(null);
+const nullableDateTimeSchema = Joi.date().iso().allow(null);
 
 export const createPaymentSchema = Joi.object({
-  reservationId: Joi.number()
-    .integer()
-    .positive()
-    .required(),
+  reservationId: Joi.number().integer().positive().required(),
 
   provider: Joi.string()
     .valid(...PAYMENT_PROVIDERS)
     .default("manual"),
 
-  providerPaymentId: Joi.string()
-    .trim()
-    .max(191)
-    .allow(null, "")
-    .optional(),
+  providerPaymentId: Joi.string().trim().max(191).allow(null, "").optional(),
 
   paymentType: Joi.string()
     .valid(...PAYMENT_TYPES)
@@ -40,11 +29,7 @@ export const createPaymentSchema = Joi.object({
     .valid(...PAYMENT_STATUSES)
     .default("pending"),
 
-  currency: Joi.string()
-    .trim()
-    .uppercase()
-    .length(3)
-    .default("EUR"),
+  currency: Joi.string().trim().uppercase().length(3).default("EUR"),
 
   amount: amountSchema.required(),
 
@@ -58,11 +43,7 @@ export const updatePaymentSchema = Joi.object({
     .valid(...PAYMENT_PROVIDERS)
     .optional(),
 
-  providerPaymentId: Joi.string()
-    .trim()
-    .max(191)
-    .allow(null, "")
-    .optional(),
+  providerPaymentId: Joi.string().trim().max(191).allow(null, "").optional(),
 
   paymentType: Joi.string()
     .valid(...PAYMENT_TYPES)
@@ -72,11 +53,7 @@ export const updatePaymentSchema = Joi.object({
     .valid(...PAYMENT_STATUSES)
     .optional(),
 
-  currency: Joi.string()
-    .trim()
-    .uppercase()
-    .length(3)
-    .optional(),
+  currency: Joi.string().trim().uppercase().length(3).optional(),
 
   amount: amountSchema.optional(),
 

@@ -6,9 +6,7 @@ interface ContactMapProps {
   onDirections: () => void;
 }
 
-export default function ContactMap({
-  onDirections,
-}: ContactMapProps) {
+export default function ContactMap({ onDirections }: ContactMapProps) {
   const { t } = useTranslation();
 
   return (

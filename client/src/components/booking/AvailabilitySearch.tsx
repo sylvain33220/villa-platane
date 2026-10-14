@@ -21,8 +21,6 @@ export default function AvailabilitySearch({
   const [draftArrival, setDraftArrival] = useState(arrival);
   const [draftDeparture, setDraftDeparture] = useState(departure);
 
-
-
   const today = (() => {
     const date = new Date();
 
@@ -38,10 +36,7 @@ export default function AvailabilitySearch({
 
     if (!draftArrival || !draftDeparture) return;
 
-    if (
-      draftArrival < today ||
-      draftDeparture <= draftArrival
-    ) {
+    if (draftArrival < today || draftDeparture <= draftArrival) {
       toast.error(t("booking.calendar.invalidRange"), {
         id: "availability-error",
       });
@@ -53,10 +48,7 @@ export default function AvailabilitySearch({
   };
 
   return (
-    <form
-      className="availability-search"
-      onSubmit={handleSubmit}
-    >
+    <form className="availability-search" onSubmit={handleSubmit}>
       <div className="availability-search__fields">
         <label className="availability-search__field">
           <span>{t("booking.search.arrival")}</span>
@@ -84,9 +76,7 @@ export default function AvailabilitySearch({
             type="date"
             value={draftDeparture}
             min={draftArrival || today}
-            onChange={(event) =>
-              setDraftDeparture(event.target.value)
-            }
+            onChange={(event) => setDraftDeparture(event.target.value)}
           />
         </label>
       </div>

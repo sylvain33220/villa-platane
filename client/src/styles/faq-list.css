@@ -47,10 +47,7 @@
 }
 
 .faq-item__answer {
-  padding:
-    0
-    var(--space-md)
-    var(--space-md);
+  padding: 0 var(--space-md) var(--space-md);
 }
 
 .faq-item__answer p {

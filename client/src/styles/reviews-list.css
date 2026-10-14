@@ -27,9 +27,7 @@
 }
 
 .review-card__content {
-  margin:
-    var(--space-sm)
-    0;
+  margin: var(--space-sm) 0;
 
   line-height: 1.7;
 }

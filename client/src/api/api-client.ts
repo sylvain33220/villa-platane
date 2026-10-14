@@ -6,7 +6,6 @@ import type {
 
 const API_URL = import.meta.env.VITE_API_URL as string | undefined;
 
-
 type ApiRequestOptions = Omit<RequestInit, "body"> & {
   body?: unknown;
 };
@@ -15,11 +14,8 @@ async function request<T>(
   endpoint: string,
   options: ApiRequestOptions = {},
 ): Promise<T> {
-   if (!API_URL) {
-    throw new ApiError(
-      "API is not configured",
-      503,
-    );
+  if (!API_URL) {
+    throw new ApiError("API is not configured", 503);
   }
   const { body, headers, ...rest } = options;
 
@@ -28,22 +24,18 @@ async function request<T>(
     {
       ...rest,
       headers: {
-        ...(body !== undefined
-          ? { "Content-Type": "application/json" }
-          : {}),
+        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         ...headers,
       },
       credentials: "include",
-      body:
-        body !== undefined
-          ? JSON.stringify(body)
-          : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
     },
   );
 
   if (!response.ok) {
-    const errorData: ApiErrorResponse | null =
-      await response.json().catch(() => null);
+    const errorData: ApiErrorResponse | null = await response
+      .json()
+      .catch(() => null);
 
     throw new ApiError(
       errorData?.message ?? "An unexpected error occurred",
@@ -57,9 +49,9 @@ async function request<T>(
 
   const result = await response.json();
 
-console.log("RAW API RESPONSE:", result);
+  console.log("RAW API RESPONSE:", result);
 
-return result as T;
+  return result as T;
 }
 
 export const apiClient = {
@@ -69,22 +61,14 @@ export const apiClient = {
       method: "GET",
     }),
 
-  post: <T>(
-    endpoint: string,
-    body?: unknown,
-    options?: ApiRequestOptions,
-  ) =>
+  post: <T>(endpoint: string, body?: unknown, options?: ApiRequestOptions) =>
     request<T>(endpoint, {
       ...options,
       method: "POST",
       body,
     }),
 
-  patch: <T>(
-    endpoint: string,
-    body?: unknown,
-    options?: ApiRequestOptions,
-  ) =>
+  patch: <T>(endpoint: string, body?: unknown, options?: ApiRequestOptions) =>
     request<T>(endpoint, {
       ...options,
       method: "PATCH",

@@ -50,10 +50,7 @@ export const loginAdmin = async ({ email, password }: LoginInput) => {
     throw new AppError("Access denied", 403);
   }
 
-  const passwordMatches = await bcrypt.compare(
-    password,
-    user.password_hash,
-  );
+  const passwordMatches = await bcrypt.compare(password, user.password_hash);
 
   if (!passwordMatches) {
     throw new AppError("Invalid credentials", 401);

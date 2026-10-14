@@ -5,9 +5,7 @@ import { toast } from "sonner";
 import AdminStatCard from "../../components/admin/AdminStatCard";
 import { adminStatsApi } from "../../api/service/admin/stats.api";
 
-import type {
-  AdminStats,
-} from "../../api/types/admin/stats.types";
+import type { AdminStats } from "../../api/types/admin/stats.types";
 
 import "../../styles/AdminDashboardPage.css";
 
@@ -52,14 +50,10 @@ export default function AdminDashboardPage() {
         <p>Welcome to your Villa Platane administration.</p>
       </header>
 
-      {isLoading && (
-        <p role="status">Loading dashboard...</p>
-      )}
+      {isLoading && <p role="status">Loading dashboard...</p>}
 
       {!isLoading && hasError && (
-        <p role="alert">
-          Dashboard statistics are temporarily unavailable.
-        </p>
+        <p role="alert">Dashboard statistics are temporarily unavailable.</p>
       )}
 
       {!isLoading && stats && (
@@ -97,21 +91,13 @@ export default function AdminDashboardPage() {
         <h2>Manage your property</h2>
 
         <div className="admin-dashboard__action-grid">
-          <Link to="/admin/reservations">
-            Manage bookings →
-          </Link>
+          <Link to="/admin/reservations">Manage bookings →</Link>
 
-          <Link to="/admin/calendar">
-            Update availability →
-          </Link>
+          <Link to="/admin/calendar">Update availability →</Link>
 
-          <Link to="/admin/prices">
-            Manage prices →
-          </Link>
+          <Link to="/admin/prices">Manage prices →</Link>
 
-          <Link to="/admin/reviews">
-            Manage reviews →
-          </Link>
+          <Link to="/admin/reviews">Manage reviews →</Link>
         </div>
       </section>
     </div>

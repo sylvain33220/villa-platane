@@ -43,17 +43,17 @@ export default function GroundsPage() {
       alt: t("grounds.images.image7Alt"),
     },
   ];
-    
+
   return (
-  <ContentCarouselPage
-    title={t("grounds.title")}
-    intro={t("grounds.intro")}
-    paragraphs={[
-      t("grounds.paragraphs.planeTree"),
-      t("grounds.paragraphs.pool"),
-      t("grounds.paragraphs.boules"),
-    ]}
-    images={images}
-  />
-);
+    <ContentCarouselPage
+      title={t("grounds.title")}
+      intro={t("grounds.intro")}
+      paragraphs={[
+        t("grounds.paragraphs.planeTree"),
+        t("grounds.paragraphs.pool"),
+        t("grounds.paragraphs.boules"),
+      ]}
+      images={images}
+    />
+  );
 }

@@ -18,29 +18,29 @@ export default function PricesPage() {
   useEffect(() => {
     const controller = new AbortController();
 
-   async function loadPricing() {
-  try {
-    setLoading(true);
-    setError(false);
+    async function loadPricing() {
+      try {
+        setLoading(true);
+        setError(false);
 
-    const response = await pricingsApi.getAll({
-      signal: controller.signal,
-    });
+        const response = await pricingsApi.getAll({
+          signal: controller.signal,
+        });
 
-    if (!controller.signal.aborted) {
-      setPricing(response.pricing);
+        if (!controller.signal.aborted) {
+          setPricing(response.pricing);
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error("PRICING API ERROR :", error);
+          setError(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
     }
-  } catch (error) {
-    if (!controller.signal.aborted) {
-      console.error("PRICING API ERROR :", error);
-      setError(true);
-    }
-  } finally {
-    if (!controller.signal.aborted) {
-      setLoading(false);
-    }
-  }
-}
 
     void loadPricing();
 
@@ -51,13 +51,9 @@ export default function PricesPage() {
     <section className="prices-page">
       <article className="prices-card">
         <div className="prices-card__content">
-          <h1 className="prices-card__title">
-            {t("prices.title")}
-          </h1>
+          <h1 className="prices-card__title">{t("prices.title")}</h1>
 
-          <p className="prices-card__intro">
-            {t("prices.intro")}
-          </p>
+          <p className="prices-card__intro">{t("prices.intro")}</p>
         </div>
 
         <div className="prices-card__table-wrapper">

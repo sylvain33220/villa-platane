@@ -59,7 +59,7 @@
   .app-layout__sidebar {
     display: none;
   }
-    .mobile-navigation {
+  .mobile-navigation {
     display: grid;
   }
 }

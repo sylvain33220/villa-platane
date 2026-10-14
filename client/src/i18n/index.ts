@@ -35,7 +35,7 @@ void i18n
       useSuspense: true,
     },
   });
-  const updateDocumentLanguage = (language: string) => {
+const updateDocumentLanguage = (language: string) => {
   document.documentElement.lang = language;
 };
 

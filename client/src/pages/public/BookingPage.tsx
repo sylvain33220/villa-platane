@@ -32,44 +32,41 @@ export default function BookingPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const handleAvailabilitySearch = (
-  arrival: string,
-  departure: string,
-) => {
-  if (loading || error) {
-    toast.error(t("booking.availability.error"), {
-      id: "availability-error",
+  const handleAvailabilitySearch = (arrival: string, departure: string) => {
+    if (loading || error) {
+      toast.error(t("booking.availability.error"), {
+        id: "availability-error",
+      });
+      return;
+    }
+
+    const today = new Date();
+    const todayString = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+
+    if (arrival < todayString || departure <= arrival) {
+      toast.error(t("booking.calendar.invalidRange"), {
+        id: "availability-error",
+      });
+      return;
+    }
+
+    if (!isRangeAvailable(arrival, departure, unavailablePeriods)) {
+      toast.error(t("booking.calendar.rangeUnavailable"), {
+        id: "availability-error",
+      });
+      return;
+    }
+
+    setSelectedDates({ arrival, departure });
+
+    toast.success(t("booking.search.available"), {
+      id: "availability-success",
     });
-    return;
-  }
-
-  const today = new Date();
-  const todayString = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0"),
-  ].join("-");
-
-  if (arrival < todayString || departure <= arrival) {
-    toast.error(t("booking.calendar.invalidRange"), {
-      id: "availability-error",
-    });
-    return;
-  }
-
-  if (!isRangeAvailable(arrival, departure, unavailablePeriods)) {
-    toast.error(t("booking.calendar.rangeUnavailable"), {
-      id: "availability-error",
-    });
-    return;
-  }
-
-  setSelectedDates({ arrival, departure });
-
-  toast.success(t("booking.search.available"), {
-    id: "availability-success",
-  });
-};
+  };
   useEffect(() => {
     const controller = new AbortController();
 
@@ -83,9 +80,7 @@ export default function BookingPage() {
         });
 
         if (!controller.signal.aborted) {
-          setUnavailablePeriods(
-            response.data.unavailablePeriods,
-          );
+          setUnavailablePeriods(response.data.unavailablePeriods);
         }
       } catch (error) {
         if (!controller.signal.aborted) {
@@ -103,17 +98,15 @@ export default function BookingPage() {
 
     return () => controller.abort();
   }, []);
-const refreshAvailability = async () => {
-  try {
-    const response = await availabilityApi.getAll();
+  const refreshAvailability = async () => {
+    try {
+      const response = await availabilityApi.getAll();
 
-    setUnavailablePeriods(
-      response.data.unavailablePeriods,
-    );
-  } catch (error) {
-    console.error("Availability refresh error:", error);
-  }
-};
+      setUnavailablePeriods(response.data.unavailablePeriods);
+    } catch (error) {
+      console.error("Availability refresh error:", error);
+    }
+  };
   return (
     <>
       <section className="booking-page">
@@ -124,20 +117,18 @@ const refreshAvailability = async () => {
             <p>{t("booking.intro")}</p>
 
             <AvailabilitySearch
-                key={`${selectedDates.arrival}-${selectedDates.departure}`}
-                arrival={selectedDates.arrival}
-                departure={selectedDates.departure}
-                onSearch={handleAvailabilitySearch}
-              />
+              key={`${selectedDates.arrival}-${selectedDates.departure}`}
+              arrival={selectedDates.arrival}
+              departure={selectedDates.departure}
+              onSearch={handleAvailabilitySearch}
+            />
 
             <AvailabilityLegend />
 
             {loading ? (
               <p>{t("booking.availability.loading")}</p>
             ) : error ? (
-              <p role="alert">
-                {t("booking.availability.error")}
-              </p>
+              <p role="alert">{t("booking.availability.error")}</p>
             ) : (
               <AvailabilityCalendar
                 key={`${selectedDates.arrival || "initial"}`}

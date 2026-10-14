@@ -174,11 +174,7 @@
 
     padding: var(--space-md);
 
-    border-radius:
-      var(--radius-lg)
-      var(--radius-lg)
-      0
-      0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   }
 
   .booking-enquiry-form__grid {

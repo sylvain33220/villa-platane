@@ -27,45 +27,28 @@ function formatReviewDate(value: string, locale: string) {
   }).format(date);
 }
 
-export default function ReviewsList({
-  reviews,
-}: ReviewsListProps) {
+export default function ReviewsList({ reviews }: ReviewsListProps) {
   const { t, i18n } = useTranslation();
 
-  const locale = i18n.resolvedLanguage?.startsWith("en")
-    ? "en-GB"
-    : "fr-FR";
+  const locale = i18n.resolvedLanguage?.startsWith("en") ? "en-GB" : "fr-FR";
 
   if (reviews.length === 0) {
-    return (
-      <div className="reviews-list__empty">
-        {t("reviews.empty")}
-      </div>
-    );
+    return <div className="reviews-list__empty">{t("reviews.empty")}</div>;
   }
 
   return (
     <div className="reviews-list">
       {reviews.map((review) => (
-        <article
-          key={review.publicId}
-          className="review-card"
-        >
+        <article key={review.publicId} className="review-card">
           <header className="review-card__header">
             <div className="review-card__identity">
-              <strong className="review-card__author">
-                {review.name}
-              </strong>
+              <strong className="review-card__author">{review.name}</strong>
 
-              <h2 className="review-card__title">
-                {review.title}
-              </h2>
+              <h2 className="review-card__title">{review.title}</h2>
             </div>
           </header>
 
-          <p className="review-card__content">
-            {review.content}
-          </p>
+          <p className="review-card__content">{review.content}</p>
 
           {review.createdAt && (
             <time

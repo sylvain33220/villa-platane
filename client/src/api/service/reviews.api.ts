@@ -7,14 +7,8 @@ import type {
 
 export const reviewsApi = {
   getAll: (options?: { signal?: AbortSignal }) =>
-    apiClient.get<ReviewsListResponse>(
-      "/public/reviews",
-      options,
-    ),
+    apiClient.get<ReviewsListResponse>("/public/reviews", options),
 
   create: (payload: CreateReviewPayload) =>
-    apiClient.post<unknown>(
-      "/public/reviews",
-      payload,
-    ),
+    apiClient.post<unknown>("/public/reviews", payload),
 };

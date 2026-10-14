@@ -22,10 +22,7 @@ const getBlockId = (value: string): number => {
   return id;
 };
 
-export const getAllAvailabilityBlocks: RequestHandler = async (
-  _req,
-  res,
-) => {
+export const getAllAvailabilityBlocks: RequestHandler = async (_req, res) => {
   const blocks = await getAvailabilityBlocks();
 
   res.status(200).json({
@@ -37,7 +34,9 @@ export const getAllAvailabilityBlocks: RequestHandler = async (
 };
 
 export const getAvailabilityBlock: RequestHandler = async (req, res) => {
-  const id = getBlockId(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
+  const id = getBlockId(
+    Array.isArray(req.params.id) ? req.params.id[0] : req.params.id,
+  );
 
   const block = await getAvailabilityBlockById(id);
 
@@ -71,7 +70,9 @@ export const updateAvailabilityBlockHandler: RequestHandler = async (
   req,
   res,
 ) => {
-  const id = getBlockId(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
+  const id = getBlockId(
+    Array.isArray(req.params.id) ? req.params.id[0] : req.params.id,
+  );
 
   const block = await updateAvailabilityBlock(id, req.body);
 
@@ -91,7 +92,9 @@ export const deleteAvailabilityBlockHandler: RequestHandler = async (
   req,
   res,
 ) => {
-  const id = getBlockId(Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
+  const id = getBlockId(
+    Array.isArray(req.params.id) ? req.params.id[0] : req.params.id,
+  );
 
   const deleted = await deleteAvailabilityBlock(id);
 

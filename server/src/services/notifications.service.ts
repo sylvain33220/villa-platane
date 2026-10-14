@@ -7,9 +7,7 @@ const getAdminEmail = (): string => {
   const email = process.env.ADMIN_NOTIFICATION_EMAIL;
 
   if (!email) {
-    throw new Error(
-      "ADMIN_NOTIFICATION_EMAIL is not configured",
-    );
+    throw new Error("ADMIN_NOTIFICATION_EMAIL is not configured");
   }
 
   return email;

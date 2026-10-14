@@ -21,19 +21,13 @@ export const getTouristTaxRate = async (): Promise<number> => {
   const setting = rows[0];
 
   if (!setting || setting.numeric_value === null) {
-    throw new AppError(
-      "Tourist tax rate is not configured",
-      500,
-    );
+    throw new AppError("Tourist tax rate is not configured", 500);
   }
 
   const rate = Number(setting.numeric_value);
 
   if (!Number.isFinite(rate) || rate < 0) {
-    throw new AppError(
-      "Invalid tourist tax rate configuration",
-      500,
-    );
+    throw new AppError("Invalid tourist tax rate configuration", 500);
   }
 
   return rate;

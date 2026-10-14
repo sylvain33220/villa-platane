@@ -1,7 +1,4 @@
-export type ReservationStatus =
-  | "pending"
-  | "confirmed"
-  | "cancelled";
+export type ReservationStatus = "pending" | "confirmed" | "cancelled";
 
 export interface PublicReservation {
   publicId: string;
@@ -67,6 +64,38 @@ export interface ReservationQuoteResponse {
 }
 
 export type QuoteErrorCode =
-  | "MIN_STAY_3_NIGHTS"
-  | "HIGH_SEASON_7_NIGHTS"
-  | "UNKNOWN";
+  "MIN_STAY_3_NIGHTS" | "HIGH_SEASON_7_NIGHTS" | "UNKNOWN";
+export const RESERVATION_SOURCES = ["admin", "website"] as const;
+
+export type ReservationSource = (typeof RESERVATION_SOURCES)[number];
+export const RESERVATION_LANGUAGES = ["fr", "en"] as const;
+
+export type ReservationLanguage = (typeof RESERVATION_LANGUAGES)[number];
+export type ReservationPricingStatus = "calculated" | "manual";
+export interface Reservation {
+  id: number;
+  publicId: string;
+  startDate: string;
+  endDate: string;
+  guestFirstName: string;
+  guestLastName: string;
+  guestEmail: string;
+  guestPhone: string | null;
+  adults: number;
+  children: number;
+  status: ReservationStatus;
+  source: ReservationSource;
+  language: ReservationLanguage;
+
+  currency: string | null;
+  pricingStatus: ReservationPricingStatus;
+  pricingDetails: PricingDetails | null;
+  accommodationAmount: number | null;
+  touristTaxAmount: number | null;
+  extraAmount: number | null;
+  totalAmount: number | null;
+
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+}

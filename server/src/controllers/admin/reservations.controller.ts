@@ -22,10 +22,7 @@ const getReservationPublicId = (value: string): string => {
   return publicId;
 };
 
-export const getAllReservations: RequestHandler = async (
-  _req,
-  res,
-) => {
+export const getAllReservations: RequestHandler = async (_req, res) => {
   const reservations = await getReservations();
 
   res.status(200).json({
@@ -36,22 +33,17 @@ export const getAllReservations: RequestHandler = async (
   });
 };
 
-export const getReservation: RequestHandler = async (
-  req,
-  res,
-) => {
+export const getReservation: RequestHandler = async (req, res) => {
   const publicId = getReservationPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
-  const reservation =
-    await getReservationByPublicId(publicId);
+  const reservation = await getReservationByPublicId(publicId);
 
   if (!reservation) {
-    throw new AppError(
-      "Reservation not found",
-      404,
-    );
+    throw new AppError("Reservation not found", 404);
   }
 
   res.status(200).json({
@@ -62,13 +54,8 @@ export const getReservation: RequestHandler = async (
   });
 };
 
-export const createReservationHandler: RequestHandler = async (
-  req,
-  res,
-) => {
-  const reservation = await createReservation(
-    req.body,
-  );
+export const createReservationHandler: RequestHandler = async (req, res) => {
+  const reservation = await createReservation(req.body);
 
   res.status(201).json({
     status: "success",
@@ -78,24 +65,17 @@ export const createReservationHandler: RequestHandler = async (
   });
 };
 
-export const updateReservationHandler: RequestHandler = async (
-  req,
-  res,
-) => {
+export const updateReservationHandler: RequestHandler = async (req, res) => {
   const publicId = getReservationPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
-  const reservation = await updateReservation(
-    publicId,
-    req.body,
-  );
+  const reservation = await updateReservation(publicId, req.body);
 
   if (!reservation) {
-    throw new AppError(
-      "Reservation not found",
-      404,
-    );
+    throw new AppError("Reservation not found", 404);
   }
 
   res.status(200).json({
@@ -106,21 +86,17 @@ export const updateReservationHandler: RequestHandler = async (
   });
 };
 
-export const deleteReservationHandler: RequestHandler = async (
-  req,
-  res,
-) => {
+export const deleteReservationHandler: RequestHandler = async (req, res) => {
   const publicId = getReservationPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
   const deleted = await deleteReservation(publicId);
 
   if (!deleted) {
-    throw new AppError(
-      "Reservation not found",
-      404,
-    );
+    throw new AppError("Reservation not found", 404);
   }
 
   res.status(204).send();

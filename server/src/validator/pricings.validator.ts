@@ -27,8 +27,7 @@ export const updatePricingPeriodSchema = Joi.object({
       value.baseGuests > value.maxGuests
     ) {
       return helpers.message({
-        custom:
-          "\"baseGuests\" cannot be greater than \"maxGuests\"",
+        custom: '"baseGuests" cannot be greater than "maxGuests"',
       });
     }
 
@@ -38,13 +37,7 @@ export const updatePricingPeriodSchema = Joi.object({
 export const updatePricingRateSchema = Joi.object({
   nights: Joi.number().integer().min(1).max(365),
 
-  amountEur: Joi.number()
-    .precision(2)
-    .min(0)
-    .allow(null),
+  amountEur: Joi.number().precision(2).min(0).allow(null),
 
-  amountGbp: Joi.number()
-    .precision(2)
-    .min(0)
-    .allow(null),
+  amountGbp: Joi.number().precision(2).min(0).allow(null),
 }).min(1);

@@ -7,10 +7,7 @@ export const createReviewSchema = Joi.object({
 
   content: Joi.string().trim().min(10).max(5000).required(),
 
-  language: Joi.string()
-    .valid("fr", "en")
-    .allow(null)
-    .optional(),
+  language: Joi.string().valid("fr", "en").allow(null).optional(),
 });
 
 export const updateReviewSchema = Joi.object({
@@ -20,9 +17,7 @@ export const updateReviewSchema = Joi.object({
 
   content: Joi.string().trim().min(10).max(5000),
 
-  language: Joi.string()
-    .valid("fr", "en")
-    .allow(null),
+  language: Joi.string().valid("fr", "en").allow(null),
 
   visible: Joi.boolean(),
 }).min(1);

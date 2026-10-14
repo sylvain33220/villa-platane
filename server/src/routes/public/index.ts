@@ -7,12 +7,12 @@ const router = Router();
 
 // Routes public
 
-router.use("/reviews",publicReviewsRoutes);
+router.use("/reviews", publicReviewsRoutes);
 
-router.use("/pricings",publicPricingsRoutes);
+router.use("/pricings", publicPricingsRoutes);
 
-router.use("/reservations",publicReservationsRoutes);
+router.use("/reservations", publicReservationsRoutes);
 
-router.use("/availability",availabilityRoutes);
+router.use("/availability", availabilityRoutes);
 
 export default router;

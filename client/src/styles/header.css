@@ -51,7 +51,6 @@
   color: var(--color-primary);
 }
 
-
 .site-header__actions {
   display: flex;
   align-items: center;
@@ -95,7 +94,7 @@
     padding: 0 var(--space-sm);
   }
 
-    .site-header__logo {
+  .site-header__logo {
     width: 48px;
     height: 48px;
   }

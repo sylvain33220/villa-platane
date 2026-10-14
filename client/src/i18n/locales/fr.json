@@ -14,11 +14,11 @@
     "contact": "Contact",
     "reviews": "Avis et questions fréquentes"
   },
-   "home": {
+  "home": {
     "title": "Spacieuse ferme traditionnelle avec grand jardin et piscine",
     "subtitle": "Bienvenue à Villa Platane",
-    "description":"Cette spacieuse ferme du XVIIIe siècle modernisée est prête à vous accueillir. Bien équipée avec des conforts modernes et beaucoup d'espace pour trouver un coin tranquille si désiré, Villa Platane peut être un chez-soi. La maison bien équipée, les grands jardins et la piscine tout aussi grande offrent de nombreuses possibilités de loisirs et de détente dans un cadre calme et reposant. Villa Platane tire son nom et son logo d'un grand vieux platane dans le parc, d'une antiquité similaire à celle de la maison, et qui a été certifié par l'Association A.R.B.R.E.S. comme un Arbre Remarquable de France.",
-     "location": {
+    "description": "Cette spacieuse ferme du XVIIIe siècle modernisée est prête à vous accueillir. Bien équipée avec des conforts modernes et beaucoup d'espace pour trouver un coin tranquille si désiré, Villa Platane peut être un chez-soi. La maison bien équipée, les grands jardins et la piscine tout aussi grande offrent de nombreuses possibilités de loisirs et de détente dans un cadre calme et reposant. Villa Platane tire son nom et son logo d'un grand vieux platane dans le parc, d'une antiquité similaire à celle de la maison, et qui a été certifié par l'Association A.R.B.R.E.S. comme un Arbre Remarquable de France.",
+    "location": {
       "title": "La situation",
       "intro": "Située à seulement 3 kilomètres d’Eymet, Villa Platane offre un véritable havre de tranquillité tout en restant proche de toutes les commodités. Eymet, bastide typique du sud-ouest, propose de nombreux restaurants et bars, des supermarchés, des commerces, des banques et des distributeurs.",
       "paragraph1": "Eymet reste animée tout au long de l’année, ce qui rend la région particulièrement agréable pour les séjours de plus longue durée en dehors de la haute saison. Située à proximité de la frontière entre la Dordogne et le Lot-et-Garonne, Villa Platane constitue un excellent point de départ pour découvrir les villes historiques, les villages et les paysages variés de l’Aquitaine.",
@@ -103,210 +103,209 @@
     }
   },
   "prices": {
-  "title": "Tarifs",
-  "intro": "Les tarifs varient selon la saison et la durée du séjour. Le détail des périodes et des prix sera affiché dans le tableau ci-dessous.",
-  "tableComingSoon": "Tableau des tarifs",
-  "loading": "Chargement des tarifs...",
-  "loadError": "Impossible de charger les tarifs pour le moment.",
-  "conditions": {
-    "title": "Conditions de réservation",
-    "minimumStay": "Les réservations sont d’un minimum de 3 nuits hors haute saison.",
-    "peakSeason": "En haute saison, les réservations sont effectuées par périodes de 7 nuits, du samedi au samedi.",
-    "longStay": "N’hésitez pas à nous contacter pour connaître les éventuelles réductions pour les séjours de longue durée hors haute saison."
+    "title": "Tarifs",
+    "intro": "Les tarifs varient selon la saison et la durée du séjour. Le détail des périodes et des prix sera affiché dans le tableau ci-dessous.",
+    "tableComingSoon": "Tableau des tarifs",
+    "loading": "Chargement des tarifs...",
+    "loadError": "Impossible de charger les tarifs pour le moment.",
+    "conditions": {
+      "title": "Conditions de réservation",
+      "minimumStay": "Les réservations sont d’un minimum de 3 nuits hors haute saison.",
+      "peakSeason": "En haute saison, les réservations sont effectuées par périodes de 7 nuits, du samedi au samedi.",
+      "longStay": "N’hésitez pas à nous contacter pour connaître les éventuelles réductions pour les séjours de longue durée hors haute saison."
+    },
+    "payment": {
+      "title": "Paiements",
+      "deposit": "Un acompte de 20 % est demandé afin de garantir la réservation. Le solde doit être réglé 6 semaines avant la date d’arrivée prévue.",
+      "method": "Les paiements sont acceptés uniquement par virement bancaire."
+    }
   },
-  "payment": {
-    "title": "Paiements",
-    "deposit": "Un acompte de 20 % est demandé afin de garantir la réservation. Le solde doit être réglé 6 semaines avant la date d’arrivée prévue.",
-    "method": "Les paiements sont acceptés uniquement par virement bancaire."
-  }
-},
-"reviews": {
-  "title": "Avis des voyageurs",
-  "loading": "Chargement des avis...",
-  "loadError": "Impossible de charger les avis pour le moment.",
-  "tabs": {
-    "ariaLabel": "Avis et questions fréquentes",
-    "reviews": "Avis",
-    "faq": "Questions fréquentes",
-    "writeReview": "Laisser un avis"
+  "reviews": {
+    "title": "Avis des voyageurs",
+    "loading": "Chargement des avis...",
+    "loadError": "Impossible de charger les avis pour le moment.",
+    "tabs": {
+      "ariaLabel": "Avis et questions fréquentes",
+      "reviews": "Avis",
+      "faq": "Questions fréquentes",
+      "writeReview": "Laisser un avis"
+    },
+    "empty": "Aucun avis n’est disponible pour le moment.",
+    "rating": "{{rating}} étoiles sur 5",
+    "faq": {
+      "capacity": {
+        "question": "Quelle est la capacité du gîte ?",
+        "answer": "Le gîte peut accueillir confortablement six adultes."
+      },
+      "bedrooms": {
+        "question": "Combien y a-t-il de chambres ?",
+        "answer": "Il y a trois grandes chambres doubles : une avec un lit double et deux avec des lits jumeaux simples qui peuvent être rapprochés pour former de grands lits king-size."
+      },
+      "bathrooms": {
+        "question": "Combien y a-t-il de salles de bains ?",
+        "answer": "Il y a une grande salle de bains et deux salles d'eau, dont une attenante."
+      },
+      "accessibility": {
+        "question": "Quelle est l'accessibilité du gîte ?",
+        "answer": "Le gîte est réparti sur deux étages. L'accès au rez-de-chaussée est de plain-pied et il y a une salle d'eau en bas. Les chambres sont à l'étage. Des lits simples peuvent également être placés à l'arrière du salon exceptionnellement grand pour les invités qui ne peuvent pas utiliser les escaliers."
+      },
+      "size": {
+        "question": "Quelle est la superficie du gîte ?",
+        "answer": "Le gîte offre 211 mètres carrés d'hébergement sur deux étages. Toutes les pièces sont généreusement dimensionnées et les chambres offrent beaucoup de rangement."
+      },
+      "privacy": {
+        "question": "Le gîte est-il privé ?",
+        "answer": "La propriété est principalement bordée de haies et d'arbres élevés, et le portail d'entrée est fermé la nuit. Les propriétaires vivent dans la grange attenante convertie mais restent discrets. Les invités ont l'usage exclusif de la piscine pendant leur séjour à Villa Platane."
+      },
+      "pets": {
+        "question": "Acceptez-vous les animaux domestiques ?",
+        "answer": "Malheureusement, les chiens ne peuvent pas être accueillis. Les propriétaires ont un chat de refuge nerveux qui est tenu à l'écart du gîte."
+      },
+      "gettingThere": {
+        "question": "Comment puis-je me rendre à Villa Platane ?",
+        "answer": "Agnac se trouve dans le sud-ouest de la France, à environ 100 km de Bordeaux. Les aéroports de Bordeaux, Bergerac et Toulouse sont des points d'arrivée possibles, avec location de voiture disponible. La collecte à l'aéroport peut également être possible sur arrangement préalable."
+      },
+      "connections": {
+        "question": "Quels sont les accès les plus proches ?",
+        "answer": "L’aéroport Bergerac Dordogne Périgord se trouve à environ 30 minutes en voiture et l’aéroport de Bordeaux à environ 1 h 30. Les gares les plus proches sont Sainte-Foy-la-Grande, Bergerac et Marmande. L’autoroute A89 est accessible au nord de Bergerac."
+      },
+      "nearestTown": {
+        "question": "Où se trouve la ville la plus proche ?",
+        "answer": "Eymet se trouve à environ trois minutes en voiture. Bergerac, Sainte-Foy-la-Grande et Marmande sont toutes à environ 27 à 28 km, tandis que Bordeaux est à environ 100 km de Villa Platane."
+      },
+      "parking": {
+        "question": "Y a-t-il un parking hors voirie ?",
+        "answer": "Oui. Un grand parking privé est situé à côté du gîte."
+      },
+      "activities": {
+        "question": "Quelles activités sont disponibles à proximité ?",
+        "answer": "La Dordogne et le Lot-et-Garonne offrent une grande variété d'attractions, y compris des villes bastides, des villages, des châteaux, des vignobles, des parcs, des forêts, des lacs de baignade, la randonnée, le vélo et de nombreuses autres activités."
+      },
+      "car": {
+        "question": "Ai-je besoin d'une voiture ?",
+        "answer": "Une voiture est recommandée car Villa Platane se trouve à environ 3 km d'Eymet et la région environnante est principalement rurale. Les non-conducteurs sont les bienvenus et le transport peut être organisé à l'avance si nécessaire. Des vélos peuvent également être loués à proximité."
+      }
+    },
+    "form": {
+      "title": "Partagez votre expérience",
+      "intro": "Vous avez séjourné à Villa Platane ? Partagez votre expérience avec nos futurs visiteurs. Votre avis sera publié après validation.",
+      "name": "Votre nom",
+      "reviewTitle": "Titre de votre avis",
+      "content": "Votre témoignage",
+      "submit": "Envoyer mon avis",
+      "submitting": "Envoi en cours...",
+      "success": "Merci pour votre témoignage ! Votre avis a bien été envoyé et sera publié après validation.",
+      "submitError": "Impossible d'envoyer votre avis pour le moment. Veuillez réessayer.",
+      "validationError": "Veuillez renseigner un nom, un titre et un témoignage valides."
+    }
   },
-   "empty": "Aucun avis n’est disponible pour le moment.",
-  "rating": "{{rating}} étoiles sur 5",
-  "faq": {
-  "capacity": {
-    "question": "Quelle est la capacité du gîte ?",
-    "answer": "Le gîte peut accueillir confortablement six adultes."
+  "booking": {
+    "title": "Disponibilités et réservation",
+    "intro": "Consultez les disponibilités de Villa Platane pour les dates souhaitées ou envoyez-nous une demande.",
+    "capacity": "L’hébergement peut accueillir jusqu’à 6 personnes dans 3 chambres.",
+    "cot": "Un lit bébé supplémentaire est disponible.",
+    "search": {
+      "arrival": "Date d’arrivée",
+      "departure": "Date de départ",
+      "submit": "Vérifier les disponibilités",
+      "available": "Ces dates sont disponibles.",
+      "unavailable": "Ces dates ne sont pas disponibles."
+    },
+    "calendar": {
+      "title": "Calendrier des disponibilités",
+      "available": "Disponible",
+      "unavailable": "Indisponible",
+      "availableDate": "Le {{date}} est disponible",
+      "unavailableDate": "Le {{date}} est indisponible",
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant",
+      "legend": "Légende des disponibilités",
+      "rangeUnavailable": "Cette période contient des dates indisponibles. Veuillez choisir une autre date de départ.",
+      "dateUnavailable": "Cette date est indisponible. Veuillez sélectionner une autre date.",
+      "rangeSelected": "Vous avez sélectionné la période du {{arrival}} au {{departure}}.",
+      "invalidRange": "Veuillez sélectionner une période valide avec une date de départ postérieure à la date d'arrivée."
+    },
+    "enquiry": {
+      "open": "Demander une disponibilité",
+      "title": "Demande de disponibilité",
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone (facultatif)",
+      "submitting": "Envoi en cours...",
+      "success": "Votre demande de réservation a bien été envoyée ! Nous vous contacterons pour la confirmer.",
+      "submitError": "Une erreur est survenue lors de l’envoi de votre demande. Veuillez réessayer plus tard.",
+      "arrival": "Date d’arrivée",
+      "departure": "Date de départ",
+      "adults": "Nombre d’adultes",
+      "children": "Enfants de moins de 18 ans",
+      "comment": "Commentaire",
+      "submit": "Envoyer la demande",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "invalidGuests": "Le gîte peut accueillir jusqu'à 6 personnes au total, avec au moins un adulte.",
+      "quote": {
+        "title": "Estimation de votre séjour",
+        "loading": "Calcul du tarif en cours...",
+        "error": "Le tarif n'est pas disponible pour le moment. Vous pouvez envoyer votre demande.",
+        "manual": "Tarif sur demande. Le propriétaire vous communiquera le montant du séjour.",
+        "selectDates": "Sélectionnez vos dates et le nombre de voyageurs pour obtenir une estimation.",
+        "accommodation_one": "Hébergement · {{nights}} nuit",
+        "accommodation_other": "Hébergement · {{nights}} nuits",
+        "additionalGuests_one": "{{count}} personne supplémentaire × {{fee}}",
+        "additionalGuests_other": "{{count}} personnes supplémentaires × {{fee}}",
+        "accommodationTotal": "Total hébergement",
+        "touristTax": "Taxe de séjour",
+        "total": "Total estimé",
+        "disclaimer": "Montant indicatif, sous réserve de confirmation du propriétaire.",
+        "minStay": "Un séjour minimum de 3 nuits est requis hors haute saison.",
+        "highSeasonMinStay": "En haute saison, les réservations doivent être de 7 nuits minimum, du samedi au samedi, par semaines complètes."
+      }
+    },
+    "availability": {
+      "loading": "Chargement des disponibilités...",
+      "error": "Impossible de charger les disponibilités pour le moment."
+    }
   },
-  "bedrooms": {
-    "question": "Combien y a-t-il de chambres ?",
-    "answer": "Il y a trois grandes chambres doubles : une avec un lit double et deux avec des lits jumeaux simples qui peuvent être rapprochés pour former de grands lits king-size."
+  "contact": {
+    "title": "Contact & localisation",
+    "addressLabel": "Adresse",
+    "phoneLabel": "Téléphone",
+    "emailLabel": "E-mail",
+    "gpsLabel": "Coordonnées GPS",
+    "map": {
+      "loading": "Carte de Villa Platane",
+      "title": "Localisation de Villa Platane",
+      "directions": "Calculer l’itinéraire"
+    },
+    "travel": {
+      "title": "Comment venir",
+      "airports": "Aéroports : Bergerac (25 km), Bordeaux (123 km) et Toulouse (196 km).",
+      "rail": "Gares les plus proches : Bergerac, Sainte-Foy-la-Grande et Marmande.",
+      "car": "En voiture depuis le Royaume-Uni : Caen à environ 607 km et Calais à environ 850 km.",
+      "routes": "Des suggestions d’itinéraires sont disponibles pour privilégier le trajet le plus rapide, réduire les péages ou éviter Paris."
+    },
+    "legal": {
+      "title": "Informations légales",
+      "siret": "SIRET : 899 988 885 00013",
+      "mediation": "Villa Platane adhère à un service de médiation.",
+      "acceptation": "Les réservations sont soumises à l’acceptation de nos Conditions Générales ainsi qu’à la transmission des informations d’enregistrement de l’ensemble des voyageurs."
+    },
+    "directions": {
+      "title": "Itinéraire vers Villa Platane",
+      "description": "Ouvrez directement Villa Platane dans Google Maps pour calculer votre itinéraire.",
+      "openMaps": "Ouvrir dans Google Maps",
+      "close": "Fermer l’itinéraire"
+    }
   },
-  "bathrooms": {
-    "question": "Combien y a-t-il de salles de bains ?",
-    "answer": "Il y a une grande salle de bains et deux salles d'eau, dont une attenante."
+  "footer": {
+    "navigationAriaLabel": "Navigation secondaire"
   },
-  "accessibility": {
-    "question": "Quelle est l'accessibilité du gîte ?",
-    "answer": "Le gîte est réparti sur deux étages. L'accès au rez-de-chaussée est de plain-pied et il y a une salle d'eau en bas. Les chambres sont à l'étage. Des lits simples peuvent également être placés à l'arrière du salon exceptionnellement grand pour les invités qui ne peuvent pas utiliser les escaliers."
+  "language": {
+    "label": "Choix de la langue",
+    "french": "Français",
+    "english": "Anglais"
   },
-  "size": {
-    "question": "Quelle est la superficie du gîte ?",
-    "answer": "Le gîte offre 211 mètres carrés d'hébergement sur deux étages. Toutes les pièces sont généreusement dimensionnées et les chambres offrent beaucoup de rangement."
-  },
-  "privacy": {
-    "question": "Le gîte est-il privé ?",
-    "answer": "La propriété est principalement bordée de haies et d'arbres élevés, et le portail d'entrée est fermé la nuit. Les propriétaires vivent dans la grange attenante convertie mais restent discrets. Les invités ont l'usage exclusif de la piscine pendant leur séjour à Villa Platane."
-  },
-  "pets": {
-    "question": "Acceptez-vous les animaux domestiques ?",
-    "answer": "Malheureusement, les chiens ne peuvent pas être accueillis. Les propriétaires ont un chat de refuge nerveux qui est tenu à l'écart du gîte."
-  },
-  "gettingThere": {
-    "question": "Comment puis-je me rendre à Villa Platane ?",
-    "answer": "Agnac se trouve dans le sud-ouest de la France, à environ 100 km de Bordeaux. Les aéroports de Bordeaux, Bergerac et Toulouse sont des points d'arrivée possibles, avec location de voiture disponible. La collecte à l'aéroport peut également être possible sur arrangement préalable."
-  },
-  "connections": {
-  "question": "Quels sont les accès les plus proches ?",
-  "answer": "L’aéroport Bergerac Dordogne Périgord se trouve à environ 30 minutes en voiture et l’aéroport de Bordeaux à environ 1 h 30. Les gares les plus proches sont Sainte-Foy-la-Grande, Bergerac et Marmande. L’autoroute A89 est accessible au nord de Bergerac."
-  },
-  "nearestTown": {
-    "question": "Où se trouve la ville la plus proche ?",
-    "answer": "Eymet se trouve à environ trois minutes en voiture. Bergerac, Sainte-Foy-la-Grande et Marmande sont toutes à environ 27 à 28 km, tandis que Bordeaux est à environ 100 km de Villa Platane."
-  },
-  "parking": {
-    "question": "Y a-t-il un parking hors voirie ?",
-    "answer": "Oui. Un grand parking privé est situé à côté du gîte."
-  },
-  "activities": {
-    "question": "Quelles activités sont disponibles à proximité ?",
-    "answer": "La Dordogne et le Lot-et-Garonne offrent une grande variété d'attractions, y compris des villes bastides, des villages, des châteaux, des vignobles, des parcs, des forêts, des lacs de baignade, la randonnée, le vélo et de nombreuses autres activités."
-  },
-  "car": {
-    "question": "Ai-je besoin d'une voiture ?",
-    "answer": "Une voiture est recommandée car Villa Platane se trouve à environ 3 km d'Eymet et la région environnante est principalement rurale. Les non-conducteurs sont les bienvenus et le transport peut être organisé à l'avance si nécessaire. Des vélos peuvent également être loués à proximité."
-  }
-},
-"form": {
-  "title": "Partagez votre expérience",
-  "intro": "Vous avez séjourné à Villa Platane ? Partagez votre expérience avec nos futurs visiteurs. Votre avis sera publié après validation.",
-  "name": "Votre nom",
-  "reviewTitle": "Titre de votre avis",
-  "content": "Votre témoignage",
-  "submit": "Envoyer mon avis",
-  "submitting": "Envoi en cours...",
-  "success": "Merci pour votre témoignage ! Votre avis a bien été envoyé et sera publié après validation.",
-  "submitError": "Impossible d'envoyer votre avis pour le moment. Veuillez réessayer.",
-  "validationError": "Veuillez renseigner un nom, un titre et un témoignage valides."
-}
-},
-"booking": {
-  "title": "Disponibilités et réservation",
-  "intro": "Consultez les disponibilités de Villa Platane pour les dates souhaitées ou envoyez-nous une demande.",
-  "capacity": "L’hébergement peut accueillir jusqu’à 6 personnes dans 3 chambres.",
-  "cot": "Un lit bébé supplémentaire est disponible.",
-  "search": {
-    "arrival": "Date d’arrivée",
-    "departure": "Date de départ",
-    "submit": "Vérifier les disponibilités",
-    "available": "Ces dates sont disponibles.",
-    "unavailable": "Ces dates ne sont pas disponibles."
-  },
-  "calendar": {
-    "title": "Calendrier des disponibilités",
-    "available": "Disponible",
-    "unavailable": "Indisponible",
-    "availableDate": "Le {{date}} est disponible",
-    "unavailableDate": "Le {{date}} est indisponible",
-    "previousMonth": "Mois précédent",
-    "nextMonth": "Mois suivant",
-    "legend": "Légende des disponibilités",
-    "rangeUnavailable": "Cette période contient des dates indisponibles. Veuillez choisir une autre date de départ.",
-    "dateUnavailable": "Cette date est indisponible. Veuillez sélectionner une autre date.",
-    "rangeSelected": "Vous avez sélectionné la période du {{arrival}} au {{departure}}.",
-    "invalidRange": "Veuillez sélectionner une période valide avec une date de départ postérieure à la date d'arrivée."
-
-  },
-  "enquiry": {
-    "open": "Demander une disponibilité",
-    "title": "Demande de disponibilité",
-    "firstName": "Prénom",
-    "lastName": "Nom",
-    "email": "E-mail",
-    "phone":"Téléphone (facultatif)",
-    "submitting": "Envoi en cours...",
-    "success":"Votre demande de réservation a bien été envoyée ! Nous vous contacterons pour la confirmer.",
-    "submitError":"Une erreur est survenue lors de l’envoi de votre demande. Veuillez réessayer plus tard.",
-    "arrival": "Date d’arrivée",
-    "departure": "Date de départ",
-    "adults": "Nombre d’adultes",
-    "children": "Enfants de moins de 18 ans",
-    "comment": "Commentaire",
-    "submit": "Envoyer la demande",
-    "cancel": "Annuler",
-    "close": "Fermer",
-    "invalidGuests": "Le gîte peut accueillir jusqu'à 6 personnes au total, avec au moins un adulte.",
-    "quote": {
-    "title": "Estimation de votre séjour",
-    "loading": "Calcul du tarif en cours...",
-    "error": "Le tarif n'est pas disponible pour le moment. Vous pouvez envoyer votre demande.",
-    "manual": "Tarif sur demande. Le propriétaire vous communiquera le montant du séjour.",
-    "selectDates": "Sélectionnez vos dates et le nombre de voyageurs pour obtenir une estimation.",
-    "accommodation_one": "Hébergement · {{nights}} nuit",
-    "accommodation_other": "Hébergement · {{nights}} nuits",
-    "additionalGuests_one": "{{count}} personne supplémentaire × {{fee}}",
-    "additionalGuests_other": "{{count}} personnes supplémentaires × {{fee}}",
-    "accommodationTotal": "Total hébergement",
-    "touristTax": "Taxe de séjour",
-    "total": "Total estimé",
-    "disclaimer": "Montant indicatif, sous réserve de confirmation du propriétaire.",
-    "minStay": "Un séjour minimum de 3 nuits est requis hors haute saison.",
-    "highSeasonMinStay": "En haute saison, les réservations doivent être de 7 nuits minimum, du samedi au samedi, par semaines complètes."
-  }
-  },
-  "availability": {
-  "loading": "Chargement des disponibilités...",
-  "error": "Impossible de charger les disponibilités pour le moment."
-}
-},
-"contact": {
-  "title": "Contact & localisation",
-  "addressLabel": "Adresse",
-  "phoneLabel": "Téléphone",
-  "emailLabel": "E-mail",
-  "gpsLabel": "Coordonnées GPS",
-  "map": {
-    "loading": "Carte de Villa Platane",
-    "title": "Localisation de Villa Platane",
-    "directions": "Calculer l’itinéraire"
-  },
-  "travel": {
-    "title": "Comment venir",
-    "airports": "Aéroports : Bergerac (25 km), Bordeaux (123 km) et Toulouse (196 km).",
-    "rail": "Gares les plus proches : Bergerac, Sainte-Foy-la-Grande et Marmande.",
-    "car": "En voiture depuis le Royaume-Uni : Caen à environ 607 km et Calais à environ 850 km.",
-    "routes": "Des suggestions d’itinéraires sont disponibles pour privilégier le trajet le plus rapide, réduire les péages ou éviter Paris."
-  },
-  "legal": {
-    "title": "Informations légales",
-    "siret": "SIRET : 899 988 885 00013",
-    "mediation": "Villa Platane adhère à un service de médiation.",
-    "acceptation":"Les réservations sont soumises à l’acceptation de nos Conditions Générales ainsi qu’à la transmission des informations d’enregistrement de l’ensemble des voyageurs."
-  },
-  "directions": {
-    "title": "Itinéraire vers Villa Platane",
-    "description": "Ouvrez directement Villa Platane dans Google Maps pour calculer votre itinéraire.",
-    "openMaps": "Ouvrir dans Google Maps",
-    "close": "Fermer l’itinéraire"
-  }
-},
-"footer": {
-  "navigationAriaLabel": "Navigation secondaire"
-},
-"language": {
-  "label": "Choix de la langue",
-  "french": "Français",
-  "english": "Anglais"
-},
   "notFound": {
     "title": "Page introuvable",
     "description": "La page que vous recherchez n'existe pas.",

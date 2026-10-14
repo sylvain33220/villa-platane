@@ -34,15 +34,11 @@ const isInPeriod = (
 
   const day = date.slice(5);
 
-  const start =
-    `${String(period.startMonth).padStart(2, "0")}-${String(period.startDay).padStart(2, "0")}`;
+  const start = `${String(period.startMonth).padStart(2, "0")}-${String(period.startDay).padStart(2, "0")}`;
 
-  const end =
-    `${String(period.endMonth).padStart(2, "0")}-${String(period.endDay).padStart(2, "0")}`;
+  const end = `${String(period.endMonth).padStart(2, "0")}-${String(period.endDay).padStart(2, "0")}`;
 
-  return start <= end
-    ? day >= start && day <= end
-    : day >= start || day <= end;
+  return start <= end ? day >= start && day <= end : day >= start || day <= end;
 };
 
 export const validatePublicReservationRules = async ({
@@ -68,10 +64,7 @@ export const validatePublicReservationRules = async ({
   );
 
   if (!highSeasonPeriod) {
-    throw new AppError(
-      "High season configuration is missing",
-      500,
-    );
+    throw new AppError("High season configuration is missing", 500);
   }
 
   let includesHighSeason = false;
@@ -86,22 +79,22 @@ export const validatePublicReservationRules = async ({
   }
 
   if (!includesHighSeason) {
-  if (nights < 3) {
-    throw new AppError("MIN_STAY_3_NIGHTS", 400);
-  }
+    if (nights < 3) {
+      throw new AppError("MIN_STAY_3_NIGHTS", 400);
+    }
 
-  return;
-}
+    return;
+  }
 
   const arrivalDay = new Date(start).getUTCDay();
   const departureDay = new Date(end).getUTCDay();
 
-      if (
-      nights < 7 ||
-      nights % 7 !== 0 ||
-      arrivalDay !== 6 ||
-      departureDay !== 6
-    ) {
-      throw new AppError("HIGH_SEASON_7_NIGHTS", 400);
-    }
+  if (
+    nights < 7 ||
+    nights % 7 !== 0 ||
+    arrivalDay !== 6 ||
+    departureDay !== 6
+  ) {
+    throw new AppError("HIGH_SEASON_7_NIGHTS", 400);
+  }
 };

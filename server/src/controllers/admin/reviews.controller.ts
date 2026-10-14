@@ -7,11 +7,7 @@ import {
   getReviewByPublicId,
 } from "../../services/reviews.service";
 
-export const listReviews: RequestHandler = async (
-  _req,
-  res,
-  next,
-) => {
+export const listReviews: RequestHandler = async (_req, res, next) => {
   try {
     const reviews = await getAllReviews();
 
@@ -23,18 +19,15 @@ export const listReviews: RequestHandler = async (
   }
 };
 
-export const patchReview: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const patchReview: RequestHandler = async (req, res, next) => {
   try {
-    const publicId = (Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId) as string;
+    const publicId = (
+      Array.isArray(req.params.publicId)
+        ? req.params.publicId[0]
+        : req.params.publicId
+    ) as string;
 
-    const review = await updateReview(
-      publicId,
-      req.body,
-    );
+    const review = await updateReview(publicId, req.body);
 
     return res.status(200).json({
       review,
@@ -44,13 +37,13 @@ export const patchReview: RequestHandler = async (
   }
 };
 
-export const removeReview: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const removeReview: RequestHandler = async (req, res, next) => {
   try {
-    const publicId = (Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId) as string;
+    const publicId = (
+      Array.isArray(req.params.publicId)
+        ? req.params.publicId[0]
+        : req.params.publicId
+    ) as string;
 
     await deleteReview(publicId);
 
@@ -61,18 +54,18 @@ export const removeReview: RequestHandler = async (
     return next(error);
   }
 };
-export const findByPublicId: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const findByPublicId: RequestHandler = async (req, res, next) => {
   try {
-    const publicId = (Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId) as string;
+    const publicId = (
+      Array.isArray(req.params.publicId)
+        ? req.params.publicId[0]
+        : req.params.publicId
+    ) as string;
 
     const review = await getReviewByPublicId(publicId);
 
-    if (!review) {  
-    return res.status(404).json({ message: "Review not found" });
+    if (!review) {
+      return res.status(404).json({ message: "Review not found" });
     }
 
     return res.status(200).json({

@@ -33,9 +33,7 @@ export default function DirectionsModal({
 
       <div className="directions-modal__content">
         <div className="directions-modal__header">
-          <h2 id="directions-modal-title">
-            {t("contact.directions.title")}
-          </h2>
+          <h2 id="directions-modal-title">{t("contact.directions.title")}</h2>
 
           <button
             type="button"

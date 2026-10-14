@@ -36,31 +36,28 @@ export default function AdminReservationsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loadReservations = useCallback(
-    async (signal?: AbortSignal) => {
-      setIsLoading(true);
-      setError(null);
+  const loadReservations = useCallback(async (signal?: AbortSignal) => {
+    setIsLoading(true);
+    setError(null);
 
-      try {
-        const response = await adminReservationsApi.getAll({
-          signal,
-        });
+    try {
+      const response = await adminReservationsApi.getAll({
+        signal,
+      });
 
-        if (signal?.aborted) return;
+      if (signal?.aborted) return;
 
-        setReservations(response.data.reservations);
-      } catch {
-        if (signal?.aborted) return;
+      setReservations(response.data.reservations);
+    } catch {
+      if (signal?.aborted) return;
 
-        setError("Unable to load bookings.");
-      } finally {
-        if (!signal?.aborted) {
-          setIsLoading(false);
-        }
+      setError("Unable to load bookings.");
+    } finally {
+      if (!signal?.aborted) {
+        setIsLoading(false);
       }
-    },
-    [],
-  );
+    }
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
 
@@ -94,10 +91,7 @@ export default function AdminReservationsPage() {
     const query = search.trim().toLowerCase();
 
     return reservations
-      .filter(
-        (reservation) =>
-          reservation.status === activeFilter,
-      )
+      .filter((reservation) => reservation.status === activeFilter)
       .filter((reservation) => {
         if (!query) return true;
 
@@ -106,12 +100,9 @@ export default function AdminReservationsPage() {
           reservation.guestLastName,
           reservation.guestEmail,
           reservation.publicId,
-        ]
-          .some((value) =>
-            value.toLowerCase().includes(query),
-          );
+        ].some((value) => value.toLowerCase().includes(query));
       })
-      .sort((b ,a) => {
+      .sort((b, a) => {
         if (activeFilter === "pending") {
           return a.createdAt.localeCompare(a.createdAt);
         }
@@ -120,9 +111,7 @@ export default function AdminReservationsPage() {
       });
   }, [reservations, activeFilter, search]);
 
-  const handleChangeStatus = async (
-    status: ReservationStatus,
-  ) => {
+  const handleChangeStatus = async (status: ReservationStatus) => {
     if (!selectedReservation || isSaving) return;
 
     setIsSaving(true);
@@ -162,9 +151,7 @@ export default function AdminReservationsPage() {
       <header className="admin-reservations__header">
         <div>
           <h1>Bookings</h1>
-          <p>
-            View and manage Villa Platane reservations.
-          </p>
+          <p>View and manage Villa Platane reservations.</p>
         </div>
 
         <button
@@ -187,11 +174,7 @@ export default function AdminReservationsPage() {
           <button
             key={filter.value}
             type="button"
-            className={
-              activeFilter === filter.value
-                ? "is-active"
-                : ""
-            }
+            className={activeFilter === filter.value ? "is-active" : ""}
             onClick={() => setActiveFilter(filter.value)}
             aria-pressed={activeFilter === filter.value}
           >
@@ -210,16 +193,12 @@ export default function AdminReservationsPage() {
             placeholder="Search by guest name or email..."
             aria-label="Search bookings"
             value={search}
-            onChange={(event) =>
-              setSearch(event.target.value)
-            }
+            onChange={(event) => setSearch(event.target.value)}
           />
         </div>
       </div>
 
-      {isLoading && (
-        <p role="status">Loading bookings...</p>
-      )}
+      {isLoading && <p role="status">Loading bookings...</p>}
 
       {!isLoading && error && (
         <div className="admin-reservations__empty" role="alert">

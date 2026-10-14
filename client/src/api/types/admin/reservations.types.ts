@@ -1,11 +1,6 @@
-export type ReservationStatus =
-  | "pending"
-  | "confirmed"
-  | "cancelled";
+export type ReservationStatus = "pending" | "confirmed" | "cancelled";
 
-export type ReservationSource =
-  | "admin"
-  | "website";
+export type ReservationSource = "admin" | "website";
 
 export type ReservationLanguage = "fr" | "en";
 
@@ -48,10 +43,7 @@ export type CreateReservationInput = Omit<
 >;
 
 export type UpdateReservationInput = Partial<
-  Omit<
-    Reservation,
-    "id" | "publicId" | "createdAt" | "updatedAt" | "language"
-  >
+  Omit<Reservation, "id" | "publicId" | "createdAt" | "updatedAt" | "language">
 >;
 
 export interface ReservationsResponse {

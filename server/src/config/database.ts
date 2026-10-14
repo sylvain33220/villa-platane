@@ -15,7 +15,6 @@ export const db = mysql.createPool({
 
   charset: "utf8mb4",
   dateStrings: true,
-
 });
 
 export async function testDatabaseConnection(): Promise<void> {

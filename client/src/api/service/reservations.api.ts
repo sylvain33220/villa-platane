@@ -9,13 +9,10 @@ import type {
 
 export const reservationsApi = {
   create: (payload: CreateReservationPayload) =>
-    apiClient.post<CreateReservationResponse>(
-      "/public/reservations",
+    apiClient.post<CreateReservationResponse>("/public/reservations", payload),
+  getQuote: (payload: ReservationQuoteInput) =>
+    apiClient.post<ReservationQuoteResponse>(
+      "/public/reservations/quote",
       payload,
     ),
-    getQuote: (payload: ReservationQuoteInput) =>
-  apiClient.post<ReservationQuoteResponse>(
-    "/public/reservations/quote",
-    payload,
-  ),
 };

@@ -26,21 +26,10 @@ router.get("/", getAllPayments);
 
 router.get("/:publicId", getPayment);
 
-router.post(
-  "/",
-  validate(createPaymentSchema),
-  createPaymentHandler,
-);
+router.post("/", validate(createPaymentSchema), createPaymentHandler);
 
-router.patch(
-  "/:publicId",
-  validate(updatePaymentSchema),
-  updatePaymentHandler,
-);
+router.patch("/:publicId", validate(updatePaymentSchema), updatePaymentHandler);
 
-router.delete(
-  "/:publicId",
-  deletePaymentHandler,
-);
+router.delete("/:publicId", deletePaymentHandler);
 
 export default router;

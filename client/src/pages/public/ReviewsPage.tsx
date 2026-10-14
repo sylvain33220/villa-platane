@@ -69,9 +69,7 @@ export default function ReviewsPage() {
               role="tab"
               aria-selected={activeTab === "reviews"}
               className={`reviews-tabs__button ${
-                activeTab === "reviews"
-                  ? "reviews-tabs__button--active"
-                  : ""
+                activeTab === "reviews" ? "reviews-tabs__button--active" : ""
               }`}
               onClick={() => setActiveTab("reviews")}
             >
@@ -83,9 +81,7 @@ export default function ReviewsPage() {
               role="tab"
               aria-selected={activeTab === "faq"}
               className={`reviews-tabs__button ${
-                activeTab === "faq"
-                  ? "reviews-tabs__button--active"
-                  : ""
+                activeTab === "faq" ? "reviews-tabs__button--active" : ""
               }`}
               onClick={() => setActiveTab("faq")}
             >
@@ -120,13 +116,9 @@ export default function ReviewsPage() {
             </>
           )}
 
-          {activeTab === "write-review" && (
-            <ReviewForm />
-          )}
+          {activeTab === "write-review" && <ReviewForm />}
 
-          {activeTab === "faq" && (
-            <FaqList />
-          )}
+          {activeTab === "faq" && <FaqList />}
         </div>
       </article>
     </section>

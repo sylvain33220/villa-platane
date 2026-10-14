@@ -17,8 +17,8 @@
   "home": {
     "title": "Spacious traditional farmhouse with large garden and pool",
     "subtitle": "Welcome to Villa Platane",
-    "description":"This spacious modernised 18th Century farmhouse is ready to welcome you. Well-equipped with modern comforts and plenty of space to find a quiet corner if desired, Villa Platane can be a home from home. The well-equipped house, large gardens and equally large pool provide plenty of scope for recreation and relaxation in a quiet, restful setting. Villa Platane gets its name and logo from a grand old plane tree in the grounds, of much the same antiquity as the house, and which has been certified by the Association A.R.B.R.E.S. as a Remarkable Tree Of France.    ",
-     "location": {
+    "description": "This spacious modernised 18th Century farmhouse is ready to welcome you. Well-equipped with modern comforts and plenty of space to find a quiet corner if desired, Villa Platane can be a home from home. The well-equipped house, large gardens and equally large pool provide plenty of scope for recreation and relaxation in a quiet, restful setting. Villa Platane gets its name and logo from a grand old plane tree in the grounds, of much the same antiquity as the house, and which has been certified by the Association A.R.B.R.E.S. as a Remarkable Tree Of France.    ",
+    "location": {
       "title": "The location",
       "intro": "Situated just 3 kilometres from the popular town of Eymet, Villa Platane offers a peaceful haven away from the seasonal bustle while remaining close to all essential amenities. Eymet, a quintessential French bastide town, offers a wide choice of restaurants and bars, supermarkets, shops, banks and cash machines.",
       "paragraph1": "Eymet remains lively throughout the year, making the area a particularly attractive location for longer stays outside the main holiday season. Situated close to the border between the Dordogne and Lot-et-Garonne, Villa Platane is ideally placed for exploring the historic towns, villages and varied countryside of Aquitaine.",
@@ -28,7 +28,7 @@
     },
     "imageAlt": "Villa Platane - View of the house and garden"
   },
-   "gites": {
+  "gites": {
     "title": "The Gîte",
     "intro": "The gîte consists of the former farmhouse and part of the adjoining farm building. At over 1,500 square metres, it offers plenty of space to spread out and relax. Villa Platane has been officially classified with four stars. Its generous indoor and outdoor spaces set it apart from more conventional holiday rentals.",
     "paragraphs": {
@@ -84,7 +84,7 @@
       "image14Alt": "Sunflower fields in the Dordogne countryside"
     }
   },
-   "grounds": {
+  "grounds": {
     "title": "The Grounds",
     "intro": "The property stands in 10,000 square metres of mostly parkland, with a smaller wooded area which is currently being gradually restored and maintained.",
     "paragraphs": {
@@ -103,210 +103,209 @@
     }
   },
   "prices": {
-  "title": "Prices",
-  "intro": "Rates vary depending on the season and length of stay. The detailed tariff table will be displayed below.",
-  "tableComingSoon": "Pricing table",
-  "loading": "Loading prices...",
-  "loadError": "Unable to load prices at the moment.",
-  "conditions": {
-    "title": "Booking conditions",
-    "minimumStay": "Bookings are for a minimum of 3 nights outside peak season.",
-    "peakSeason": "During peak season, bookings are made in multiples of 7 nights, from Saturday to Saturday.",
-    "longStay": "Please contact us to enquire about discounts for longer stays outside peak season."
-  },
-  "payment": {
-    "title": "Payments",
-    "deposit": "A deposit of 20% is required to secure your reservation. The remaining balance must be paid 6 weeks before the scheduled arrival date.",
-    "method": "Payments are accepted by bank transfer only."
-  }
-},
-"reviews": {
-  "title": "Guest reviews",
-  "loading": "Loading reviews...",
-  "loadError": "Unable to load reviews at the moment.",
-  "tabs": {
-    "ariaLabel": "Reviews and frequently asked questions",
-    "reviews": "Reviews",
-    "faq": "Questions & FAQs",
-    "writeReview": "Leave a review"
-  },
-    "empty": "Aucun avis n’est disponible pour le moment.",
-  "rating": "{{rating}} étoiles sur 5",
-  "faq": {
-  "capacity": {
-    "question": "What is the gîte capacity?",
-    "answer": "The gîte comfortably accommodates six adults."
-  },
-  "bedrooms": {
-    "question": "How many bedrooms are there?",
-    "answer": "There are three large double bedrooms: one with a double bed and two with twin single beds that can be placed together to form large king-size beds."
-  },
-  "bathrooms": {
-    "question": "How many bathrooms are there?",
-    "answer": "There is one large bathroom and two shower rooms, including one ensuite."
-  },
-  "accessibility": {
-    "question": "How accessible is the gîte?",
-    "answer": "The gîte is arranged over two floors. Ground-floor access is level and there is a shower room downstairs. The bedrooms are upstairs. Single beds can also be placed at the rear of the exceptionally large salon for guests who are unable to use the stairs."
-  },
-  "size": {
-    "question": "How large is the gîte?",
-    "answer": "The gîte offers 211 square metres of accommodation over two floors. All rooms are generously sized and the bedrooms provide plenty of storage."
-  },
-  "privacy": {
-    "question": "Is the property private?",
-    "answer": "The property is mostly bordered by tall hedges and trees, and the entrance gate is closed at night. The owners live in the adjoining converted barn but remain discreet. Guests have sole use of the pool while staying at Villa Platane."
-  },
-  "pets": {
-    "question": "Do you accept pets?",
-    "answer": "Unfortunately, dogs cannot be accommodated. The owners have a nervous rescue cat which is kept away from the gîte."
-  },
-  "gettingThere": {
-    "question": "How do I get to Villa Platane?",
-    "answer": "Agnac is in south-west France, around 100 km from Bordeaux. Bordeaux, Bergerac and Toulouse airports are possible arrival points, with car hire available. Airport collection may also be possible by prior arrangement."
-  },
-  "connections": {
-  "question": "Where are the nearest travel connections?",
-  "answer": "Bergerac Dordogne Périgord Airport is around 30 minutes away by car and Bordeaux Airport around 90 minutes away. The nearest railway stations are Sainte-Foy-la-Grande, Bergerac and Marmande. The A89 motorway can be reached north of Bergerac."
-  },
-  "nearestTown": {
-    "question": "Where is the nearest town?",
-    "answer": "Eymet is around three minutes away by car. Bergerac, Sainte-Foy-la-Grande and Marmande are all approximately 27 to 28 km away, while Bordeaux is around 100 km from Villa Platane."
-  },
-  "parking": {
-    "question": "Is there off-road parking?",
-    "answer": "Yes. A large private parking area is located next to the gîte."
-  },
-  "activities": {
-    "question": "Is there plenty to do in the area?",
-    "answer": "The Dordogne and Lot-et-Garonne offer a wide variety of attractions including bastide towns, villages, castles, châteaux, vineyards, parks, forests, swimming lakes, walking, cycling and many other activities."
-  },
-  "car": {
-    "question": "Do I need a car?",
-    "answer": "A car is recommended because Villa Platane is around 3 km from Eymet and the surrounding area is mainly rural. Non-drivers are welcome and transport may be arranged in advance when required. Bicycles can also be hired nearby."
-  }
-},
-"form": {
-  "title": "Share your experience",
-  "intro": "Have you stayed at Villa Platane? Share your experience with future guests. Your review will be published after approval.",
-  "name": "Your name",
-  "reviewTitle": "Review title",
-  "content": "Your review",
-  "submit": "Submit my review",
-  "submitting": "Submitting...",
-  "success": "Thank you for your feedback! Your review has been submitted and will be published after approval.",
-  "submitError": "Unable to submit your review at the moment. Please try again.",
-  "validationError": "Please enter a valid name, title and review."
-}
-},
-"booking": {
-  "title": "Availability & Booking",
-  "intro": "Check the availability of Villa Platane for your preferred dates or send us an enquiry.",
-  "capacity": "The accommodation is suitable for up to 6 people in 3 bedrooms.",
-  "cot": "An additional cot is available for babies.",
-  "search": {
-    "arrival": "Date of arrival",
-    "departure": "Date of departure",
-    "submit": "Check availability",
-    "available": "These dates are available.",
-    "unavailable": "These dates are not available."
-  },
-  "calendar": {
-    "title": "Availability calendar",
-    "available": "Available",
-    "unavailable": "Unavailable",
-    "availableDate": "{{date}} is available",
-    "unavailableDate": "{{date}} is unavailable",
-    "previousMonth": "Previous month",
-    "nextMonth": "Next month",
-    "legend": "Availability legend",
-    "rangeUnavailable": "This period includes unavailable dates. Please choose another departure date.",
-    "dateUnavailable": "This date is unavailable. Please select another date.",
-    "rangeSelected": "You have selected the period from {{arrival}} to {{departure}}.",
-    "invalidRange": "Please select a valid date range with a departure date after the arrival date."
-  },
-  "enquiry": {
-    "open": "Enquire about availability",
-    "title": "Availability enquiry",
-    "firstName": "First name",
-    "lastName": "Last name",
-    "email": "E-mail",
-    "phone":"Téléphone (facultatif)",
-    "submitting": "Submitting...",
-    "success":"Your booking enquiry has been successfully sent! We will contact you to confirm it.",
-    "submitError":"An error occurred while sending your enquiry. Please try again later.",
-    "arrival": "Date of arrival",
-    "departure": "Date of departure",
-    "adults": "Number of adults",
-    "children": "Children under 18",
-    "comment": "Comment",
-    "submit": "Send enquiry",
-    "cancel": "Cancel",
-    "close": "Close",
-    "invalidGuests": "The property accommodates up to 6 guests in total, including at least one adult.",
-    "quote": {
-      "title": "Your stay estimate",
-      "loading": "Calculating your stay price...",
-      "error": "Pricing is temporarily unavailable. You can still send your enquiry.",
-      "manual": "Price on request. The owner will confirm the cost of your stay.",
-      "selectDates": "Select your dates and the number of guests to see an estimate.",
-      "accommodation_one": "Accommodation · {{nights}} night",
-      "accommodation_other": "Accommodation · {{nights}} nights",
-      "additionalGuests_one": "{{count}} additional guest × {{fee}}",
-      "additionalGuests_other": "{{count}} additional guests × {{fee}}",
-      "accommodationTotal": "Accommodation total",
-      "touristTax": "Tourist tax",
-      "total": "Estimated total",
-      "disclaimer": "Indicative price, subject to confirmation by the owner.",
-      "minStay": "A minimum stay of 3 nights is required outside high season.",
-      "highSeasonMinStay": "During high season, bookings must be for complete weeks, Saturday to Saturday, with a minimum of 7 nights."
+    "title": "Prices",
+    "intro": "Rates vary depending on the season and length of stay. The detailed tariff table will be displayed below.",
+    "tableComingSoon": "Pricing table",
+    "loading": "Loading prices...",
+    "loadError": "Unable to load prices at the moment.",
+    "conditions": {
+      "title": "Booking conditions",
+      "minimumStay": "Bookings are for a minimum of 3 nights outside peak season.",
+      "peakSeason": "During peak season, bookings are made in multiples of 7 nights, from Saturday to Saturday.",
+      "longStay": "Please contact us to enquire about discounts for longer stays outside peak season."
+    },
+    "payment": {
+      "title": "Payments",
+      "deposit": "A deposit of 20% is required to secure your reservation. The remaining balance must be paid 6 weeks before the scheduled arrival date.",
+      "method": "Payments are accepted by bank transfer only."
     }
-  
   },
-  "availability": {
-  "loading": "Loading availability...",
-  "error": "Unable to load availability at the moment."
-}
-},
-"contact": {
-  "title": "Contact & Location",
-  "addressLabel": "Address",
-  "phoneLabel": "Phone",
-  "emailLabel": "E-mail",
-  "gpsLabel": "GPS coordinates",
-  "map": {
-    "loading": "Villa Platane map",
-    "title": "Villa Platane location",
-    "directions": "Get directions"
+  "reviews": {
+    "title": "Guest reviews",
+    "loading": "Loading reviews...",
+    "loadError": "Unable to load reviews at the moment.",
+    "tabs": {
+      "ariaLabel": "Reviews and frequently asked questions",
+      "reviews": "Reviews",
+      "faq": "Questions & FAQs",
+      "writeReview": "Leave a review"
+    },
+    "empty": "Aucun avis n’est disponible pour le moment.",
+    "rating": "{{rating}} étoiles sur 5",
+    "faq": {
+      "capacity": {
+        "question": "What is the gîte capacity?",
+        "answer": "The gîte comfortably accommodates six adults."
+      },
+      "bedrooms": {
+        "question": "How many bedrooms are there?",
+        "answer": "There are three large double bedrooms: one with a double bed and two with twin single beds that can be placed together to form large king-size beds."
+      },
+      "bathrooms": {
+        "question": "How many bathrooms are there?",
+        "answer": "There is one large bathroom and two shower rooms, including one ensuite."
+      },
+      "accessibility": {
+        "question": "How accessible is the gîte?",
+        "answer": "The gîte is arranged over two floors. Ground-floor access is level and there is a shower room downstairs. The bedrooms are upstairs. Single beds can also be placed at the rear of the exceptionally large salon for guests who are unable to use the stairs."
+      },
+      "size": {
+        "question": "How large is the gîte?",
+        "answer": "The gîte offers 211 square metres of accommodation over two floors. All rooms are generously sized and the bedrooms provide plenty of storage."
+      },
+      "privacy": {
+        "question": "Is the property private?",
+        "answer": "The property is mostly bordered by tall hedges and trees, and the entrance gate is closed at night. The owners live in the adjoining converted barn but remain discreet. Guests have sole use of the pool while staying at Villa Platane."
+      },
+      "pets": {
+        "question": "Do you accept pets?",
+        "answer": "Unfortunately, dogs cannot be accommodated. The owners have a nervous rescue cat which is kept away from the gîte."
+      },
+      "gettingThere": {
+        "question": "How do I get to Villa Platane?",
+        "answer": "Agnac is in south-west France, around 100 km from Bordeaux. Bordeaux, Bergerac and Toulouse airports are possible arrival points, with car hire available. Airport collection may also be possible by prior arrangement."
+      },
+      "connections": {
+        "question": "Where are the nearest travel connections?",
+        "answer": "Bergerac Dordogne Périgord Airport is around 30 minutes away by car and Bordeaux Airport around 90 minutes away. The nearest railway stations are Sainte-Foy-la-Grande, Bergerac and Marmande. The A89 motorway can be reached north of Bergerac."
+      },
+      "nearestTown": {
+        "question": "Where is the nearest town?",
+        "answer": "Eymet is around three minutes away by car. Bergerac, Sainte-Foy-la-Grande and Marmande are all approximately 27 to 28 km away, while Bordeaux is around 100 km from Villa Platane."
+      },
+      "parking": {
+        "question": "Is there off-road parking?",
+        "answer": "Yes. A large private parking area is located next to the gîte."
+      },
+      "activities": {
+        "question": "Is there plenty to do in the area?",
+        "answer": "The Dordogne and Lot-et-Garonne offer a wide variety of attractions including bastide towns, villages, castles, châteaux, vineyards, parks, forests, swimming lakes, walking, cycling and many other activities."
+      },
+      "car": {
+        "question": "Do I need a car?",
+        "answer": "A car is recommended because Villa Platane is around 3 km from Eymet and the surrounding area is mainly rural. Non-drivers are welcome and transport may be arranged in advance when required. Bicycles can also be hired nearby."
+      }
+    },
+    "form": {
+      "title": "Share your experience",
+      "intro": "Have you stayed at Villa Platane? Share your experience with future guests. Your review will be published after approval.",
+      "name": "Your name",
+      "reviewTitle": "Review title",
+      "content": "Your review",
+      "submit": "Submit my review",
+      "submitting": "Submitting...",
+      "success": "Thank you for your feedback! Your review has been submitted and will be published after approval.",
+      "submitError": "Unable to submit your review at the moment. Please try again.",
+      "validationError": "Please enter a valid name, title and review."
+    }
   },
-  "travel": {
-    "title": "How to get there",
-    "airports": "Airports: Bergerac (25 km), Bordeaux (123 km) and Toulouse (196 km).",
-    "rail": "Nearest railway stations: Bergerac, Sainte-Foy-la-Grande and Marmande.",
-    "car": "By car from the UK: Caen approximately 607 km and Calais approximately 850 km.",
-    "routes": "Route suggestions are available for the fastest journey, lower tolls or routes avoiding Paris."
+  "booking": {
+    "title": "Availability & Booking",
+    "intro": "Check the availability of Villa Platane for your preferred dates or send us an enquiry.",
+    "capacity": "The accommodation is suitable for up to 6 people in 3 bedrooms.",
+    "cot": "An additional cot is available for babies.",
+    "search": {
+      "arrival": "Date of arrival",
+      "departure": "Date of departure",
+      "submit": "Check availability",
+      "available": "These dates are available.",
+      "unavailable": "These dates are not available."
+    },
+    "calendar": {
+      "title": "Availability calendar",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "availableDate": "{{date}} is available",
+      "unavailableDate": "{{date}} is unavailable",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "legend": "Availability legend",
+      "rangeUnavailable": "This period includes unavailable dates. Please choose another departure date.",
+      "dateUnavailable": "This date is unavailable. Please select another date.",
+      "rangeSelected": "You have selected the period from {{arrival}} to {{departure}}.",
+      "invalidRange": "Please select a valid date range with a departure date after the arrival date."
+    },
+    "enquiry": {
+      "open": "Enquire about availability",
+      "title": "Availability enquiry",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "E-mail",
+      "phone": "Téléphone (facultatif)",
+      "submitting": "Submitting...",
+      "success": "Your booking enquiry has been successfully sent! We will contact you to confirm it.",
+      "submitError": "An error occurred while sending your enquiry. Please try again later.",
+      "arrival": "Date of arrival",
+      "departure": "Date of departure",
+      "adults": "Number of adults",
+      "children": "Children under 18",
+      "comment": "Comment",
+      "submit": "Send enquiry",
+      "cancel": "Cancel",
+      "close": "Close",
+      "invalidGuests": "The property accommodates up to 6 guests in total, including at least one adult.",
+      "quote": {
+        "title": "Your stay estimate",
+        "loading": "Calculating your stay price...",
+        "error": "Pricing is temporarily unavailable. You can still send your enquiry.",
+        "manual": "Price on request. The owner will confirm the cost of your stay.",
+        "selectDates": "Select your dates and the number of guests to see an estimate.",
+        "accommodation_one": "Accommodation · {{nights}} night",
+        "accommodation_other": "Accommodation · {{nights}} nights",
+        "additionalGuests_one": "{{count}} additional guest × {{fee}}",
+        "additionalGuests_other": "{{count}} additional guests × {{fee}}",
+        "accommodationTotal": "Accommodation total",
+        "touristTax": "Tourist tax",
+        "total": "Estimated total",
+        "disclaimer": "Indicative price, subject to confirmation by the owner.",
+        "minStay": "A minimum stay of 3 nights is required outside high season.",
+        "highSeasonMinStay": "During high season, bookings must be for complete weeks, Saturday to Saturday, with a minimum of 7 nights."
+      }
+    },
+    "availability": {
+      "loading": "Loading availability...",
+      "error": "Unable to load availability at the moment."
+    }
   },
-  "legal": {
-    "title": "Legal information",
-    "siret": "SIRET: 899 988 885 00013",
-    "mediation": "Villa Platane subscribes to a mediation service.",
-    "acceptation":"Bookings are subject to acceptance of our ‘Terms and Conditions’ and the completion of registration details for all guests."
+  "contact": {
+    "title": "Contact & Location",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "E-mail",
+    "gpsLabel": "GPS coordinates",
+    "map": {
+      "loading": "Villa Platane map",
+      "title": "Villa Platane location",
+      "directions": "Get directions"
+    },
+    "travel": {
+      "title": "How to get there",
+      "airports": "Airports: Bergerac (25 km), Bordeaux (123 km) and Toulouse (196 km).",
+      "rail": "Nearest railway stations: Bergerac, Sainte-Foy-la-Grande and Marmande.",
+      "car": "By car from the UK: Caen approximately 607 km and Calais approximately 850 km.",
+      "routes": "Route suggestions are available for the fastest journey, lower tolls or routes avoiding Paris."
+    },
+    "legal": {
+      "title": "Legal information",
+      "siret": "SIRET: 899 988 885 00013",
+      "mediation": "Villa Platane subscribes to a mediation service.",
+      "acceptation": "Bookings are subject to acceptance of our ‘Terms and Conditions’ and the completion of registration details for all guests."
+    },
+    "directions": {
+      "title": "Directions to Villa Platane",
+      "description": "Open Villa Platane directly in Google Maps to calculate your route.",
+      "openMaps": "Open in Google Maps",
+      "close": "Close directions"
+    }
   },
-  "directions": {
-    "title": "Directions to Villa Platane",
-    "description": "Open Villa Platane directly in Google Maps to calculate your route.",
-    "openMaps": "Open in Google Maps",
-    "close": "Close directions"
-  }
-},
-"footer": {
-  "navigationAriaLabel": "Secondary navigation"
-},
-"language": {
-  "label": "Language selection",
-  "french": "French",
-  "english": "English"
-},
+  "footer": {
+    "navigationAriaLabel": "Secondary navigation"
+  },
+  "language": {
+    "label": "Language selection",
+    "french": "French",
+    "english": "English"
+  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist.",

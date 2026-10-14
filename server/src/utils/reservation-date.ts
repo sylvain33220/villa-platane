@@ -1,8 +1,6 @@
 import { AppError } from "./AppError";
 
-export const normalizeReservationDate = (
-  value: string | Date,
-): string => {
+export const normalizeReservationDate = (value: string | Date): string => {
   let date: string;
 
   if (value instanceof Date) {

@@ -121,28 +121,21 @@ export default function AdminSidebar() {
           </button>
         </div>
 
-        <nav
-          className="admin-sidebar__nav"
-          aria-label="Main navigation"
-        >
-          {navigation.map(
-            ({ label, to, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  `admin-sidebar__link ${
-                    isActive ? "is-active" : ""
-                  }`
-                }
-              >
-                <Icon size={21} aria-hidden="true" />
-                <span>{label}</span>
-              </NavLink>
-            ),
-          )}
+        <nav className="admin-sidebar__nav" aria-label="Main navigation">
+          {navigation.map(({ label, to, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                `admin-sidebar__link ${isActive ? "is-active" : ""}`
+              }
+            >
+              <Icon size={21} aria-hidden="true" />
+              <span>{label}</span>
+            </NavLink>
+          ))}
         </nav>
 
         <div className="admin-sidebar__footer">
@@ -154,9 +147,7 @@ export default function AdminSidebar() {
           >
             <LogOut size={20} aria-hidden="true" />
 
-            <span>
-              {isSigningOut ? "Signing out..." : "Sign out"}
-            </span>
+            <span>{isSigningOut ? "Signing out..." : "Sign out"}</span>
           </button>
         </div>
       </aside>

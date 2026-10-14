@@ -11,18 +11,12 @@ export default function AdminStatCard({
 }: AdminStatCardProps) {
   return (
     <article className="admin-stat-card">
-      <p className="admin-stat-card__label">
-        {label}
-      </p>
+      <p className="admin-stat-card__label">{label}</p>
 
-      <strong className="admin-stat-card__value">
-        {value}
-      </strong>
+      <strong className="admin-stat-card__value">{value}</strong>
 
       {description && (
-        <p className="admin-stat-card__description">
-          {description}
-        </p>
+        <p className="admin-stat-card__description">{description}</p>
       )}
     </article>
   );

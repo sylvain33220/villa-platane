@@ -94,7 +94,7 @@
   .review-form__submit {
     width: 100%;
   }
-   .reviews-tabs {
+  .reviews-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;

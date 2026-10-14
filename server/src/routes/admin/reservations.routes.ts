@@ -26,11 +26,7 @@ router.get("/", getAllReservations);
 
 router.get("/:publicId", getReservation);
 
-router.post(
-  "/",
-  validate(createReservationSchema),
-  createReservationHandler,
-);
+router.post("/", validate(createReservationSchema), createReservationHandler);
 
 router.patch(
   "/:publicId",
@@ -38,9 +34,6 @@ router.patch(
   updateReservationHandler,
 );
 
-router.delete(
-  "/:publicId",
-  deleteReservationHandler,
-);
+router.delete("/:publicId", deleteReservationHandler);
 
 export default router;

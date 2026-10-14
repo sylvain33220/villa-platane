@@ -37,10 +37,7 @@ app.use((req, _res, next) => {
 
   console.log("COOKIE HEADER PRESENT:", Boolean(req.headers.cookie));
 
-  console.log(
-    "COOKIE NAMES:",
-    Object.keys(req.cookies ?? {}),
-  );
+  console.log("COOKIE NAMES:", Object.keys(req.cookies ?? {}));
 
   next();
 });
@@ -48,8 +45,6 @@ app.use((req, _res, next) => {
 app.use("/api", apiLimiter);
 
 app.use("/api", apiRoutes);
-
-
 
 // Always keep these last.
 app.use(notFoundHandler);

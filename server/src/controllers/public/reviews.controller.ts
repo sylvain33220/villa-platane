@@ -1,15 +1,8 @@
 import type { RequestHandler } from "express";
 
-import {
-  createReview,
-  getPublicReviews,
-} from "../../services/reviews.service";
+import { createReview, getPublicReviews } from "../../services/reviews.service";
 
-export const listPublicReviews: RequestHandler = async (
-  _req,
-  res,
-  next,
-) => {
+export const listPublicReviews: RequestHandler = async (_req, res, next) => {
   try {
     const reviews = await getPublicReviews();
 
@@ -21,11 +14,7 @@ export const listPublicReviews: RequestHandler = async (
   }
 };
 
-export const submitReview: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const submitReview: RequestHandler = async (req, res, next) => {
   try {
     const review = await createReview(req.body);
 

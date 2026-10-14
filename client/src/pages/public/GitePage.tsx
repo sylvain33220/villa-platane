@@ -34,7 +34,7 @@ export default function GitePage() {
     },
     {
       src: image4,
-      alt: t("gites.images.image4Alt"), 
+      alt: t("gites.images.image4Alt"),
     },
     {
       src: image5,
@@ -76,16 +76,16 @@ export default function GitePage() {
 
   return (
     <ContentCarouselPage
-  title={t("gites.title")}
-  intro={t("gites.intro")}
-  paragraphs={[
-    t("gites.paragraphs.layout"),
-    t("gites.paragraphs.kitchen"),
-    t("gites.paragraphs.entertainment"),
-    t("gites.paragraphs.families"),
-    t("gites.paragraphs.reviews"),
-  ]}
-  images={images}
-/>
+      title={t("gites.title")}
+      intro={t("gites.intro")}
+      paragraphs={[
+        t("gites.paragraphs.layout"),
+        t("gites.paragraphs.kitchen"),
+        t("gites.paragraphs.entertainment"),
+        t("gites.paragraphs.families"),
+        t("gites.paragraphs.reviews"),
+      ]}
+      images={images}
+    />
   );
 }

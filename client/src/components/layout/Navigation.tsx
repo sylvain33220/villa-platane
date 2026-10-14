@@ -5,9 +5,7 @@ interface NavigationProps {
   onNavigate?: () => void;
 }
 
-export default function Navigation({
-  onNavigate,
-}: NavigationProps) {
+export default function Navigation({ onNavigate }: NavigationProps) {
   const { t } = useTranslation();
 
   const links = [
@@ -47,10 +45,7 @@ export default function Navigation({
   ];
 
   return (
-    <nav
-      className="main-navigation"
-      aria-label={t("navigation.ariaLabel")}
-    >
+    <nav className="main-navigation" aria-label={t("navigation.ariaLabel")}>
       {links.map(({ to, label, end }) => (
         <NavLink
           key={to}

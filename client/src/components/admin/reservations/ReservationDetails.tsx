@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  CalendarDays,
-  Mail,
-  Phone,
-  Users,
-  X,
-} from "lucide-react";
+import { CalendarDays, Mail, Phone, Users, X } from "lucide-react";
 
 import type {
   Reservation,
@@ -14,13 +8,12 @@ import type {
 
 import ReservationStatusBadge from "./ReservationStatusBadge";
 import { formatReservationAmount } from "../../../utils/reservation-format";
+import "../../../styles/reservation-details.css";
 interface Props {
   reservation: Reservation;
   isSaving: boolean;
   onClose: () => void;
-  onChangeStatus: (
-    status: ReservationStatus,
-  ) => Promise<void>;
+  onChangeStatus: (status: ReservationStatus) => Promise<void>;
 }
 
 const formatDate = (value: string) =>
@@ -29,18 +22,17 @@ const formatDate = (value: string) =>
     timeZone: "UTC",
   }).format(new Date(value));
 
-
 export default function ReservationDetails({
   reservation,
   isSaving,
   onClose,
   onChangeStatus,
 }: Props) {
-  const [pendingStatus, setPendingStatus] =
-    useState<ReservationStatus | null>(null);
+  const [pendingStatus, setPendingStatus] = useState<ReservationStatus | null>(
+    null,
+  );
 
-  const guestName =
-    `${reservation.guestFirstName} ${reservation.guestLastName}`;
+  const guestName = `${reservation.guestFirstName} ${reservation.guestLastName}`;
 
   const handleChangeStatus = async () => {
     if (!pendingStatus || isSaving) return;
@@ -53,10 +45,7 @@ export default function ReservationDetails({
     <div
       className="reservation-modal-backdrop"
       onMouseDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          !isSaving
-        ) {
+        if (event.target === event.currentTarget && !isSaving) {
           onClose();
         }
       }}
@@ -69,12 +58,8 @@ export default function ReservationDetails({
       >
         <header className="reservation-modal__header">
           <div>
-            <h2 id="reservation-modal-title">
-              Booking details
-            </h2>
-            <ReservationStatusBadge
-              status={reservation.status}
-            />
+            <h2 id="reservation-modal-title">Booking details</h2>
+            <ReservationStatusBadge status={reservation.status} />
           </div>
 
           <button
@@ -92,7 +77,9 @@ export default function ReservationDetails({
           <section>
             <h3>Guest information</h3>
 
-            <p><strong>{guestName}</strong></p>
+            <p>
+              <strong>{guestName}</strong>
+            </p>
 
             <p>
               <Mail size={16} />
@@ -126,115 +113,111 @@ export default function ReservationDetails({
 
             <p>
               <Users size={16} />
-              {reservation.adults} adults,
-              {" "}
-              {reservation.children} children
+              {reservation.adults} adults, {reservation.children} children
             </p>
           </section>
 
           <section>
-  <h3>Payment information</h3>
+            <h3>Payment information</h3>
 
-  <dl className="reservation-amounts">
-    {reservation.pricingDetails && (
-      <>
-        <div>
-          <dt>
-            Base accommodation (
-            {reservation.pricingDetails.nights} nights,
-            up to {reservation.pricingDetails.baseGuests} guests)
-          </dt>
-          <dd>
-            {formatReservationAmount(
-              reservation.pricingDetails.baseRate,
-              reservation.currency,
+            <dl className="reservation-amounts">
+              {reservation.pricingDetails && (
+                <>
+                  <div>
+                    <dt>
+                      Base accommodation ({reservation.pricingDetails.nights}{" "}
+                      nights, up to {reservation.pricingDetails.baseGuests}{" "}
+                      guests)
+                    </dt>
+                    <dd>
+                      {formatReservationAmount(
+                        reservation.pricingDetails.baseRate,
+                        reservation.currency,
+                      )}
+                    </dd>
+                  </div>
+
+                  {reservation.pricingDetails.extraGuests > 0 && (
+                    <div>
+                      <dt>
+                        Additional guests (
+                        {reservation.pricingDetails.extraGuests}
+                        {" × "}
+                        {formatReservationAmount(
+                          reservation.pricingDetails.extraGuestFee,
+                          reservation.currency,
+                        )}
+                        )
+                      </dt>
+                      <dd>
+                        {formatReservationAmount(
+                          reservation.pricingDetails.extraGuestAmount,
+                          reservation.currency,
+                        )}
+                      </dd>
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div
+                className={
+                  reservation.pricingDetails
+                    ? "reservation-amounts__subtotal"
+                    : undefined
+                }
+              >
+                <dt>Accommodation total</dt>
+                <dd>
+                  {formatReservationAmount(
+                    reservation.accommodationAmount,
+                    reservation.currency,
+                  )}
+                </dd>
+              </div>
+
+              <div>
+                <dt>Tourist tax</dt>
+                <dd>
+                  {formatReservationAmount(
+                    reservation.touristTaxAmount,
+                    reservation.currency,
+                  )}
+                </dd>
+              </div>
+
+              <div>
+                <dt>Extras</dt>
+                <dd>
+                  {formatReservationAmount(
+                    reservation.extraAmount,
+                    reservation.currency,
+                  )}
+                </dd>
+              </div>
+
+              <div className="reservation-amounts__total">
+                <dt>Total</dt>
+                <dd>
+                  {formatReservationAmount(
+                    reservation.totalAmount,
+                    reservation.currency,
+                  )}
+                </dd>
+              </div>
+            </dl>
+
+            {reservation.pricingStatus === "manual" && (
+              <p className="reservation-pricing-notice">
+                Pricing requires manual review.
+              </p>
             )}
-          </dd>
-        </div>
-
-        {reservation.pricingDetails.extraGuests > 0 && (
-          <div>
-            <dt>
-              Additional guests (
-              {reservation.pricingDetails.extraGuests}
-              {" × "}
-              {formatReservationAmount(
-                reservation.pricingDetails.extraGuestFee,
-                reservation.currency,
-              )}
-              )
-            </dt>
-            <dd>
-              {formatReservationAmount(
-                reservation.pricingDetails.extraGuestAmount,
-                reservation.currency,
-              )}
-            </dd>
-          </div>
-        )}
-      </>
-    )}
-
-    <div
-      className={
-        reservation.pricingDetails
-          ? "reservation-amounts__subtotal"
-          : undefined
-      }
-    >
-      <dt>Accommodation total</dt>
-      <dd>
-        {formatReservationAmount(
-          reservation.accommodationAmount,
-          reservation.currency,
-        )}
-      </dd>
-    </div>
-
-    <div>
-      <dt>Tourist tax</dt>
-      <dd>
-        {formatReservationAmount(
-          reservation.touristTaxAmount,
-          reservation.currency,
-        )}
-      </dd>
-    </div>
-
-    <div>
-      <dt>Extras</dt>
-      <dd>
-        {formatReservationAmount(
-          reservation.extraAmount,
-          reservation.currency,
-        )}
-      </dd>
-    </div>
-
-    <div className="reservation-amounts__total">
-      <dt>Total</dt>
-      <dd>
-        {formatReservationAmount(
-          reservation.totalAmount,
-          reservation.currency,
-        )}
-      </dd>
-    </div>
-  </dl>
-
-  {reservation.pricingStatus === "manual" && (
-    <p className="reservation-pricing-notice">
-      Pricing requires manual review.
-    </p>
-  )}
-</section>
+          </section>
 
           {reservation.notes && (
             <section>
               <h3>Guest notes</h3>
-              <p className="reservation-notes">
-                {reservation.notes}
-              </p>
+              <p className="reservation-notes">{reservation.notes}</p>
             </section>
           )}
 
@@ -275,9 +258,7 @@ export default function ReservationDetails({
                   disabled={isSaving}
                   onClick={() => void handleChangeStatus()}
                 >
-                  {isSaving
-                    ? "Saving..."
-                    : "Yes, continue"}
+                  {isSaving ? "Saving..." : "Yes, continue"}
                 </button>
               </div>
             </div>

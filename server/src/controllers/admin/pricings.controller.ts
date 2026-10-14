@@ -29,19 +29,16 @@ const getRateId = (value: string) => {
   return rateId;
 };
 
-export const patchPricingPeriod: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const patchPricingPeriod: RequestHandler = async (req, res, next) => {
   try {
-    const periodId = getPeriodId(Array.isArray(req.params.periodId) ? req.params.periodId[0] : req.params.periodId);
-
-    const period = await updatePricingPeriod(
-      periodId,
-      req.body,
+    const periodId = getPeriodId(
+      Array.isArray(req.params.periodId)
+        ? req.params.periodId[0]
+        : req.params.periodId,
     );
-console.log("period", period);
+
+    const period = await updatePricingPeriod(periodId, req.body);
+    console.log("period", period);
     return res.status(200).json({
       period,
     });
@@ -50,13 +47,13 @@ console.log("period", period);
   }
 };
 
-export const getPricingPeriod: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const getPricingPeriod: RequestHandler = async (req, res, next) => {
   try {
-    const periodId = getPeriodId(Array.isArray(req.params.periodId) ? req.params.periodId[0] : req.params.periodId);
+    const periodId = getPeriodId(
+      Array.isArray(req.params.periodId)
+        ? req.params.periodId[0]
+        : req.params.periodId,
+    );
 
     const period = await getPricingPeriodById(periodId);
 
@@ -68,11 +65,7 @@ export const getPricingPeriod: RequestHandler = async (
   }
 };
 
-export const listPricing: RequestHandler = async (
-  _req,
-  res,
-  next,
-) => {
+export const listPricing: RequestHandler = async (_req, res, next) => {
   try {
     const pricing = await getPricing();
 
@@ -83,13 +76,13 @@ export const listPricing: RequestHandler = async (
     return next(error);
   }
 };
-export const getPricingRate: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const getPricingRate: RequestHandler = async (req, res, next) => {
   try {
-    const rateId = getRateId(Array.isArray(req.params.rateId) ? req.params.rateId[0] : req.params.rateId);
+    const rateId = getRateId(
+      Array.isArray(req.params.rateId)
+        ? req.params.rateId[0]
+        : req.params.rateId,
+    );
 
     const rate = await getPricingRateById(rateId);
 
@@ -101,18 +94,15 @@ export const getPricingRate: RequestHandler = async (
   }
 };
 
-export const patchPricingRate: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
+export const patchPricingRate: RequestHandler = async (req, res, next) => {
   try {
-    const rateId = getRateId(Array.isArray(req.params.rateId) ? req.params.rateId[0] : req.params.rateId);
-
-    const rate = await updatePricingRate(
-      rateId,
-      req.body,
+    const rateId = getRateId(
+      Array.isArray(req.params.rateId)
+        ? req.params.rateId[0]
+        : req.params.rateId,
     );
+
+    const rate = await updatePricingRate(rateId, req.body);
 
     return res.status(200).json({
       rate,

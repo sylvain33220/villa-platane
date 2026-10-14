@@ -9,10 +9,7 @@ interface PricingTablesProps {
   pricing: PricingPeriod[];
 }
 
-export default function PricingTables({
-  pricing,
-}: PricingTablesProps) {
-
+export default function PricingTables({ pricing }: PricingTablesProps) {
   const { i18n } = useTranslation();
 
   const [currency, setCurrency] = useState<Currency>("EUR");
@@ -26,9 +23,7 @@ export default function PricingTables({
 
   const nights = [
     ...new Set(
-      periods.flatMap((period) =>
-        period.rates.map((rate) => rate.nights),
-      ),
+      periods.flatMap((period) => period.rates.map((rate) => rate.nights)),
     ),
   ].sort((a, b) => a - b);
 
@@ -52,9 +47,7 @@ export default function PricingTables({
   return (
     <div className="pricing-tables">
       <div className="pricing-tables__toolbar">
-        <span>
-          {isEnglish ? "Currency" : "Devise"}
-        </span>
+        <span>{isEnglish ? "Currency" : "Devise"}</span>
 
         <div
           className="pricing-tables__currency"
@@ -85,9 +78,7 @@ export default function PricingTables({
         <table className="pricing-tables__table">
           <thead>
             <tr>
-              <th scope="col">
-                {isEnglish ? "Nights" : "Nuits"}
-              </th>
+              <th scope="col">{isEnglish ? "Nights" : "Nuits"}</th>
 
               {periods.map((period) => (
                 <th scope="col" key={period.id}>

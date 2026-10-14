@@ -15,7 +15,7 @@ router.use(csrfProtection);
 
 router.use("/auth", authRoutes);
 
-router.use("/reviews", adminRevierwsRoutes); 
+router.use("/reviews", adminRevierwsRoutes);
 
 router.use("/pricings", adminPricingsRoutes);
 

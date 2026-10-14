@@ -21,9 +21,7 @@ export const adminAuthApi = {
   login: (credentials: LoginCredentials) =>
     apiClient.post<AuthResponse>("/admin/auth/login", credentials),
 
-  me: () =>
-    apiClient.get<AuthResponse>("/admin/auth/me"),
+  me: () => apiClient.get<AuthResponse>("/admin/auth/me"),
 
-  logout: () =>
-    apiClient.post<void>("/admin/auth/logout"),
+  logout: () => apiClient.post<void>("/admin/auth/logout"),
 };

@@ -179,10 +179,7 @@
   }
 
   .prices-card__table-wrapper {
-    padding:
-      0
-      var(--space-md)
-      var(--space-md);
+    padding: 0 var(--space-md) var(--space-md);
   }
 
   .prices-card__title {

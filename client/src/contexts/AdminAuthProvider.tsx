@@ -1,9 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { AdminAuthContext } from "./AdminAuthContext";
 
@@ -31,11 +26,7 @@ export default function AdminAuthProvider({
         const result = await adminAuthApi.me();
 
         if (active) {
-          setUser(
-            result.user.role === "admin"
-              ? result.user
-              : null,
-          );
+          setUser(result.user.role === "admin" ? result.user : null);
         }
       } catch {
         if (active) {
@@ -55,18 +46,15 @@ export default function AdminAuthProvider({
     };
   }, []);
 
-  const login = useCallback(
-    async (credentials: LoginCredentials) => {
-      const result = await adminAuthApi.login(credentials);
+  const login = useCallback(async (credentials: LoginCredentials) => {
+    const result = await adminAuthApi.login(credentials);
 
-     if (result.user.role !== "admin") {
-        throw new Error("Administrator access required");
-      }
+    if (result.user.role !== "admin") {
+      throw new Error("Administrator access required");
+    }
 
-      setUser(result.user);
-    },
-    [],
-  );
+    setUser(result.user);
+  }, []);
 
   const logout = useCallback(async () => {
     await adminAuthApi.logout();

@@ -39,11 +39,7 @@ export default function ReviewForm() {
     const title = formData.title.trim();
     const content = formData.content.trim();
 
-    if (
-      name.length < 2 ||
-      title.length < 2 ||
-      content.length < 10
-    ) {
+    if (name.length < 2 || title.length < 2 || content.length < 10) {
       toast.error(t("reviews.form.validationError"));
       return;
     }
@@ -52,9 +48,7 @@ export default function ReviewForm() {
       name,
       title,
       content,
-      language: i18n.resolvedLanguage?.startsWith("en")
-        ? "en"
-        : "fr",
+      language: i18n.resolvedLanguage?.startsWith("en") ? "en" : "fr",
     };
 
     try {
@@ -84,17 +78,10 @@ export default function ReviewForm() {
   };
 
   return (
-    <form
-      className="review-form"
-      onSubmit={handleSubmit}
-    >
-      <h2 className="review-form__title">
-        {t("reviews.form.title")}
-      </h2>
+    <form className="review-form" onSubmit={handleSubmit}>
+      <h2 className="review-form__title">{t("reviews.form.title")}</h2>
 
-      <p className="review-form__intro">
-        {t("reviews.form.intro")}
-      </p>
+      <p className="review-form__intro">{t("reviews.form.intro")}</p>
 
       <div className="review-form__fields">
         <label className="review-form__field">

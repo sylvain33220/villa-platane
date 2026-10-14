@@ -11,6 +11,10 @@ const router = Router();
 
 router.get("/", listPublicReviews);
 
-router.post("/", validate(createReviewSchema, { stripUnknown: true, allowUnknown: false }), submitReview);
+router.post(
+  "/",
+  validate(createReviewSchema, { stripUnknown: true, allowUnknown: false }),
+  submitReview,
+);
 
 export default router;

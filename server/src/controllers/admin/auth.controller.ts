@@ -1,25 +1,14 @@
 import type { RequestHandler } from "express";
 
-import {
-  loginAdmin,
-  getAuthenticatedAdmin,
-} from "../../services/auth.service";
-import {
-  AUTH_COOKIE_NAME,
-  authCookieOptions,
-} from "../../config/auth-cookie";
+import { loginAdmin, getAuthenticatedAdmin } from "../../services/auth.service";
+import { AUTH_COOKIE_NAME, authCookieOptions } from "../../config/auth-cookie";
 import { AppError } from "../../utils/AppError";
-
 
 export const login: RequestHandler = async (req, res, next) => {
   try {
     const { accessToken, user } = await loginAdmin(req.body);
 
-    res.cookie(
-      AUTH_COOKIE_NAME,
-      accessToken,
-      authCookieOptions,
-    );
+    res.cookie(AUTH_COOKIE_NAME, accessToken, authCookieOptions);
 
     return res.status(200).json({ user });
   } catch (error) {

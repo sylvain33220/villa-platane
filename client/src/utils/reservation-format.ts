@@ -13,16 +13,17 @@ export const formatReservationAmount = (
   }
 
   const validCurrency =
-    typeof currency === "string" &&
-    /^[A-Z]{3}$/.test(currency.toUpperCase())
+    typeof currency === "string" && /^[A-Z]{3}$/.test(currency.toUpperCase())
       ? currency.toUpperCase()
       : null;
 
   if (!validCurrency) {
-    return numericAmount.toLocaleString("en-GB", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }) + " (currency unspecified)";
+    return (
+      numericAmount.toLocaleString("en-GB", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }) + " (currency unspecified)"
+    );
   }
 
   try {

@@ -16,9 +16,7 @@ interface UnavailablePeriodRow extends RowDataPacket {
   type: "reservation" | "block";
 }
 
-export const getUnavailablePeriods = async (): Promise<
-  UnavailablePeriod[]
-> => {
+export const getUnavailablePeriods = async (): Promise<UnavailablePeriod[]> => {
   const [rows] = await database.execute<RowDataPacket[]>(
     `
       SELECT

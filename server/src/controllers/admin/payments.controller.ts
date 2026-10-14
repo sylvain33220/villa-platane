@@ -22,10 +22,7 @@ const getPaymentPublicId = (value: string): string => {
   return publicId;
 };
 
-export const getAllPayments: RequestHandler = async (
-  _req,
-  res,
-) => {
+export const getAllPayments: RequestHandler = async (_req, res) => {
   const payments = await getPayments();
 
   res.status(200).json({
@@ -36,22 +33,17 @@ export const getAllPayments: RequestHandler = async (
   });
 };
 
-export const getPayment: RequestHandler = async (
-  req,
-  res,
-) => {
+export const getPayment: RequestHandler = async (req, res) => {
   const publicId = getPaymentPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
-  const payment =
-    await getPaymentByPublicId(publicId);
+  const payment = await getPaymentByPublicId(publicId);
 
   if (!payment) {
-    throw new AppError(
-      "Payment not found",
-      404,
-    );
+    throw new AppError("Payment not found", 404);
   }
 
   res.status(200).json({
@@ -62,10 +54,7 @@ export const getPayment: RequestHandler = async (
   });
 };
 
-export const createPaymentHandler: RequestHandler = async (
-  req,
-  res,
-) => {
+export const createPaymentHandler: RequestHandler = async (req, res) => {
   const payment = await createPayment(req.body);
 
   res.status(201).json({
@@ -76,24 +65,17 @@ export const createPaymentHandler: RequestHandler = async (
   });
 };
 
-export const updatePaymentHandler: RequestHandler = async (
-  req,
-  res,
-) => {
+export const updatePaymentHandler: RequestHandler = async (req, res) => {
   const publicId = getPaymentPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
-  const payment = await updatePayment(
-    publicId,
-    req.body,
-  );
+  const payment = await updatePayment(publicId, req.body);
 
   if (!payment) {
-    throw new AppError(
-      "Payment not found",
-      404,
-    );
+    throw new AppError("Payment not found", 404);
   }
 
   res.status(200).json({
@@ -104,22 +86,17 @@ export const updatePaymentHandler: RequestHandler = async (
   });
 };
 
-export const deletePaymentHandler: RequestHandler = async (
-  req,
-  res,
-) => {
+export const deletePaymentHandler: RequestHandler = async (req, res) => {
   const publicId = getPaymentPublicId(
-    Array.isArray(req.params.publicId) ? req.params.publicId[0] : req.params.publicId,
+    Array.isArray(req.params.publicId)
+      ? req.params.publicId[0]
+      : req.params.publicId,
   );
 
-  const deleted =
-    await deletePayment(publicId);
+  const deleted = await deletePayment(publicId);
 
   if (!deleted) {
-    throw new AppError(
-      "Payment not found",
-      404,
-    );
+    throw new AppError("Payment not found", 404);
   }
 
   res.status(204).send();

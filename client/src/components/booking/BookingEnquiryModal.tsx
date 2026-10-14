@@ -13,10 +13,7 @@ interface BookingEnquiryModalProps {
   unavailablePeriods: UnavailablePeriod[];
   availabilityLoading: boolean;
   availabilityError: boolean;
-  onDatesChange: (dates: {
-    arrival: string;
-    departure: string;
-  }) => void;
+  onDatesChange: (dates: { arrival: string; departure: string }) => void;
   onReservationCreated: () => void;
 }
 
@@ -73,9 +70,7 @@ export default function BookingEnquiryModal({
 
       <div className="booking-modal__content">
         <div className="booking-modal__header">
-          <h2 id="booking-enquiry-title">
-            {t("booking.enquiry.title")}
-          </h2>
+          <h2 id="booking-enquiry-title">{t("booking.enquiry.title")}</h2>
 
           <button
             type="button"

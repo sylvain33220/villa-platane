@@ -1,10 +1,5 @@
 import { useState, type FormEvent } from "react";
-import {
-  Link,
-  Navigate,
-  useLocation,
-  useNavigate,
-} from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 import { useAdminAuth } from "../../hooks/useAdminAuth";
@@ -15,11 +10,7 @@ export default function AdminLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const {
-    login,
-    isAuthenticated,
-    isLoading,
-  } = useAdminAuth();
+  const { login, isAuthenticated, isLoading } = useAdminAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,9 +27,7 @@ export default function AdminLoginPage() {
       ? from
       : "/admin";
 
-  const handleSubmit = async (
-    event: FormEvent<HTMLFormElement>,
-  ) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (isSubmitting) return;
@@ -88,10 +77,7 @@ export default function AdminLoginPage() {
           aria-labelledby="admin-login-title"
         >
           <div className="admin-login-heading">
-            <div
-              className="admin-login-icon"
-              aria-hidden="true"
-            >
+            <div className="admin-login-icon" aria-hidden="true">
               <svg
                 width="28"
                 height="28"
@@ -102,32 +88,20 @@ export default function AdminLoginPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
-                <rect
-                  x="4"
-                  y="10"
-                  width="16"
-                  height="11"
-                  rx="2"
-                />
+                <rect x="4" y="10" width="16" height="11" rx="2" />
                 <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                 <path d="M12 14v3" />
               </svg>
             </div>
 
-            <h2 id="admin-login-title">
-              Welcome back
-            </h2>
+            <h2 id="admin-login-title">Welcome back</h2>
 
-            <p>
-              Sign in to manage Villa Platane
-            </p>
+            <p>Sign in to manage Villa Platane</p>
           </div>
 
           <form onSubmit={handleSubmit}>
             <div className="admin-login-field">
-              <label htmlFor="admin-email">
-                Email address
-              </label>
+              <label htmlFor="admin-email">Email address</label>
 
               <input
                 id="admin-email"
@@ -136,9 +110,7 @@ export default function AdminLoginPage() {
                 autoComplete="username"
                 placeholder="Enter your email"
                 value={email}
-                onChange={(event) =>
-                  setEmail(event.target.value)
-                }
+                onChange={(event) => setEmail(event.target.value)}
                 maxLength={191}
                 required
                 disabled={isSubmitting}
@@ -146,9 +118,7 @@ export default function AdminLoginPage() {
             </div>
 
             <div className="admin-login-field">
-              <label htmlFor="admin-password">
-                Password
-              </label>
+              <label htmlFor="admin-password">Password</label>
 
               <input
                 id="admin-password"
@@ -157,9 +127,7 @@ export default function AdminLoginPage() {
                 autoComplete="current-password"
                 placeholder="Enter your password"
                 value={password}
-                onChange={(event) =>
-                  setPassword(event.target.value)
-                }
+                onChange={(event) => setPassword(event.target.value)}
                 minLength={8}
                 maxLength={128}
                 required
@@ -172,21 +140,14 @@ export default function AdminLoginPage() {
               className="admin-login-submit"
               disabled={isSubmitting}
             >
-              {isSubmitting
-                ? "Signing in..."
-                : "Sign in"}
+              {isSubmitting ? "Signing in..." : "Sign in"}
             </button>
           </form>
 
-          <p className="admin-login-notice">
-            Private administration area
-          </p>
+          <p className="admin-login-notice">Private administration area</p>
         </section>
 
-        <Link
-          to="/"
-          className="admin-login-back"
-        >
+        <Link to="/" className="admin-login-back">
           ← Back to website
         </Link>
       </div>

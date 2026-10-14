@@ -1,8 +1,6 @@
 import { RowDataPacket } from "mysql2";
 import type { PricingDetails } from "../services/reservation-pricing.service";
-const parseNullableAmount = (
-  value: string | number | null,
-): number | null => {
+const parseNullableAmount = (value: string | number | null): number | null => {
   if (value === null) return null;
 
   const amount = Number(value);
@@ -36,9 +34,7 @@ export interface Reservation {
   createdAt: string;
   updatedAt: string;
 }
-export type ReservationPricingStatus =
-  | "calculated"
-  | "manual";
+export type ReservationPricingStatus = "calculated" | "manual";
 export interface CreateReservationInput {
   startDate: string;
   endDate: string;
@@ -114,7 +110,6 @@ export interface ReservationRow extends RowDataPacket {
   notes: string | null;
   created_at: string;
   updated_at: string;
-  
 }
 const parsePricingDetails = (
   value: string | PricingDetails | null,
@@ -131,9 +126,7 @@ const parsePricingDetails = (
 
   return value;
 };
-export const mapReservation = (
-  row: ReservationRow,
-): Reservation => ({
+export const mapReservation = (row: ReservationRow): Reservation => ({
   id: row.id,
   publicId: row.public_id,
   startDate: row.start_date,
@@ -151,18 +144,10 @@ export const mapReservation = (
 
   pricingStatus: row.pricing_status,
   pricingDetails: parsePricingDetails(row.pricing_details),
-  accommodationAmount: parseNullableAmount(
-  row.accommodation_amount,
-  ),
-  touristTaxAmount: parseNullableAmount(
-    row.tourist_tax_amount,
-  ),
-  extraAmount: parseNullableAmount(
-    row.extra_amount,
-  ),
-  totalAmount: parseNullableAmount(
-    row.total_amount,
-  ),
+  accommodationAmount: parseNullableAmount(row.accommodation_amount),
+  touristTaxAmount: parseNullableAmount(row.tourist_tax_amount),
+  extraAmount: parseNullableAmount(row.extra_amount),
+  totalAmount: parseNullableAmount(row.total_amount),
 
   notes: row.notes,
   createdAt: row.created_at,
@@ -174,15 +159,11 @@ export const RESERVATION_STATUSES = [
   "cancelled",
 ] as const;
 
-export type ReservationStatus = typeof RESERVATION_STATUSES[number];
+export type ReservationStatus = (typeof RESERVATION_STATUSES)[number];
 
-export const RESERVATION_SOURCES = [
-  "admin",
-  "website",
-] as const;
+export const RESERVATION_SOURCES = ["admin", "website"] as const;
 
-export type ReservationSource =
-  (typeof RESERVATION_SOURCES)[number];
+export type ReservationSource = (typeof RESERVATION_SOURCES)[number];
 
 export interface CreatePublicReservationInput {
   startDate: string;
@@ -198,10 +179,6 @@ export interface CreatePublicReservationInput {
   pricingDetails?: PricingDetails | null;
 }
 
-export const RESERVATION_LANGUAGES = [
-  "fr",
-  "en",
-] as const;
+export const RESERVATION_LANGUAGES = ["fr", "en"] as const;
 
-export type ReservationLanguage =
-  (typeof RESERVATION_LANGUAGES)[number];
+export type ReservationLanguage = (typeof RESERVATION_LANGUAGES)[number];

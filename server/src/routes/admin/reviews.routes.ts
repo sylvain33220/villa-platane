@@ -4,7 +4,7 @@ import {
   listReviews,
   patchReview,
   removeReview,
-  findByPublicId
+  findByPublicId,
 } from "../../controllers/admin/reviews.controller";
 import { authenticate } from "../../middlewares/authenticate.middleware";
 import { validate } from "../../validator/generic.validator";
@@ -18,11 +18,7 @@ router.get("/", listReviews);
 
 router.get("/:publicId", findByPublicId);
 
-router.patch(
-  "/:publicId",
-  validate(updateReviewSchema),
-  patchReview,
-);
+router.patch("/:publicId", validate(updateReviewSchema), patchReview);
 
 router.delete("/:publicId", removeReview);
 

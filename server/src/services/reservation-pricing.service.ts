@@ -1,7 +1,7 @@
 import { getPricing } from "./pricings.service";
 import { AppError } from "../utils/AppError";
 import { normalizeReservationDate } from "../utils/reservation-date";
-import {getTouristTaxRate} from "./site-settings.service";
+import { getTouristTaxRate } from "./site-settings.service";
 interface PricingInput {
   startDate: string;
   endDate: string;
@@ -56,9 +56,7 @@ function getNightDates(
   }
 
   return Array.from({ length: nights }, (_, index) =>
-    new Date(start + index * DAY_MS)
-      .toISOString()
-      .slice(0, 10),
+    new Date(start + index * DAY_MS).toISOString().slice(0, 10),
   );
 }
 
@@ -100,10 +98,7 @@ function isDateInPeriod(
 export async function calculateReservationPricing(
   input: PricingInput,
 ): Promise<PricingQuote> {
-  const nightsDates = getNightDates(
-    input.startDate,
-    input.endDate,
-  );
+  const nightsDates = getNightDates(input.startDate, input.endDate);
 
   const nights = nightsDates.length;
   const guests = input.adults + input.children;
@@ -111,14 +106,10 @@ export async function calculateReservationPricing(
   const pricing = await getPricing();
 
   const matchingPeriods = nightsDates.map((date) =>
-    pricing.filter((period) =>
-      isDateInPeriod(date, period),
-    ),
+    pricing.filter((period) => isDateInPeriod(date, period)),
   );
 
-  if (
-    matchingPeriods.some((matches) => matches.length !== 1)
-  ) {
+  if (matchingPeriods.some((matches) => matches.length !== 1)) {
     return {
       status: "manual",
       accommodationAmount: null,
@@ -131,9 +122,7 @@ export async function calculateReservationPricing(
     };
   }
 
-  const periodIds = new Set(
-    matchingPeriods.map((matches) => matches[0].id),
-  );
+  const periodIds = new Set(matchingPeriods.map((matches) => matches[0].id));
 
   if (periodIds.size !== 1) {
     return {
@@ -151,15 +140,10 @@ export async function calculateReservationPricing(
   const period = matchingPeriods[0][0];
 
   if (period.maxGuests !== null && guests > period.maxGuests) {
-    throw new AppError(
-      "Maximum guest capacity exceeded",
-      400,
-    );
+    throw new AppError("Maximum guest capacity exceeded", 400);
   }
 
-  const rate = period.rates.find(
-    (item) => item.nights === nights,
-  );
+  const rate = period.rates.find((item) => item.nights === nights);
 
   if (!rate || rate.amountEur === null) {
     return {
@@ -175,71 +159,61 @@ export async function calculateReservationPricing(
   }
 
   if (period.baseGuests === null) {
+    return {
+      status: "manual",
+      accommodationAmount: null,
+      touristTaxAmount: null,
+      totalAmount: null,
+      currency: "EUR",
+      nights,
+      pricingDetails: null,
+      reason: "Base guest capacity is not configured",
+    };
+  }
+
+  // Nombre de personnes supplémentaires
+  const extraGuests = Math.max(0, guests - period.baseGuests);
+
+  // Supplément défini dans pricing_periods
+  if (extraGuests > 0 && period.extraGuestFeeEur === null) {
+    return {
+      status: "manual",
+      accommodationAmount: null,
+      touristTaxAmount: null,
+      totalAmount: null,
+      currency: "EUR",
+      nights,
+      pricingDetails: null,
+      reason: "Extra guest fee is not configured",
+    };
+  }
+
+  // Supplément appliqué une seule fois pour le séjour
+  const extraGuestAmount = extraGuests * (period.extraGuestFeeEur ?? 0);
+
+  // Tarif de base + supplément personnes
+  const accommodationAmount =
+    Math.round((rate.amountEur + extraGuestAmount) * 100) / 100;
+  const touristTaxRate = await getTouristTaxRate();
+
+  const touristTaxAmount =
+    Math.round(input.adults * nights * touristTaxRate * 100) / 100;
   return {
-    status: "manual",
-    accommodationAmount: null,
-    touristTaxAmount: null,
-    totalAmount: null,
+    status: "calculated",
+    accommodationAmount,
+    touristTaxAmount,
+    totalAmount:
+      Math.round((accommodationAmount + touristTaxAmount) * 100) / 100,
     currency: "EUR",
     nights,
-    pricingDetails: null,
-    reason: "Base guest capacity is not configured",
+    pricingDetails: {
+      nights,
+      baseGuests: period.baseGuests,
+      totalGuests: guests,
+      extraGuests,
+      baseRate: rate.amountEur,
+      extraGuestFee: period.extraGuestFeeEur ?? 0,
+      extraGuestAmount,
+    },
   };
-}
-
-// Nombre de personnes supplémentaires
-const extraGuests = Math.max(
-  0,
-  guests - period.baseGuests,
-);
-
-// Supplément défini dans pricing_periods
-if (
-  extraGuests > 0 &&
-  period.extraGuestFeeEur === null
-) {
-  return {
-    status: "manual",
-    accommodationAmount: null,
-    touristTaxAmount: null,
-    totalAmount: null,
-    currency: "EUR",
-    nights,
-    pricingDetails: null,
-    reason: "Extra guest fee is not configured",
-  };
-}
-
-// Supplément appliqué une seule fois pour le séjour
-const extraGuestAmount =
-  extraGuests * (period.extraGuestFeeEur ?? 0);
-
-// Tarif de base + supplément personnes
-const accommodationAmount = Math.round(
-  (rate.amountEur + extraGuestAmount) * 100,
-) / 100;
-const touristTaxRate = await getTouristTaxRate();
-
-const touristTaxAmount = Math.round(
-  input.adults * nights * touristTaxRate * 100,
-) / 100;
-return {
-  status: "calculated",
-  accommodationAmount,
-  touristTaxAmount,
-  totalAmount: Math.round(
-    (accommodationAmount + touristTaxAmount) * 100,
-  ) / 100,
-  currency: "EUR",
-  nights,
-  pricingDetails: {
-    nights,
-    baseGuests: period.baseGuests,
-    totalGuests: guests,
-    extraGuests,
-    baseRate: rate.amountEur,
-    extraGuestFee: period.extraGuestFeeEur ?? 0,
-    extraGuestAmount,
-  },
-};
 }

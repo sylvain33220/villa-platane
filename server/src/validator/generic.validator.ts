@@ -9,10 +9,7 @@ interface ValidateOptions {
 }
 
 export const validate =
-  (
-    schema: ObjectSchema,
-    options: ValidateOptions = {},
-  ): RequestHandler =>
+  (schema: ObjectSchema, options: ValidateOptions = {}): RequestHandler =>
   (req, _res, next) => {
     const { error, value } = schema.validate(req.body, {
       abortEarly: false,
