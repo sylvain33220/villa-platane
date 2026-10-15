@@ -18,7 +18,6 @@ const formatDate = (date: string) =>
   }).format(new Date(date));
 
 export default function ReservationCard({ reservation, onView }: Props) {
-  console.log("reservation reservationsCard", reservation);
   const guestName = `${reservation.guestFirstName} ${reservation.guestLastName}`;
 
   return (

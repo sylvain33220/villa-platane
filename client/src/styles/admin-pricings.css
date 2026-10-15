@@ -1,0 +1,220 @@
+/* ========================================
+   ADMIN PRICING PAGE
+======================================== */
+
+.admin-prices-page {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-prices-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-prices-page__header h1 {
+  margin: 0 0 6px;
+  color: #1e293b;
+  font-size: 1.65rem;
+}
+
+.admin-prices-page__header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.admin-prices-page__header svg {
+  color: #315e44;
+}
+
+.admin-prices-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.admin-prices-page__empty {
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+}
+
+/* ========================================
+   PRICING PERIOD CARD
+======================================== */
+
+.pricing-period-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.pricing-period-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pricing-period-card__header h2 {
+  margin: 0 0 5px;
+  color: #1e293b;
+  font-size: 1.15rem;
+}
+
+.pricing-period-card__subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.pricing-period-card__status {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pricing-period-card__status--active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pricing-period-card__status--inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* ========================================
+   PERIOD INFORMATION
+======================================== */
+
+.pricing-period-card__information {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.pricing-period-card__information p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.pricing-period-card__information svg {
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+/* ========================================
+   RATES TABLE
+======================================== */
+
+.pricing-period-card__rates {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.pricing-period-card__rates table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.pricing-period-card__rates th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+  text-align: left;
+}
+
+.pricing-period-card__rates td {
+  padding: 11px 12px;
+  border-top: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.pricing-period-card__rates th:not(:first-child),
+.pricing-period-card__rates td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.pricing-period-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.pricing-period-card__footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #315e44;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pricing-period-card__footer button:hover {
+  background: #254b35;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1050px) {
+  .admin-prices-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-prices-page__header h1 {
+    font-size: 1.35rem;
+  }
+
+  .pricing-period-card {
+    padding: 16px;
+  }
+
+  .pricing-period-card__header {
+    flex-wrap: wrap;
+  }
+
+  .pricing-period-card__rates th,
+  .pricing-period-card__rates td {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+}

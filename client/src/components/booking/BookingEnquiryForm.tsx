@@ -108,7 +108,6 @@ export default function BookingEnquiryForm({
         });
 
         if (!active) return;
-        console.log("Quote response:", response.data.quote);
         setQuoteState({
           requestKey,
           quote: response.data.quote,
