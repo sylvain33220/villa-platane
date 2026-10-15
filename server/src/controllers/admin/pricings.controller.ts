@@ -38,7 +38,6 @@ export const patchPricingPeriod: RequestHandler = async (req, res, next) => {
     );
 
     const period = await updatePricingPeriod(periodId, req.body);
-    console.log("period", period);
     return res.status(200).json({
       period,
     });

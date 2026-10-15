@@ -20,6 +20,8 @@ interface CreateReviewInput {
   title: string;
   content: string;
   language?: string | null;
+  visible?: boolean;
+  notifyAdmin?: boolean;
 }
 
 interface UpdateReviewInput {
@@ -87,6 +89,8 @@ export const createReview = async ({
   title,
   content,
   language = null,
+  visible = false,
+  notifyAdmin = true,
 }: CreateReviewInput) => {
   const [result] = await database.execute<ResultSetHeader>(
     `
@@ -104,10 +108,10 @@ export const createReview = async ({
         ?,
         ?,
         ?,
-        FALSE
+        ?
       )
     `,
-    [name, title, content, language],
+    [name, title, content, language, visible ? 1 : 0],
   );
 
   const [rows] = await database.execute<ReviewRow[]>(
@@ -127,16 +131,23 @@ export const createReview = async ({
     `,
     [result.insertId],
   );
+
   const review = mapReview(rows[0]!);
-  try {
-    await notifyNewReview({
-      name: review.name,
-      title: review.title,
-      content: review.content,
-      language: review.language,
-    });
-  } catch (error) {
-    console.error("Failed to send new review notification:", error);
+
+  if (notifyAdmin) {
+    try {
+      await notifyNewReview({
+        name: review.name,
+        title: review.title,
+        content: review.content,
+        language: review.language,
+      });
+    } catch (error) {
+      console.error(
+        "Failed to send new review notification:",
+        error,
+      );
+    }
   }
 
   return review;

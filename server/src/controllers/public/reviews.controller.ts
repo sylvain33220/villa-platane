@@ -16,7 +16,16 @@ export const listPublicReviews: RequestHandler = async (_req, res, next) => {
 
 export const submitReview: RequestHandler = async (req, res, next) => {
   try {
-    const review = await createReview(req.body);
+    const { name, title, content, language } = req.body;
+
+    const review = await createReview({
+      name,
+      title,
+      content,
+      language,
+      visible: false,
+      notifyAdmin: true,
+    });
 
     return res.status(201).json({
       review,

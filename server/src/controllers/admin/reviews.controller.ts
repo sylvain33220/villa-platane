@@ -5,6 +5,7 @@ import {
   getAllReviews,
   updateReview,
   getReviewByPublicId,
+  createReview
 } from "../../services/reviews.service";
 
 export const listReviews: RequestHandler = async (_req, res, next) => {
@@ -69,6 +70,36 @@ export const findByPublicId: RequestHandler = async (req, res, next) => {
     }
 
     return res.status(200).json({
+      review,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+export const createAdminReview: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const {
+      name,
+      title,
+      content,
+      language,
+      visible,
+    } = req.body;
+
+    const review = await createReview({
+      name,
+      title,
+      content,
+      language,
+      visible: visible ?? false,
+      notifyAdmin: false,
+    });
+
+    return res.status(201).json({
       review,
     });
   } catch (error) {

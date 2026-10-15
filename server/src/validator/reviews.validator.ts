@@ -21,3 +21,7 @@ export const updateReviewSchema = Joi.object({
 
   visible: Joi.boolean(),
 }).min(1);
+
+export const createAdminReviewSchema = createReviewSchema.keys({
+  visible: Joi.boolean().optional(),
+});

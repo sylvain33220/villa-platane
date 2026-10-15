@@ -5,9 +5,6 @@ import { AppError } from "../utils/AppError";
 import { verifyAccessToken } from "../utils/jwt";
 
 export const authenticate: RequestHandler = (req, _res, next) => {
-  console.log("COOKIE HEADER:", req.headers.cookie);
-  console.log("PARSED COOKIES:", Object.keys(req.cookies ?? {}));
-  console.log("COOKIE NAME:", AUTH_COOKIE_NAME);
   const token = req.cookies?.[AUTH_COOKIE_NAME];
 
   if (typeof token !== "string" || !token) {

@@ -31,16 +31,6 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 });
 app.use(cookieParser());
-app.use((req, _res, next) => {
-  console.log("METHOD:", req.method);
-  console.log("URL:", req.originalUrl);
-
-  console.log("COOKIE HEADER PRESENT:", Boolean(req.headers.cookie));
-
-  console.log("COOKIE NAMES:", Object.keys(req.cookies ?? {}));
-
-  next();
-});
 
 app.use("/api", apiLimiter);
 

@@ -5,14 +5,17 @@ import {
   patchReview,
   removeReview,
   findByPublicId,
+  createAdminReview 
 } from "../../controllers/admin/reviews.controller";
 import { authenticate } from "../../middlewares/authenticate.middleware";
 import { validate } from "../../validator/generic.validator";
-import { updateReviewSchema } from "../../validator/reviews.validator";
+import { updateReviewSchema, createAdminReviewSchema } from "../../validator/reviews.validator";
 
 const router = Router();
 
 router.use(authenticate);
+
+router.post("/", validate(createAdminReviewSchema),createAdminReview,);
 
 router.get("/", listReviews);
 
