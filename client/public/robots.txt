@@ -10,4 +10,4 @@ User-agent: OAI-SearchBot
 Allow: /
 
 # Sitemap officiel
-Sitemap: https://www.villaplatane.com/sitemap.xml
+Sitemap: https://villaplatane.fr//sitemap.xml
