@@ -6,7 +6,15 @@ import type { PricingPeriod } from "../../api/types/pricings.types";
 
 import PricingTables from "../../components/PricingTable";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
 import "../../styles/prices.css";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("prices", getSeoLanguage(params.lang));
+};
+
 
 export default function PricesPage() {
   const { t } = useTranslation();

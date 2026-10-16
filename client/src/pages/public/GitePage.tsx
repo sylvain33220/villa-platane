@@ -16,6 +16,12 @@ import image13 from "../../assets/images/gites_img/image13.webp";
 
 import ContentCarouselPage from "../../components/ContentCarouselPage";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("gite", getSeoLanguage(params.lang));
+};
 export default function GitePage() {
   const { t } = useTranslation();
 

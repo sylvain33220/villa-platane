@@ -5,6 +5,13 @@ import ContactDetails from "../../components/contact/ContactDetails";
 import ContactMap from "../../components/contact/ContactMap";
 import DirectionsModal from "../../components/contact/DirectionsModal";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("contact", getSeoLanguage(params.lang));
+};
+
 import "../../styles/contact.css";
 
 export default function ContactPage() {

@@ -22,6 +22,21 @@ export default function Carousel({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  const shouldLoadImage = (index: number) => {
+    if (images.length <= 3) return true;
+
+    const previousIndex =
+      (currentIndex - 1 + images.length) % images.length;
+
+    const nextIndex = (currentIndex + 1) % images.length;
+
+    return (
+      index === currentIndex ||
+      index === previousIndex ||
+      index === nextIndex
+    );
+  };
+
   const intervalRef = useRef<number | null>(null);
 
   const handlePrevious = () => {
@@ -78,12 +93,16 @@ export default function Carousel({
                 index === currentIndex ? "carousel__slide--active" : ""
               }`}
             >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="carousel__image"
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+              {shouldLoadImage(index) && (
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="carousel__image"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                />
+              )}
             </div>
           ))}
         </div>

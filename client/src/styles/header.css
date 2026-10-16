@@ -1,4 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../assets/fonts/great-vibes-v21-latin-regular.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 .site-header {
   position: sticky;
   top: 0;

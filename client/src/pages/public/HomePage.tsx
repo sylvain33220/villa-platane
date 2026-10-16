@@ -2,7 +2,15 @@ import { useTranslation } from "react-i18next";
 
 import homeImage from "../../assets/images/home.webp";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
 import "../../styles/home.css";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("home", getSeoLanguage(params.lang));
+};
+
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -15,10 +23,13 @@ export default function HomePage() {
           src={homeImage}
           alt={t("home.imageAlt")}
           className="home-card__image"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
 
         <div className="home-card__content">
-          <h1 className="home-card__title">{t("home.title")}</h1>
+          <h2 className="home-card__title">{t("home.title")}</h2>
 
           <p className="home-card__description">{t("home.description")}</p>
           <br />

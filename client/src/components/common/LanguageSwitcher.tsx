@@ -1,24 +1,52 @@
+
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+
 import flagFr from "../../assets/icons/flag_fr.png";
 import flagEn from "../../assets/icons/flag_en.png";
 
 import "../../styles/language-switcher.css";
 
+type SupportedLanguage = "fr" | "en";
+
 export default function LanguageSwitcher() {
-  const { i18n, t } = useTranslation();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { lang } = useParams<{ lang: string }>();
 
-  const currentLanguage = i18n.language.startsWith("fr") ? "fr" : "en";
+  const currentLanguage: SupportedLanguage =
+    lang === "en" ? "en" : "fr";
 
-  const changeLanguage = (language: "fr" | "en") => {
-    void i18n.changeLanguage(language);
+  const changeLanguage = (language: SupportedLanguage) => {
+    if (language === currentLanguage) return;
+
+    const segments = location.pathname.split("/");
+
+    // Remplace uniquement le préfixe de langue.
+    segments[1] = language;
+
+    const nextPath = segments.join("/") || `/${language}/`;
+
+    navigate({
+      pathname: nextPath,
+      search: location.search,
+      hash: location.hash,
+    });
   };
 
   return (
-    <div className="language-switcher" aria-label={t("language.label")}>
+    <div
+      className="language-switcher"
+      role="group"
+      aria-label={t("language.label")}
+    >
       <button
         type="button"
         className={`language-switcher__button ${
-          currentLanguage === "fr" ? "language-switcher__button--active" : ""
+          currentLanguage === "fr"
+            ? "language-switcher__button--active"
+            : ""
         }`}
         onClick={() => changeLanguage("fr")}
         aria-label={t("language.french")}
@@ -30,7 +58,9 @@ export default function LanguageSwitcher() {
       <button
         type="button"
         className={`language-switcher__button ${
-          currentLanguage === "en" ? "language-switcher__button--active" : ""
+          currentLanguage === "en"
+            ? "language-switcher__button--active"
+            : ""
         }`}
         onClick={() => changeLanguage("en")}
         aria-label={t("language.english")}

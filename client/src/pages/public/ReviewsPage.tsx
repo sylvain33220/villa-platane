@@ -8,7 +8,14 @@ import ReviewsList from "../../components/ReviewsList";
 import FaqList from "../../components/FaqList";
 import ReviewForm from "../../components/ReviewForm";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
 import "../../styles/reviews.css";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("reviews", getSeoLanguage(params.lang));
+}
 
 type ReviewsTab = "reviews" | "write-review" | "faq";
 

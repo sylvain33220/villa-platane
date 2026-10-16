@@ -1,3 +1,27 @@
+// import js from "@eslint/js";
+// import globals from "globals";
+// import reactHooks from "eslint-plugin-react-hooks";
+// import reactRefresh from "eslint-plugin-react-refresh";
+// import tseslint from "typescript-eslint";
+// import { defineConfig, globalIgnores } from "eslint/config";
+
+// export default defineConfig([
+//   globalIgnores(["dist"]),
+//   {
+//     files: ["**/*.{ts,tsx}"],
+//     extends: [
+//       js.configs.recommended,
+//       tseslint.configs.recommended,
+//       reactHooks.configs.flat.recommended,
+//       reactRefresh.configs.vite,
+//     ],
+//     languageOptions: {
+//       globals: globals.browser,
+//     },
+//   },
+// ]);
+
+
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -6,7 +30,12 @@ import tseslint from "typescript-eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores([
+    "dist",
+    "build",
+    ".react-router",
+  ]),
+
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
@@ -17,6 +46,21 @@ export default defineConfig([
     ],
     languageOptions: {
       globals: globals.browser,
+    },
+  },
+
+  // React Router Framework :
+  // autorise les exports meta, loader, action, etc.
+  {
+    files: [
+      "src/root.tsx",
+      "src/routes/**/*.{ts,tsx}",
+      "src/pages/public/**/*.{ts,tsx}",
+      "src/pages/admin/**/*.{ts,tsx}",
+      "src/layouts/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "react-refresh/only-export-components": "off",
     },
   },
 ]);

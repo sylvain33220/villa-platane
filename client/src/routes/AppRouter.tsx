@@ -6,6 +6,9 @@ import AdminLayout from "../layouts/AdminLayout";
 import { Toaster } from "sonner";
 import AdminAuthProvider from "../contexts/AdminAuthProvider";
 import AdminProtectedRoute from "../components/admin/AdminProtectedRoute";
+import { Navigate } from "react-router-dom";
+import PublicLanguageLayout from "../layouts/PublicLanguageLayout";
+
 const HomePage = lazy(() => import("../pages/public/HomePage"));
 const GitePage = lazy(() => import("../pages/public/GitePage"));
 const GroundsPage = lazy(() => import("../pages/public/GroundsPage"));
@@ -28,18 +31,33 @@ const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
 
 const router = createBrowserRouter([
   {
-    element: <PublicLayout />,
-    children: [
-      { path: "/", element: <HomePage /> },
-      { path: "/gite", element: <GitePage /> },
-      { path: "/grounds", element: <GroundsPage /> },
-      { path: "/things-to-do", element: <ThingsToDoPage /> },
-      { path: "/reviews", element: <ReviewsPage /> },
-      { path: "/prices", element: <PricesPage /> },
-      { path: "/booking", element: <BookingPage /> },
-      { path: "/contact", element: <ContactPage /> },
-    ],
-  },
+  path: "/",
+  children: [
+    {
+      index: true,
+      element: <Navigate to="/fr/" replace />,
+    },
+    {
+      path: ":lang",
+      element: <PublicLanguageLayout />,
+      children: [
+        {
+          element: <PublicLayout />,
+          children: [
+            { index: true, element: <HomePage /> },
+            { path: "gite", element: <GitePage /> },
+            { path: "grounds", element: <GroundsPage /> },
+            { path: "things-to-do", element: <ThingsToDoPage /> },
+            { path: "reviews", element: <ReviewsPage /> },
+            { path: "prices", element: <PricesPage /> },
+            { path: "booking", element: <BookingPage /> },
+            { path: "contact", element: <ContactPage /> },
+          ],
+        },
+      ],
+    },
+  ],
+},
   {
     path: "/admin",
     element: <AdminLayout />,

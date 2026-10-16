@@ -17,6 +17,13 @@ import image14 from "../../assets/images/things-to-do/image14.webp";
 
 import ContentCarouselPage from "../../components/ContentCarouselPage";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("thingsToDo", getSeoLanguage(params.lang));
+};
+
 export default function ThingsToDoPage() {
   const { t } = useTranslation();
 

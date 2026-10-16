@@ -10,6 +10,13 @@ import immage7 from "../../assets/images/grounds_img/image7.webp";
 
 import ContentCarouselPage from "../../components/ContentCarouselPage";
 
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("grounds", getSeoLanguage(params.lang));
+};
+
 export default function GroundsPage() {
   const { t } = useTranslation();
 

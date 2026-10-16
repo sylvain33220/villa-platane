@@ -10,7 +10,15 @@ import AvailabilityLegend from "../../components/booking/AvailabilityLegend";
 import BookingEnquiryModal from "../../components/booking/BookingEnquiryModal";
 import { toast } from "sonner";
 import { isRangeAvailable } from "../../utils/availability";
+
+import type { MetaFunction } from "react-router";
+import { buildSeoMeta, getSeoLanguage } from "../../seo/seo.meta";
+
 import "../../styles/booking.css";
+
+export const meta: MetaFunction = ({ params }) => {
+  return buildSeoMeta("booking", getSeoLanguage(params.lang));
+};
 
 export default function BookingPage() {
   const { t } = useTranslation();

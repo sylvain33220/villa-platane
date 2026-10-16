@@ -29,7 +29,13 @@ export default function Header() {
           aria-label={t("header.homeAriaLabel")}
           onClick={handleCloseMenu}
         >
-          <img src={logo} alt="" className="site-header__logo" />
+          <img
+            src={logo}
+            alt="Villa Platane"
+            className="site-header__logo"
+            width={64}
+            height={64}
+          />
 
           <span className="site-header__title">Villa Platane</span>
         </NavLink>
