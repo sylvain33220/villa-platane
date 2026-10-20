@@ -9,7 +9,7 @@ import { notFoundHandler } from "./middlewares/not-found.middleware";
 import apiRoutes from "./routes";
 import cookieParser from "cookie-parser";
 const app = express();
-
+const apiBasePath = process.env.API_BASE_PATH ?? "";
 app.disable("x-powered-by");
 
 app.use(helmet());
@@ -32,9 +32,9 @@ const apiLimiter = rateLimit({
 });
 app.use(cookieParser());
 
-app.use("/api", apiLimiter);
+app.use(`${apiBasePath}/api`, apiLimiter);
 
-app.use("/api", apiRoutes);
+app.use(`${apiBasePath}/api`, apiRoutes);
 
 // Always keep these last.
 app.use(notFoundHandler);

@@ -2,7 +2,7 @@
 
 import type { Reservation } from "../tools/reservations.tools";
 import { sendMail } from "./mail.service";
-
+import { escapeHtml } from "../tools/html.tools";
 const getAdminEmail = (): string => {
   const email = process.env.ADMIN_NOTIFICATION_EMAIL;
 
@@ -25,7 +25,14 @@ export const notifyNewReservation = async (
 
   const guestName =
     `${reservation.guestFirstName} ${reservation.guestLastName}`.trim();
-
+  const safeGuestName = escapeHtml(guestName);
+  const safeEmail = escapeHtml(reservation.guestEmail);
+  const safePhone = escapeHtml(reservation.guestPhone ?? "-");
+  const safeStartDate = escapeHtml(reservation.startDate);
+  const safeEndDate = escapeHtml(reservation.endDate);
+  const safeDashboardUrl = dashboardUrl
+    ? escapeHtml(dashboardUrl)
+    : null;
   const dashboardText = dashboardUrl
     ? [
         "",
@@ -34,10 +41,10 @@ export const notifyNewReservation = async (
       ]
     : [];
 
-  const dashboardHtml = dashboardUrl
+  const dashboardHtml = safeDashboardUrl
     ? `
       <p>
-        <a href="${dashboardUrl}">
+        <a href="${safeDashboardUrl}">
           Open the Villa Platane dashboard
         </a>
       </p>
@@ -72,11 +79,11 @@ export const notifyNewReservation = async (
       </p>
 
       <ul>
-        <li><strong>Guest:</strong> ${guestName}</li>
-        <li><strong>Email:</strong> ${reservation.guestEmail}</li>
-        <li><strong>Phone:</strong> ${reservation.guestPhone ?? "-"}</li>
-        <li><strong>Arrival:</strong> ${reservation.startDate}</li>
-        <li><strong>Departure:</strong> ${reservation.endDate}</li>
+        <li><strong>Guest:</strong> ${safeGuestName}</li>
+        <li><strong>Email:</strong> ${safeEmail}</li>
+        <li><strong>Phone:</strong> ${safePhone}</li>
+        <li><strong>Arrival:</strong> ${safeStartDate}</li>
+        <li><strong>Departure:</strong> ${safeEndDate}</li>
         <li><strong>Adults:</strong> ${reservation.adults}</li>
         <li><strong>Children:</strong> ${reservation.children}</li>
       </ul>
@@ -102,7 +109,13 @@ export const notifyNewReview = async (
 ): Promise<void> => {
   const adminEmail = getAdminEmail();
   const dashboardUrl = getAdminDashboardUrl();
-
+  const safeName = escapeHtml(review.name);
+const safeTitle = escapeHtml(review.title);
+const safeContent = escapeHtml(review.content);
+const safeLanguage = escapeHtml(review.language ?? "-");
+const safeDashboardUrl = dashboardUrl
+  ? escapeHtml(dashboardUrl)
+  : null;
   const dashboardText = dashboardUrl
     ? [
         "",
@@ -111,10 +124,10 @@ export const notifyNewReview = async (
       ]
     : [];
 
-  const dashboardHtml = dashboardUrl
+  const dashboardHtml = safeDashboardUrl
     ? `
       <p>
-        <a href="${dashboardUrl}">
+        <a href="${safeDashboardUrl}">
           Open the Villa Platane dashboard
         </a>
       </p>
@@ -147,16 +160,16 @@ export const notifyNewReview = async (
       </p>
 
       <ul>
-        <li><strong>Name:</strong> ${review.name}</li>
-        <li><strong>Title:</strong> ${review.title}</li>
-        <li><strong>Language:</strong> ${review.language ?? "-"}</li>
+        <li><strong>Name:</strong> ${safeName}</li>
+        <li><strong>Title:</strong> ${safeTitle}</li>
+        <li><strong>Language:</strong> ${safeLanguage}</li>
       </ul>
 
       <p>
         <strong>Review:</strong>
       </p>
 
-      <p>${review.content}</p>
+      <p>${safeContent}</p>
 
       <p>
         <strong>Status:</strong> awaiting approval.

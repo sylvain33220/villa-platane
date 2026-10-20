@@ -299,7 +299,8 @@
     }
   },
   "footer": {
-    "navigationAriaLabel": "Navigation secondaire"
+    "navigationAriaLabel": "Navigation du pied de page",
+    "developedBy": "Site conçu et développé par"
   },
   "language": {
     "label": "Choix de la langue",

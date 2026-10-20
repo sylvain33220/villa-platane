@@ -1,0 +1,24 @@
+Options -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Ne pas interférer avec l'application Node.js
+  RewriteRule ^backend(?:/|$) - [END]
+
+  # Servir directement les fichiers et dossiers existants
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [END]
+
+  # Conserver les pages FR/EN pré-rendues
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(fr|en)/(.+?)/?$ $1/$2/index.html [END]
+
+  # Rediriger l'accueil vers la version française
+  RewriteRule ^$ /fr/ [R=302,L]
+
+  # Fallback SPA pour le dashboard administrateur
+  RewriteRule ^admin(?:/.*)?$ /index.html [END]
+</IfModule>
