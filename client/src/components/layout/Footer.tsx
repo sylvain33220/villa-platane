@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import "../../styles/footer.css";
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const currentYear = new Date().getFullYear();
+  const lang = i18n.resolvedLanguage?.startsWith("fr") ? "fr" : "en";
 
   return (
     <footer className="site-footer">
@@ -19,8 +20,13 @@ export default function Footer() {
           className="site-footer__nav"
           aria-label={t("footer.navigationAriaLabel")}
         >
-          <Link to="/contact">{t("navigation.contact")}</Link>
-          <Link to="/booking">{t("navigation.booking")}</Link>
+          <Link to={`/${lang}/contact`}>
+            {t("navigation.contact")}
+          </Link>
+
+          <Link to={`/${lang}/booking`}>
+            {t("navigation.booking")}
+          </Link>
         </nav>
 
         <p className="site-footer__credit">

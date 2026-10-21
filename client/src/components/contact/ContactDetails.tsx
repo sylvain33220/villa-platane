@@ -26,9 +26,10 @@ export default function ContactDetails() {
           {t("contact.phoneLabel")}
         </span>
 
+        <a href="tel:+33675899978">+33 6 75 89 99 78</a>
+        
         <a href="tel:+33682025789">+33 6 82 02 57 89</a>
 
-        <a href="tel:+33675899978">+33 6 75 89 99 78</a>
       </div>
 
       <div className="contact-details__item">
